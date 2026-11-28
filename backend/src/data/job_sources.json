@@ -1164,11 +1164,6 @@
     "sighted": [
       {
         "firm": "airtree",
-        "url": "https://apply.workable.com/zoomo/j/BDD97F65D4",
-        "title": "Data & Analytics Engineer"
-      },
-      {
-        "firm": "airtree",
         "url": "https://apply.workable.com/zoomo/j/40D71469E5",
         "title": "Software Engineer (Full Stack)"
       },
@@ -1186,6 +1181,11 @@
         "firm": "airtree",
         "url": "https://apply.workable.com/zoomo/j/1FCE00D9C1",
         "title": "Mecánico de bicicletas"
+      },
+      {
+        "firm": "airtree",
+        "url": "https://apply.workable.com/zoomo/j/311C602431",
+        "title": "Lead Mechanic"
       }
     ],
     "checked_at": "2026-11-26T19:04:20.232Z"

@@ -54,7 +54,7 @@
       }
     ],
     "first_seen_at": "2026-11-19T14:17:56.011Z",
-    "last_seen_at": "2026-11-27T18:54:40.793Z",
+    "last_seen_at": "2026-11-28T17:30:45.201Z",
     "note": "Named by a venture firm's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   },
   {
@@ -105,37 +105,37 @@
     "seen_on": [
       {
         "firm": "airtree",
-        "url": "https://au.linkedin.com/jobs/view/account-executive-at-firmable-4489408232?position=6&pageNum=0&refId=vEMX5OUBuzOlqstgPW8dwA%3D%3D&trackingId=Q0s8YIeAvV6yMwxi%2FyHjvQ%3D%3D",
-        "title": "Account Executive",
-        "at": "2026-11-25T19:10:29.706Z"
-      },
-      {
-        "firm": "airtree",
-        "url": "https://au.linkedin.com/jobs/view/senior-engineer-entity-graphs-at-firmable-4458703034?position=10&pageNum=0&refId=YIEH5r5HtAB78YCBuZoa4g%3D%3D&trackingId=8JchUm%2BUibaABhSagwwZ8w%3D%3D",
-        "title": "Senior Engineer, Entity Graphs",
-        "at": "2026-11-27T18:53:57.842Z"
-      },
-      {
-        "firm": "airtree",
-        "url": "https://au.linkedin.com/jobs/view/account-executive-at-firmable-4489408232?position=6&pageNum=0&refId=YIEH5r5HtAB78YCBuZoa4g%3D%3D&trackingId=Sx0OADLbOQKA%2FRHrVAG77A%3D%3D",
-        "title": "Account Executive",
-        "at": "2026-11-27T18:53:57.842Z"
-      },
-      {
-        "firm": "airtree",
-        "url": "https://au.linkedin.com/jobs/view/data-it-support-analyst-at-firmable-4489407272?position=2&pageNum=0&refId=YIEH5r5HtAB78YCBuZoa4g%3D%3D&trackingId=Hatb7eIN%2BF7qh1YjGtesyA%3D%3D",
-        "title": "Data & IT Support Analyst",
-        "at": "2026-11-27T18:53:57.842Z"
-      },
-      {
-        "firm": "airtree",
         "url": "https://au.linkedin.com/jobs/view/sales-development-representative-at-firmable-4462735306?position=7&pageNum=0&refId=YIEH5r5HtAB78YCBuZoa4g%3D%3D&trackingId=oOu8XPhCnfXbAXnfqz7JMg%3D%3D",
         "title": "Sales Development Representative",
         "at": "2026-11-27T18:53:57.842Z"
+      },
+      {
+        "firm": "airtree",
+        "url": "https://au.linkedin.com/jobs/view/senior-engineer-entity-graphs-at-firmable-4458703034?position=10&pageNum=0&refId=5Yp2W8O5BJEkMhlZU1Tofw%3D%3D&trackingId=qBrJfkRZnVOiRssVTQ8peg%3D%3D",
+        "title": "Senior Engineer, Entity Graphs",
+        "at": "2026-11-28T17:30:10.557Z"
+      },
+      {
+        "firm": "airtree",
+        "url": "https://au.linkedin.com/jobs/view/data-it-support-analyst-at-firmable-4489407272?position=2&pageNum=0&refId=5Yp2W8O5BJEkMhlZU1Tofw%3D%3D&trackingId=YUfemZs2WFu3naF32QgALw%3D%3D",
+        "title": "Data & IT Support Analyst",
+        "at": "2026-11-28T17:30:10.557Z"
+      },
+      {
+        "firm": "airtree",
+        "url": "https://au.linkedin.com/jobs/view/account-executive-at-firmable-4489408232?position=6&pageNum=0&refId=5Yp2W8O5BJEkMhlZU1Tofw%3D%3D&trackingId=2EMF7lmujAKm2noggdoGdw%3D%3D",
+        "title": "Account Executive",
+        "at": "2026-11-28T17:30:10.557Z"
+      },
+      {
+        "firm": "airtree",
+        "url": "https://au.linkedin.com/jobs/view/sales-development-representative-at-firmable-4462735306?position=7&pageNum=0&refId=5Yp2W8O5BJEkMhlZU1Tofw%3D%3D&trackingId=3za1OztSfWcfu%2FbosM4Yrg%3D%3D",
+        "title": "Sales Development Representative",
+        "at": "2026-11-28T17:30:10.557Z"
       }
     ],
     "first_seen_at": "2026-11-20T14:29:52.306Z",
-    "last_seen_at": "2026-11-27T18:53:57.842Z",
+    "last_seen_at": "2026-11-28T17:30:10.557Z",
     "note": "Named by a venture firm's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   },
   {
@@ -442,7 +442,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-11-21T16:50:38.542Z",
+    "last_seen_at": "2026-11-28T17:35:20.751Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://tractorventures.com",
@@ -463,7 +463,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/tractor-ventures",
-      "read_at": "2026-11-21T16:46:35.082Z"
+      "read_at": "2026-11-28T17:31:17.488Z"
     }
   },
   {
@@ -1377,10 +1377,16 @@
         "url": "https://jobs.innovationbay.com/companies/gridcognition",
         "title": "Gridcognition | Innovation Bay company list",
         "at": "2026-11-20T16:30:02.331Z"
+      },
+      {
+        "firm": "innovation-bay",
+        "url": "https://apply.workable.com/gridcog/j/0E272C5924",
+        "title": "Brand & Events Executive",
+        "at": "2026-11-28T17:35:20.751Z"
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-11-20T16:43:17.508Z",
+    "last_seen_at": "2026-11-28T17:35:20.751Z",
     "note": "Named by Innovation Bay's job board company list with an Australian place; the directory does not hold it. It may be the same as Gridcog (possible match). Approve it to add it, or reject it.",
     "profile": {
       "website": "http://gridcognition.com",
@@ -3154,7 +3160,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-11-21T16:50:38.542Z",
+    "last_seen_at": "2026-11-28T17:35:20.751Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://startsmallventures.com",
@@ -3173,7 +3179,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/start-small-ventures-2",
-      "read_at": "2026-11-21T16:49:08.189Z"
+      "read_at": "2026-11-28T17:33:47.781Z"
     }
   },
   {
@@ -3757,7 +3763,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-11-21T16:50:38.542Z",
+    "last_seen_at": "2026-11-28T17:35:20.751Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://alberts.co",
@@ -3777,7 +3783,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/alberts-2-3f90ddef-c374-43a9-a2fb-951a2a95350f",
-      "read_at": "2026-11-21T16:49:18.308Z"
+      "read_at": "2026-11-28T17:33:57.615Z"
     }
   },
   {
@@ -3832,7 +3838,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-11-21T16:50:38.542Z",
+    "last_seen_at": "2026-11-28T17:35:20.751Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://shearwater.co",
@@ -3853,7 +3859,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/shearwater-capital-2",
-      "read_at": "2026-11-21T16:49:28.523Z"
+      "read_at": "2026-11-28T17:34:07.791Z"
     }
   },
   {
@@ -5335,7 +5341,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-11-21T16:50:38.542Z",
+    "last_seen_at": "2026-11-28T17:35:20.751Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://skalata.vc",
@@ -5355,7 +5361,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/skalata-2-a6ed323a-73e7-4ed8-a572-5c031a777df6",
-      "read_at": "2026-11-21T16:49:38.718Z"
+      "read_at": "2026-11-28T17:34:18.163Z"
     }
   },
   {
@@ -5739,7 +5745,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-11-21T16:50:38.542Z",
+    "last_seen_at": "2026-11-28T17:35:20.751Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://fundwa.com.au",
@@ -5757,7 +5763,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/fundwa-2-90c913af-decf-4d5a-9497-8476d62154a6",
-      "read_at": "2026-11-21T16:49:48.215Z"
+      "read_at": "2026-11-28T17:34:27.679Z"
     }
   },
   {
@@ -7089,7 +7095,7 @@
       }
     ],
     "first_seen_at": "2026-11-27T18:53:57.842Z",
-    "last_seen_at": "2026-11-27T18:53:57.842Z",
+    "last_seen_at": "2026-11-28T17:30:10.557Z",
     "note": "Named by a venture firm's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   },
   {
@@ -7108,5 +7114,28 @@
     "first_seen_at": "2026-11-27T18:53:57.842Z",
     "last_seen_at": "2026-11-27T18:53:57.842Z",
     "note": "Named by a venture firm's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
+  },
+  {
+    "id": "lead-endeavour-group",
+    "kind": "unknown_company",
+    "name": "Endeavour Group",
+    "status": "needs_review",
+    "seen_on": [
+      {
+        "firm": "innovation-bay",
+        "url": "https://endeavourgroupcareers.com.au/job/liquor-team-member-bws-clayfield-in-clayfield-qld-4011-jid-15060",
+        "title": "Liquor Team Member - BWS Clayfield",
+        "at": "2026-11-28T17:35:20.751Z"
+      },
+      {
+        "firm": "innovation-bay",
+        "url": "https://endeavourgroupcareers.com.au/job/liquor-team-member-bws-albury-central-in-albury-nsw-2640-jid-15061",
+        "title": "Liquor Team Member - BWS Albury Central",
+        "at": "2026-11-28T17:35:20.751Z"
+      }
+    ],
+    "first_seen_at": "2026-11-28T17:35:20.751Z",
+    "last_seen_at": "2026-11-28T17:35:20.751Z",
+    "note": "Named by Innovation Bay's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   }
 ]
