@@ -105,37 +105,37 @@
     "seen_on": [
       {
         "firm": "airtree",
-        "url": "https://au.linkedin.com/jobs/view/sales-development-representative-at-firmable-4462735306?position=7&pageNum=0&refId=5Yp2W8O5BJEkMhlZU1Tofw%3D%3D&trackingId=3za1OztSfWcfu%2FbosM4Yrg%3D%3D",
-        "title": "Sales Development Representative",
-        "at": "2026-11-28T17:30:10.557Z"
-      },
-      {
-        "firm": "airtree",
-        "url": "https://au.linkedin.com/jobs/view/account-executive-at-firmable-4489408232?position=6&pageNum=0&refId=smwARYVMlRFEK3XltcfNsQ%3D%3D&trackingId=DyzrhxBR3I5mr80ap5PioQ%3D%3D",
-        "title": "Account Executive",
-        "at": "2026-11-30T22:26:09.820Z"
-      },
-      {
-        "firm": "airtree",
-        "url": "https://au.linkedin.com/jobs/view/sales-development-representative-at-firmable-4462735306?position=7&pageNum=0&refId=smwARYVMlRFEK3XltcfNsQ%3D%3D&trackingId=zHCQHlndFFIgMPQbCNU15A%3D%3D",
-        "title": "Sales Development Representative",
-        "at": "2026-11-30T22:26:09.820Z"
-      },
-      {
-        "firm": "airtree",
-        "url": "https://au.linkedin.com/jobs/view/senior-engineer-entity-graphs-at-firmable-4458703034?position=10&pageNum=0&refId=smwARYVMlRFEK3XltcfNsQ%3D%3D&trackingId=7XUyJ0XOL%2BIKOSOQLR04cg%3D%3D",
-        "title": "Senior Engineer, Entity Graphs",
-        "at": "2026-11-30T22:26:09.820Z"
-      },
-      {
-        "firm": "airtree",
         "url": "https://au.linkedin.com/jobs/view/data-it-support-analyst-at-firmable-4489407272?position=2&pageNum=0&refId=smwARYVMlRFEK3XltcfNsQ%3D%3D&trackingId=d5EmJ0bcToCCO%2BDNgJsI6Q%3D%3D",
         "title": "Data & IT Support Analyst",
         "at": "2026-11-30T22:26:09.820Z"
+      },
+      {
+        "firm": "airtree",
+        "url": "https://au.linkedin.com/jobs/view/senior-engineer-entity-graphs-at-firmable-4458703034?position=10&pageNum=0&refId=R4jEmdr%2FG%2F4xRBfmxG2puA%3D%3D&trackingId=1z%2F3bGAZWwE6mOo26oNMWg%3D%3D",
+        "title": "Senior Engineer, Entity Graphs",
+        "at": "2026-12-02T06:49:47.115Z"
+      },
+      {
+        "firm": "airtree",
+        "url": "https://au.linkedin.com/jobs/view/sales-development-representative-at-firmable-4462735306?position=7&pageNum=0&refId=R4jEmdr%2FG%2F4xRBfmxG2puA%3D%3D&trackingId=qOd7ej4p6U5aRagBQgcPZA%3D%3D",
+        "title": "Sales Development Representative",
+        "at": "2026-12-02T06:49:47.115Z"
+      },
+      {
+        "firm": "airtree",
+        "url": "https://au.linkedin.com/jobs/view/account-executive-at-firmable-4489408232?position=6&pageNum=0&refId=R4jEmdr%2FG%2F4xRBfmxG2puA%3D%3D&trackingId=UIQhU0L2nhjYAFLip20EZQ%3D%3D",
+        "title": "Account Executive",
+        "at": "2026-12-02T06:49:47.115Z"
+      },
+      {
+        "firm": "airtree",
+        "url": "https://au.linkedin.com/jobs/view/data-it-support-analyst-at-firmable-4489407272?position=2&pageNum=0&refId=R4jEmdr%2FG%2F4xRBfmxG2puA%3D%3D&trackingId=DQSQqCOJfmfhhE391pFiJQ%3D%3D",
+        "title": "Data & IT Support Analyst",
+        "at": "2026-12-02T06:49:47.115Z"
       }
     ],
     "first_seen_at": "2026-11-20T14:29:52.306Z",
-    "last_seen_at": "2026-11-30T22:26:09.820Z",
+    "last_seen_at": "2026-12-02T06:49:47.115Z",
     "note": "Named by a venture firm's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   },
   {
@@ -2583,7 +2583,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-11-20T16:30:02.331Z",
+    "last_seen_at": "2026-12-02T06:55:20.634Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://cardiniaventures.com",
@@ -2604,7 +2604,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/cardinia-ventures-2",
-      "read_at": "2026-11-20T15:57:24.820Z"
+      "read_at": "2026-12-02T06:53:23.911Z"
     }
   },
   {
@@ -3456,7 +3456,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-11-20T16:30:02.331Z",
+    "last_seen_at": "2026-12-02T06:55:20.634Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://archangel.vc",
@@ -3476,7 +3476,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/archangel-ventures-2",
-      "read_at": "2026-11-20T16:04:02.814Z"
+      "read_at": "2026-12-02T06:53:49.313Z"
     }
   },
   {
@@ -3493,7 +3493,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-11-20T16:30:02.331Z",
+    "last_seen_at": "2026-12-02T06:55:20.634Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://savcfund.com",
@@ -3512,7 +3512,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/south-australian-venture-capital-fund",
-      "read_at": "2026-11-20T16:04:17.251Z"
+      "read_at": "2026-12-02T06:53:59.231Z"
     }
   },
   {
@@ -3911,7 +3911,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-11-20T16:30:02.331Z",
+    "last_seen_at": "2026-12-02T06:55:20.634Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://77partners.vc",
@@ -3932,7 +3932,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/77-partners-2",
-      "read_at": "2026-11-20T16:07:53.217Z"
+      "read_at": "2026-12-02T06:54:09.797Z"
     }
   },
   {
