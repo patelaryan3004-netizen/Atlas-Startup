@@ -105,24 +105,6 @@
     "seen_on": [
       {
         "firm": "airtree",
-        "url": "https://au.linkedin.com/jobs/view/data-it-support-analyst-at-firmable-4489407272?position=2&pageNum=0&refId=smwARYVMlRFEK3XltcfNsQ%3D%3D&trackingId=d5EmJ0bcToCCO%2BDNgJsI6Q%3D%3D",
-        "title": "Data & IT Support Analyst",
-        "at": "2026-11-30T22:26:09.820Z"
-      },
-      {
-        "firm": "airtree",
-        "url": "https://au.linkedin.com/jobs/view/senior-engineer-entity-graphs-at-firmable-4458703034?position=10&pageNum=0&refId=R4jEmdr%2FG%2F4xRBfmxG2puA%3D%3D&trackingId=1z%2F3bGAZWwE6mOo26oNMWg%3D%3D",
-        "title": "Senior Engineer, Entity Graphs",
-        "at": "2026-12-02T06:49:47.115Z"
-      },
-      {
-        "firm": "airtree",
-        "url": "https://au.linkedin.com/jobs/view/sales-development-representative-at-firmable-4462735306?position=7&pageNum=0&refId=R4jEmdr%2FG%2F4xRBfmxG2puA%3D%3D&trackingId=qOd7ej4p6U5aRagBQgcPZA%3D%3D",
-        "title": "Sales Development Representative",
-        "at": "2026-12-02T06:49:47.115Z"
-      },
-      {
-        "firm": "airtree",
         "url": "https://au.linkedin.com/jobs/view/account-executive-at-firmable-4489408232?position=6&pageNum=0&refId=R4jEmdr%2FG%2F4xRBfmxG2puA%3D%3D&trackingId=UIQhU0L2nhjYAFLip20EZQ%3D%3D",
         "title": "Account Executive",
         "at": "2026-12-02T06:49:47.115Z"
@@ -132,10 +114,28 @@
         "url": "https://au.linkedin.com/jobs/view/data-it-support-analyst-at-firmable-4489407272?position=2&pageNum=0&refId=R4jEmdr%2FG%2F4xRBfmxG2puA%3D%3D&trackingId=DQSQqCOJfmfhhE391pFiJQ%3D%3D",
         "title": "Data & IT Support Analyst",
         "at": "2026-12-02T06:49:47.115Z"
+      },
+      {
+        "firm": "airtree",
+        "url": "https://au.linkedin.com/jobs/view/sales-development-representative-at-firmable-4462735306?position=7&pageNum=0&refId=n4ilK9a3a9Qg9j%2BgNsfsMA%3D%3D&trackingId=7g5RPpSlVRq0QIeQ%2FhFUvw%3D%3D",
+        "title": "Sales Development Representative",
+        "at": "2026-12-03T11:25:22.762Z"
+      },
+      {
+        "firm": "airtree",
+        "url": "https://au.linkedin.com/jobs/view/account-executive-at-firmable-4489408232?position=6&pageNum=0&refId=n4ilK9a3a9Qg9j%2BgNsfsMA%3D%3D&trackingId=bAStJjwFOx%2FdcnEQeEriQQ%3D%3D",
+        "title": "Account Executive",
+        "at": "2026-12-03T11:25:22.762Z"
+      },
+      {
+        "firm": "airtree",
+        "url": "https://au.linkedin.com/jobs/view/data-it-support-analyst-at-firmable-4489407272?position=2&pageNum=0&refId=n4ilK9a3a9Qg9j%2BgNsfsMA%3D%3D&trackingId=Mldu6NTTX6VM2aoqGl15Bw%3D%3D",
+        "title": "Data & IT Support Analyst",
+        "at": "2026-12-03T11:25:22.762Z"
       }
     ],
     "first_seen_at": "2026-11-20T14:29:52.306Z",
-    "last_seen_at": "2026-12-02T06:49:47.115Z",
+    "last_seen_at": "2026-12-03T11:25:22.762Z",
     "note": "Named by a venture firm's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   },
   {
@@ -3073,7 +3073,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-11-20T16:30:02.331Z",
+    "last_seen_at": "2026-12-03T11:30:10.933Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://purpose.ventures",
@@ -3093,7 +3093,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/purpose-ventures-2-6f18b5d7-58d7-41d2-b227-7370ede2793a",
-      "read_at": "2026-11-20T16:01:31.072Z"
+      "read_at": "2026-12-03T11:28:31.033Z"
     }
   },
   {
@@ -3270,7 +3270,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-11-20T16:30:02.331Z",
+    "last_seen_at": "2026-12-03T11:30:10.933Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://x15ventures.com.au",
@@ -3291,7 +3291,7 @@
       ],
       "active_jobs": 1,
       "source_url": "https://jobs.innovationbay.com/companies/x15ventures-2",
-      "read_at": "2026-11-20T16:02:42.840Z"
+      "read_at": "2026-12-03T11:28:40.028Z"
     }
   },
   {
@@ -4464,7 +4464,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-11-20T16:30:02.331Z",
+    "last_seen_at": "2026-12-03T11:30:10.933Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://pointkingcapital.com",
@@ -4485,7 +4485,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/point-king-capital-2-a5cb9e96-d497-49a0-b9c9-1c82a562537d",
-      "read_at": "2026-11-20T16:12:13.333Z"
+      "read_at": "2026-12-03T11:29:20.418Z"
     }
   },
   {
@@ -7166,5 +7166,22 @@
     "first_seen_at": "2026-11-30T22:33:00.733Z",
     "last_seen_at": "2026-11-30T22:33:00.733Z",
     "note": "Named by Innovation Bay's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
+  },
+  {
+    "id": "lead-tenable",
+    "kind": "unknown_company",
+    "name": "Tenable",
+    "status": "needs_review",
+    "seen_on": [
+      {
+        "firm": "accel",
+        "url": "https://boards.greenhouse.io/tenableinc/jobs/5498949008",
+        "title": "Security Engineer",
+        "at": "2026-12-03T11:25:58.467Z"
+      }
+    ],
+    "first_seen_at": "2026-12-03T11:25:58.467Z",
+    "last_seen_at": "2026-12-03T11:25:58.467Z",
+    "note": "Named by a venture firm's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   }
 ]
