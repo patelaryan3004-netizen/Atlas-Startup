@@ -132,6 +132,17 @@
     "added_at": "2026-11-19T13:55:17.763Z"
   },
   {
+    "id": "archistar-workable-jobs",
+    "company_id": "archistar",
+    "provider": "workable",
+    "token": "archistar",
+    "board_url": "https://apply.workable.com/archistar/",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"archistar-workable-jobs\", read 2026-12-04).",
+    "note": "",
+    "added_at": "2026-12-04T10:44:32.225Z"
+  },
+  {
     "id": "arkeus-rippling-jobs",
     "company_id": "arkeus",
     "provider": "rippling",
@@ -1183,7 +1194,7 @@
     "board_url": "https://apply.workable.com/zoomo/",
     "status": "review",
     "basis": "Named by AirTree Ventures's job board (Data & Analytics Engineer links to workable board \"zoomo\"). Not yet confirmed from Zoomo's own careers page, so it is never read.",
-    "note": "2026-11-26: The employer's own feed (16 listed) does not list the job the venture board showed (\"Data & Analytics Engineer\"): it may have closed.",
+    "note": "2026-12-04: The employer's own feed (16 listed) does not list the job the venture board showed (\"Software Engineer (Full Stack)\"): it may have closed.",
     "added_at": "2026-11-19T14:16:59.595Z",
     "sighted": [
       {
@@ -1212,6 +1223,6 @@
         "title": "Lead Mechanic"
       }
     ],
-    "checked_at": "2026-11-26T19:04:20.232Z"
+    "checked_at": "2026-12-04T10:44:29.236Z"
   }
 ]

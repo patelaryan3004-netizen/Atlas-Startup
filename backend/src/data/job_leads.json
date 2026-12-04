@@ -105,24 +105,6 @@
     "seen_on": [
       {
         "firm": "airtree",
-        "url": "https://au.linkedin.com/jobs/view/account-executive-at-firmable-4489408232?position=6&pageNum=0&refId=R4jEmdr%2FG%2F4xRBfmxG2puA%3D%3D&trackingId=UIQhU0L2nhjYAFLip20EZQ%3D%3D",
-        "title": "Account Executive",
-        "at": "2026-12-02T06:49:47.115Z"
-      },
-      {
-        "firm": "airtree",
-        "url": "https://au.linkedin.com/jobs/view/data-it-support-analyst-at-firmable-4489407272?position=2&pageNum=0&refId=R4jEmdr%2FG%2F4xRBfmxG2puA%3D%3D&trackingId=DQSQqCOJfmfhhE391pFiJQ%3D%3D",
-        "title": "Data & IT Support Analyst",
-        "at": "2026-12-02T06:49:47.115Z"
-      },
-      {
-        "firm": "airtree",
-        "url": "https://au.linkedin.com/jobs/view/sales-development-representative-at-firmable-4462735306?position=7&pageNum=0&refId=n4ilK9a3a9Qg9j%2BgNsfsMA%3D%3D&trackingId=7g5RPpSlVRq0QIeQ%2FhFUvw%3D%3D",
-        "title": "Sales Development Representative",
-        "at": "2026-12-03T11:25:22.762Z"
-      },
-      {
-        "firm": "airtree",
         "url": "https://au.linkedin.com/jobs/view/account-executive-at-firmable-4489408232?position=6&pageNum=0&refId=n4ilK9a3a9Qg9j%2BgNsfsMA%3D%3D&trackingId=bAStJjwFOx%2FdcnEQeEriQQ%3D%3D",
         "title": "Account Executive",
         "at": "2026-12-03T11:25:22.762Z"
@@ -132,10 +114,28 @@
         "url": "https://au.linkedin.com/jobs/view/data-it-support-analyst-at-firmable-4489407272?position=2&pageNum=0&refId=n4ilK9a3a9Qg9j%2BgNsfsMA%3D%3D&trackingId=Mldu6NTTX6VM2aoqGl15Bw%3D%3D",
         "title": "Data & IT Support Analyst",
         "at": "2026-12-03T11:25:22.762Z"
+      },
+      {
+        "firm": "airtree",
+        "url": "https://au.linkedin.com/jobs/view/account-executive-at-firmable-4489408232?position=5&pageNum=0&refId=3da%2FxlcCazOGwZSpmdjFIQ%3D%3D&trackingId=djGObToHVw8fq9pa7%2BRuBw%3D%3D",
+        "title": "Account Executive",
+        "at": "2026-12-04T10:38:14.247Z"
+      },
+      {
+        "firm": "airtree",
+        "url": "https://au.linkedin.com/jobs/view/sales-development-representative-at-firmable-4462735306?position=6&pageNum=0&refId=3da%2FxlcCazOGwZSpmdjFIQ%3D%3D&trackingId=Suf30318HBzphYjZrKh9gg%3D%3D",
+        "title": "Sales Development Representative",
+        "at": "2026-12-04T10:38:14.247Z"
+      },
+      {
+        "firm": "airtree",
+        "url": "https://au.linkedin.com/jobs/view/data-it-support-analyst-at-firmable-4489407272?position=2&pageNum=0&refId=3da%2FxlcCazOGwZSpmdjFIQ%3D%3D&trackingId=l%2BOdFsjyCk1j%2FQqrCRzYUQ%3D%3D",
+        "title": "Data & IT Support Analyst",
+        "at": "2026-12-04T10:38:14.247Z"
       }
     ],
     "first_seen_at": "2026-11-20T14:29:52.306Z",
-    "last_seen_at": "2026-12-03T11:25:22.762Z",
+    "last_seen_at": "2026-12-04T10:38:14.247Z",
     "note": "Named by a venture firm's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   },
   {
@@ -1245,10 +1245,22 @@
         "url": "https://jobs.innovationbay.com/companies/fivecast",
         "title": "Fivecast | Innovation Bay company list",
         "at": "2026-11-20T16:30:02.331Z"
+      },
+      {
+        "firm": "innovation-bay",
+        "url": "https://fivecast.applytojob.com/apply/LkIR0HBR2b/Technical-Product-Manager",
+        "title": "Technical Product Manager",
+        "at": "2026-12-04T10:44:27.801Z"
+      },
+      {
+        "firm": "innovation-bay",
+        "url": "https://fivecast.applytojob.com/apply/dewFsoifkX/AI-Architect",
+        "title": "AI Architect",
+        "at": "2026-12-04T10:44:27.801Z"
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-11-20T16:43:17.508Z",
+    "last_seen_at": "2026-12-04T10:44:27.801Z",
     "note": "Named by Innovation Bay's job board company list with an Australian place; the directory does not hold it. Approve it to add it, or reject it.",
     "profile": {
       "website": "http://fivecast.com",
@@ -3529,7 +3541,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-11-20T16:30:02.331Z",
+    "last_seen_at": "2026-12-04T10:44:27.801Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://azcende.com",
@@ -3551,7 +3563,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/azcende-2",
-      "read_at": "2026-11-20T16:05:03.091Z"
+      "read_at": "2026-12-04T10:41:53.419Z"
     }
   },
   {
@@ -4426,7 +4438,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-11-20T16:30:02.331Z",
+    "last_seen_at": "2026-12-04T10:44:27.801Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://perennial.net.au",
@@ -4447,7 +4459,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/perennial-partners-2",
-      "read_at": "2026-11-20T16:12:03.279Z"
+      "read_at": "2026-12-04T10:43:03.172Z"
     }
   },
   {
@@ -6977,19 +6989,37 @@
     "seen_on": [
       {
         "firm": "innovation-bay",
-        "url": "https://recruitment.macquarie.com/en_US/careers/JobDetail?jobId=22782",
-        "title": "Senior Product Manager - Home Lending",
-        "at": "2026-11-23T21:22:53.598Z"
+        "url": "https://recruitment.macquarie.com/en_US/careers/JobDetail?jobId=25201",
+        "title": "Investment Analyst - Wealth Platform & Managed Accounts",
+        "at": "2026-12-04T10:44:27.801Z"
       },
       {
         "firm": "innovation-bay",
-        "url": "https://recruitment.macquarie.com/en_US/careers/JobDetail?jobId=25109",
-        "title": "Lending Platform - Business Analysis",
-        "at": "2026-11-30T22:33:00.733Z"
+        "url": "https://recruitment.macquarie.com/en_US/careers/JobDetail?jobId=25196",
+        "title": "Change and Delivery Lead",
+        "at": "2026-12-04T10:44:27.801Z"
+      },
+      {
+        "firm": "innovation-bay",
+        "url": "https://recruitment.macquarie.com/en_US/careers/JobDetail?jobId=25191",
+        "title": "AI and Automation Analyst - Market Risk",
+        "at": "2026-12-04T10:44:27.801Z"
+      },
+      {
+        "firm": "innovation-bay",
+        "url": "https://recruitment.macquarie.com/en_US/careers/JobDetail?jobId=25139",
+        "title": "Software Engineer - Reliability Services",
+        "at": "2026-12-04T10:44:27.801Z"
+      },
+      {
+        "firm": "innovation-bay",
+        "url": "https://recruitment.macquarie.com/en_US/careers/JobDetail?jobId=24051",
+        "title": "Investment Analyst - Operational Due Diligence",
+        "at": "2026-12-04T10:44:27.801Z"
       }
     ],
     "first_seen_at": "2026-11-23T21:22:53.598Z",
-    "last_seen_at": "2026-11-30T22:33:00.733Z",
+    "last_seen_at": "2026-12-04T10:44:27.801Z",
     "note": "Named by Innovation Bay's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   },
   {
@@ -7020,10 +7050,16 @@
         "url": "https://jobs.ashbyhq.com/halter/7031068c-4ce1-4622-9abc-98ba6efa6bdf",
         "title": "Product Specialist, Australia - Agriculture - QLD",
         "at": "2026-11-25T19:10:22.416Z"
+      },
+      {
+        "firm": "blackbird",
+        "url": "https://jobs.ashbyhq.com/halter/608c7a67-f33a-4e02-a289-9b94349d0ba7",
+        "title": "Account Manager (Western Victoria)",
+        "at": "2026-12-04T10:37:55.437Z"
       }
     ],
     "first_seen_at": "2026-11-25T19:10:22.416Z",
-    "last_seen_at": "2026-11-25T19:10:22.416Z",
+    "last_seen_at": "2026-12-04T10:37:55.437Z",
     "note": "Named by a venture firm's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   },
   {
@@ -7115,10 +7151,16 @@
         "url": "https://jobs.ashbyhq.com/legora/d1ace02b-12d8-4c3e-b0d5-abf90a3906e8",
         "title": "Account Manager, Strategic Accounts (APAC)",
         "at": "2026-11-27T18:53:57.842Z"
+      },
+      {
+        "firm": "airtree",
+        "url": "https://jobs.ashbyhq.com/legora/8c0b3fea-399e-4cf3-9877-3d6f34bc1dc1",
+        "title": "Legal Engineer, In-house",
+        "at": "2026-12-04T10:38:14.247Z"
       }
     ],
     "first_seen_at": "2026-11-27T18:53:57.842Z",
-    "last_seen_at": "2026-11-27T18:53:57.842Z",
+    "last_seen_at": "2026-12-04T10:38:14.247Z",
     "note": "Named by a venture firm's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   },
   {

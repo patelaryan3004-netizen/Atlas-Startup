@@ -18223,5 +18223,14 @@
     "publisher": "eidosmedia.com",
     "retrieved_at": "2026-11-25T19:15:43.279Z",
     "note": "The company's BambooHR job board, which its careers page links to, read through the board's public feed. Linked from https://www.eidosmedia.com/careers/."
+  },
+  {
+    "id": "archistar-workable-jobs",
+    "kind": "company_website",
+    "url": "https://apply.workable.com/archistar/",
+    "title": "Workable job board",
+    "publisher": "archistar.ai",
+    "retrieved_at": "2026-12-04T10:44:32.225Z",
+    "note": "The company's Workable job board, which its careers page links to, read through the board's public feed. Linked from https://www.archistar.ai/careers/."
   }
 ]
