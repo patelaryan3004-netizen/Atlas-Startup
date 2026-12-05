@@ -253,6 +253,25 @@
     "added_at": "2026-11-25T19:15:13.567Z"
   },
   {
+    "id": "bugcrowd-greenhouse-review",
+    "company_id": "bugcrowd",
+    "provider": "greenhouse",
+    "token": "bugcrowd",
+    "board_url": "https://boards.greenhouse.io/bugcrowd",
+    "status": "review",
+    "basis": "Named by Square Peg's job board (Technical Solutions Engineer links to greenhouse board \"bugcrowd\"). Not yet confirmed from Bugcrowd's own careers page or through its own feed, so it is not read.",
+    "note": "2026-12-05: The employer's own feed (11 listed) does not list the job the venture board showed (\"Technical Solutions Engineer\"): it may have closed.",
+    "added_at": "2026-12-05T02:52:44.599Z",
+    "sighted": [
+      {
+        "firm": "square-peg",
+        "url": "https://boards.greenhouse.io/bugcrowd/jobs/8439479",
+        "title": "Technical Solutions Engineer"
+      }
+    ],
+    "checked_at": "2026-12-05T02:58:28.051Z"
+  },
+  {
     "id": "buildkite-greenhouse-jobs",
     "company_id": "buildkite",
     "provider": "greenhouse",
@@ -359,7 +378,7 @@
     "board_url": "https://jobs.lever.co/cxnpl",
     "status": "review",
     "basis": "Named by AirTree Ventures's job board (Service Delivery Manager, Lending Operations links to lever board \"cxnpl\"). Not yet confirmed from Constantinople's own careers page or through its own feed, so it is not read.",
-    "note": "2026-11-27: The employer's feed lists the job, but the board's name \"cxnpl\" is not the company's name and not its website's.",
+    "note": "2026-12-05: The employer's feed lists the job, but the board's name \"cxnpl\" is not the company's name and not its website's.",
     "added_at": "2026-11-27T18:53:57.842Z",
     "sighted": [
       {
@@ -373,7 +392,7 @@
         "title": "Manager, Lending Operations"
       }
     ],
-    "checked_at": "2026-11-27T18:59:25.848Z"
+    "checked_at": "2026-12-05T02:58:28.838Z"
   },
   {
     "id": "covidence-breezy-jobs",
