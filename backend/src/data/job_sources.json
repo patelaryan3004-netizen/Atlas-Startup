@@ -283,6 +283,45 @@
     "added_at": "2026-11-13T02:27:35.633Z"
   },
   {
+    "id": "buildkite-greenhouse-review",
+    "company_id": "buildkite",
+    "provider": "greenhouse",
+    "token": "buildkite",
+    "board_url": "https://boards.greenhouse.io/buildkite",
+    "status": "review",
+    "basis": "Named by AirTree Ventures's job board (Social Media Specialist links to greenhouse board \"buildkite\"). Not yet confirmed from Buildkite's own careers page or through its own feed, so it is not read.",
+    "note": "2026-12-05: The employer's own feed (16 listed) does not list the job the venture board showed (\"Social Media Specialist\"): it may have closed.",
+    "added_at": "2026-12-05T17:54:54.080Z",
+    "sighted": [
+      {
+        "firm": "airtree",
+        "url": "https://boards.greenhouse.io/buildkite/jobs/5501839008",
+        "title": "Social Media Specialist"
+      },
+      {
+        "firm": "airtree",
+        "url": "https://boards.greenhouse.io/buildkite/jobs/5501843008",
+        "title": "Senior Paid Media Manager"
+      },
+      {
+        "firm": "airtree",
+        "url": "https://boards.greenhouse.io/buildkite/jobs/5502890008",
+        "title": "Director of Developer Marketing"
+      },
+      {
+        "firm": "airtree",
+        "url": "https://boards.greenhouse.io/buildkite/jobs/5502824008",
+        "title": "Director of Demand Generation"
+      },
+      {
+        "firm": "airtree",
+        "url": "https://boards.greenhouse.io/buildkite/jobs/5502688008",
+        "title": "Customer Marketing Manager"
+      }
+    ],
+    "checked_at": "2026-12-05T18:00:44.768Z"
+  },
+  {
     "id": "carma-pinpoint-jobs",
     "company_id": "carma",
     "provider": "pinpoint",
@@ -1218,11 +1257,6 @@
     "sighted": [
       {
         "firm": "airtree",
-        "url": "https://apply.workable.com/zoomo/j/40D71469E5",
-        "title": "Software Engineer (Full Stack)"
-      },
-      {
-        "firm": "airtree",
         "url": "https://apply.workable.com/zoomo/j/BFF599FA1F",
         "title": "Bicycle Mechanic"
       },
@@ -1240,6 +1274,11 @@
         "firm": "airtree",
         "url": "https://apply.workable.com/zoomo/j/311C602431",
         "title": "Lead Mechanic"
+      },
+      {
+        "firm": "airtree",
+        "url": "https://apply.workable.com/zoomo/j/51BFA4EE67",
+        "title": "Growth Marketing Specialist"
       }
     ],
     "checked_at": "2026-12-04T10:44:29.236Z"

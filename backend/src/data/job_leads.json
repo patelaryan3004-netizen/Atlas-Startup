@@ -111,12 +111,6 @@
     "seen_on": [
       {
         "firm": "airtree",
-        "url": "https://au.linkedin.com/jobs/view/sales-development-representative-at-firmable-4462735306?position=6&pageNum=0&refId=3da%2FxlcCazOGwZSpmdjFIQ%3D%3D&trackingId=Suf30318HBzphYjZrKh9gg%3D%3D",
-        "title": "Sales Development Representative",
-        "at": "2026-12-04T10:38:14.247Z"
-      },
-      {
-        "firm": "airtree",
         "url": "https://au.linkedin.com/jobs/view/data-it-support-analyst-at-firmable-4489407272?position=2&pageNum=0&refId=3da%2FxlcCazOGwZSpmdjFIQ%3D%3D&trackingId=l%2BOdFsjyCk1j%2FQqrCRzYUQ%3D%3D",
         "title": "Data & IT Support Analyst",
         "at": "2026-12-04T10:38:14.247Z"
@@ -138,10 +132,16 @@
         "url": "https://au.linkedin.com/jobs/view/data-it-support-analyst-at-firmable-4489407272?position=2&pageNum=0&refId=kRTRQryqn7ipinrg0tnr2A%3D%3D&trackingId=L7L4q7hNcLujyJtbZNJ5Ww%3D%3D",
         "title": "Data & IT Support Analyst",
         "at": "2026-12-05T02:52:36.848Z"
+      },
+      {
+        "firm": "airtree",
+        "url": "https://au.linkedin.com/jobs/view/sales-development-representative-at-firmable-4462735306?position=6&pageNum=0&refId=sXNTMpJ32eVHbx7n96SpCw%3D%3D&trackingId=upu3Fe%2B5Wlxh6N5J0FI2Og%3D%3D",
+        "title": "Sales Development Representative",
+        "at": "2026-12-05T17:54:54.080Z"
       }
     ],
     "first_seen_at": "2026-11-20T14:29:52.306Z",
-    "last_seen_at": "2026-12-05T02:52:36.848Z",
+    "last_seen_at": "2026-12-05T17:54:54.080Z",
     "note": "Named by a venture firm's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   },
   {
@@ -217,12 +217,6 @@
     "seen_on": [
       {
         "firm": "innovation-bay",
-        "url": "https://careers.nab.com.au/jobs/senior-associate-credit-structuring-execution-c-ib-vic-melbourne-cbd-vic-australia-23297cdd-aaf0-45cf-8864-f30b6962e7a4",
-        "title": "Senior Associate, Credit Structuring & Execution (C&IB)",
-        "at": "2026-12-05T02:58:26.306Z"
-      },
-      {
-        "firm": "innovation-bay",
         "url": "https://careers.nab.com.au/jobs/customer-advisor-2-quirindi-nsw-nsw-north-inland-region-nsw-australia",
         "title": "Customer Advisor 2 - Quirindi, NSW",
         "at": "2026-12-05T02:58:26.306Z"
@@ -244,10 +238,16 @@
         "url": "https://careers.nab.com.au/jobs/senior-analyst-credit-strategy-vic-melbourne-cbd-vic-australia-nsw-sydney-cbd-nsw",
         "title": "Senior Analyst Credit Strategy",
         "at": "2026-12-05T02:58:26.306Z"
+      },
+      {
+        "firm": "innovation-bay",
+        "url": "https://careers.nab.com.au/jobs/product-owner-ai-c-ib-vic-melbourne-cbd-vic-australia",
+        "title": "Product Owner, AI (C&IB)",
+        "at": "2026-12-05T18:00:09.128Z"
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-12-05T02:58:26.306Z",
+    "last_seen_at": "2026-12-05T18:00:09.128Z",
     "note": "Named by Innovation Bay's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   },
   {
@@ -448,7 +448,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-11-28T17:35:20.751Z",
+    "last_seen_at": "2026-12-05T18:00:09.128Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://tractorventures.com",
@@ -469,7 +469,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/tractor-ventures",
-      "read_at": "2026-11-28T17:31:17.488Z"
+      "read_at": "2026-12-05T17:55:58.540Z"
     }
   },
   {
@@ -3178,7 +3178,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-11-28T17:35:20.751Z",
+    "last_seen_at": "2026-12-05T18:00:09.128Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://startsmallventures.com",
@@ -3197,7 +3197,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/start-small-ventures-2",
-      "read_at": "2026-11-28T17:33:47.781Z"
+      "read_at": "2026-12-05T17:58:38.945Z"
     }
   },
   {
@@ -3360,10 +3360,16 @@
         "url": "https://jobs.innovationbay.com/companies/side-stage-ventures-2",
         "title": "Side Stage Ventures | Innovation Bay company list",
         "at": "2026-11-20T16:30:02.331Z"
+      },
+      {
+        "firm": "innovation-bay",
+        "url": "https://au.linkedin.com/jobs/view/investment-engineer-at-side-stage-ventures-4494511055",
+        "title": "Investment Engineer",
+        "at": "2026-12-05T18:00:09.128Z"
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-11-25T19:15:11.783Z",
+    "last_seen_at": "2026-12-05T18:00:09.128Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://sidestage.vc",
@@ -3781,7 +3787,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-11-28T17:35:20.751Z",
+    "last_seen_at": "2026-12-05T18:00:09.128Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://alberts.co",
@@ -3801,7 +3807,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/alberts-2-3f90ddef-c374-43a9-a2fb-951a2a95350f",
-      "read_at": "2026-11-28T17:33:57.615Z"
+      "read_at": "2026-12-05T17:58:49.072Z"
     }
   },
   {
@@ -3856,7 +3862,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-11-28T17:35:20.751Z",
+    "last_seen_at": "2026-12-05T18:00:09.128Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://shearwater.co",
@@ -3877,7 +3883,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/shearwater-capital-2",
-      "read_at": "2026-11-28T17:34:07.791Z"
+      "read_at": "2026-12-05T17:58:58.723Z"
     }
   },
   {
@@ -5359,7 +5365,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-11-28T17:35:20.751Z",
+    "last_seen_at": "2026-12-05T18:00:09.128Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://skalata.vc",
@@ -5379,7 +5385,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/skalata-2-a6ed323a-73e7-4ed8-a572-5c031a777df6",
-      "read_at": "2026-11-28T17:34:18.163Z"
+      "read_at": "2026-12-05T17:59:08.756Z"
     }
   },
   {
@@ -5763,7 +5769,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-11-28T17:35:20.751Z",
+    "last_seen_at": "2026-12-05T18:00:09.128Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://fundwa.com.au",
@@ -5781,7 +5787,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/fundwa-2-90c913af-decf-4d5a-9497-8476d62154a6",
-      "read_at": "2026-11-28T17:34:27.679Z"
+      "read_at": "2026-12-05T17:59:21.480Z"
     }
   },
   {
@@ -7192,10 +7198,16 @@
         "url": "https://endeavourgroupcareers.com.au/job/liquor-team-member-bws-albury-central-in-albury-nsw-2640-jid-15061",
         "title": "Liquor Team Member - BWS Albury Central",
         "at": "2026-11-28T17:35:20.751Z"
+      },
+      {
+        "firm": "innovation-bay",
+        "url": "https://endeavourgroupcareers.com.au/job/liquor-team-member-bws-gatton-spencer-st-in-gatton-qld-4343-jid-15125",
+        "title": "Liquor Team Member - BWS Gatton Spencer St",
+        "at": "2026-12-05T18:00:09.128Z"
       }
     ],
     "first_seen_at": "2026-11-28T17:35:20.751Z",
-    "last_seen_at": "2026-11-29T17:50:22.794Z",
+    "last_seen_at": "2026-12-05T18:00:09.128Z",
     "note": "Named by Innovation Bay's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   },
   {
@@ -7271,5 +7283,39 @@
     "first_seen_at": "2026-12-05T02:58:26.306Z",
     "last_seen_at": "2026-12-05T02:58:26.306Z",
     "note": "Named by Innovation Bay's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
+  },
+  {
+    "id": "lead-wield",
+    "kind": "unknown_company",
+    "name": "Wield",
+    "status": "needs_review",
+    "seen_on": [
+      {
+        "firm": "blackbird-portfolio",
+        "url": "https://www.blackbird.vc/portfolio/wield",
+        "title": "Wield | Blackbird portfolio",
+        "at": "2026-12-05T18:00:17.299Z"
+      }
+    ],
+    "first_seen_at": "2026-12-05T18:00:17.299Z",
+    "last_seen_at": "2026-12-05T18:00:17.299Z",
+    "note": "Named by Blackbird's official portfolio page; the directory does not hold it. The page does not say where it is: whether it is Australian and a startup is judged from its own website when it is queued (jobsync leads --promote).",
+    "profile": {
+      "website": "https://www.wield.com/",
+      "domain": "wield.com",
+      "description": "Wield is building intelligent, AI-native monetization infrastructure for the AI era, making world-class monetization capabilities accessible to every software company. Founded in 2026 by former Canva executives.",
+      "locations": [],
+      "employees": null,
+      "founded": null,
+      "stage": null,
+      "org_type": null,
+      "industries": [],
+      "active_jobs": null,
+      "source_url": "https://www.blackbird.vc/portfolio/wield",
+      "read_at": "2026-12-05T18:00:17.299Z",
+      "origin": "portfolio",
+      "australian": "unknown",
+      "startup": "likely"
+    }
   }
 ]
