@@ -111,24 +111,6 @@
     "seen_on": [
       {
         "firm": "airtree",
-        "url": "https://au.linkedin.com/jobs/view/data-it-support-analyst-at-firmable-4489407272?position=2&pageNum=0&refId=3da%2FxlcCazOGwZSpmdjFIQ%3D%3D&trackingId=l%2BOdFsjyCk1j%2FQqrCRzYUQ%3D%3D",
-        "title": "Data & IT Support Analyst",
-        "at": "2026-12-04T10:38:14.247Z"
-      },
-      {
-        "firm": "airtree",
-        "url": "https://au.linkedin.com/jobs/view/sales-development-representative-at-firmable-4462735306?position=6&pageNum=0&refId=kRTRQryqn7ipinrg0tnr2A%3D%3D&trackingId=iModOGmudJvNy3QC7oUJdg%3D%3D",
-        "title": "Sales Development Representative",
-        "at": "2026-12-05T02:52:36.848Z"
-      },
-      {
-        "firm": "airtree",
-        "url": "https://au.linkedin.com/jobs/view/account-executive-at-firmable-4489408232?position=5&pageNum=0&refId=kRTRQryqn7ipinrg0tnr2A%3D%3D&trackingId=TQht8xijtMDTAf1fPFoWdA%3D%3D",
-        "title": "Account Executive",
-        "at": "2026-12-05T02:52:36.848Z"
-      },
-      {
-        "firm": "airtree",
         "url": "https://au.linkedin.com/jobs/view/data-it-support-analyst-at-firmable-4489407272?position=2&pageNum=0&refId=kRTRQryqn7ipinrg0tnr2A%3D%3D&trackingId=L7L4q7hNcLujyJtbZNJ5Ww%3D%3D",
         "title": "Data & IT Support Analyst",
         "at": "2026-12-05T02:52:36.848Z"
@@ -138,10 +120,28 @@
         "url": "https://au.linkedin.com/jobs/view/sales-development-representative-at-firmable-4462735306?position=6&pageNum=0&refId=sXNTMpJ32eVHbx7n96SpCw%3D%3D&trackingId=upu3Fe%2B5Wlxh6N5J0FI2Og%3D%3D",
         "title": "Sales Development Representative",
         "at": "2026-12-05T17:54:54.080Z"
+      },
+      {
+        "firm": "airtree",
+        "url": "https://au.linkedin.com/jobs/view/sales-development-representative-at-firmable-4462735306?position=6&pageNum=0&refId=wz2QpGNexygPnbf4M6VbOg%3D%3D&trackingId=qt%2FKeNbpQktT2sulh24pOA%3D%3D",
+        "title": "Sales Development Representative",
+        "at": "2026-12-06T17:49:33.030Z"
+      },
+      {
+        "firm": "airtree",
+        "url": "https://au.linkedin.com/jobs/view/account-executive-at-firmable-4489408232?position=5&pageNum=0&refId=wz2QpGNexygPnbf4M6VbOg%3D%3D&trackingId=pLg%2FcrVwMNcOcEc65yHRbQ%3D%3D",
+        "title": "Account Executive",
+        "at": "2026-12-06T17:49:33.030Z"
+      },
+      {
+        "firm": "airtree",
+        "url": "https://au.linkedin.com/jobs/view/data-it-support-analyst-at-firmable-4489407272?position=2&pageNum=0&refId=wz2QpGNexygPnbf4M6VbOg%3D%3D&trackingId=ZAldi0tCnXkplSjn6X3uDQ%3D%3D",
+        "title": "Data & IT Support Analyst",
+        "at": "2026-12-06T17:49:33.030Z"
       }
     ],
     "first_seen_at": "2026-11-20T14:29:52.306Z",
-    "last_seen_at": "2026-12-05T17:54:54.080Z",
+    "last_seen_at": "2026-12-06T17:49:33.030Z",
     "note": "Named by a venture firm's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   },
   {
@@ -247,7 +247,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-12-05T18:00:09.128Z",
+    "last_seen_at": "2026-12-06T17:56:17.794Z",
     "note": "Named by Innovation Bay's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   },
   {
@@ -3369,7 +3369,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-12-05T18:00:09.128Z",
+    "last_seen_at": "2026-12-06T17:56:17.794Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://sidestage.vc",
@@ -4413,7 +4413,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-11-29T17:50:22.794Z",
+    "last_seen_at": "2026-12-06T17:56:17.794Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://backbonepartners.com.au",
@@ -4433,7 +4433,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/backbone-partners-2",
-      "read_at": "2026-11-29T17:48:32.212Z"
+      "read_at": "2026-12-06T17:54:27.309Z"
     }
   },
   {
@@ -7317,5 +7317,28 @@
       "australian": "unknown",
       "startup": "likely"
     }
+  },
+  {
+    "id": "lead-main-sequence-ventures",
+    "kind": "unknown_company",
+    "name": "Main Sequence Ventures",
+    "status": "needs_review",
+    "seen_on": [
+      {
+        "firm": "innovation-bay",
+        "url": "https://au.linkedin.com/jobs/view/investment-manager-planetary-challenges-at-main-sequence-4498231643",
+        "title": "Investment Manager, Planetary Challenges",
+        "at": "2026-12-06T17:56:17.794Z"
+      },
+      {
+        "firm": "innovation-bay",
+        "url": "https://au.linkedin.com/jobs/view/investment-manager-planetary-challenges-at-main-sequence-4497597594",
+        "title": "Investment Manager, Planetary Challenges",
+        "at": "2026-12-06T17:56:17.794Z"
+      }
+    ],
+    "first_seen_at": "2026-12-06T17:56:17.794Z",
+    "last_seen_at": "2026-12-06T17:56:17.794Z",
+    "note": "Named by Innovation Bay's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   }
 ]
