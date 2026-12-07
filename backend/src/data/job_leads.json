@@ -141,7 +141,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T14:29:52.306Z",
-    "last_seen_at": "2026-12-06T17:49:33.030Z",
+    "last_seen_at": "2026-12-07T22:46:41.271Z",
     "note": "Named by a venture firm's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   },
   {
@@ -2673,7 +2673,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-11-30T22:33:00.733Z",
+    "last_seen_at": "2026-12-07T22:53:41.414Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://coact.vc",
@@ -2691,7 +2691,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/coact-capital-2",
-      "read_at": "2026-11-30T22:29:48.025Z"
+      "read_at": "2026-12-07T22:50:10.524Z"
     }
   },
   {
@@ -2708,7 +2708,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-11-30T22:33:00.733Z",
+    "last_seen_at": "2026-12-07T22:53:41.414Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://springcapital.com.au",
@@ -2728,7 +2728,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/spring-capital",
-      "read_at": "2026-11-30T22:29:58.242Z"
+      "read_at": "2026-12-07T22:50:21.021Z"
     }
   },
   {
@@ -2745,7 +2745,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-11-30T22:33:00.733Z",
+    "last_seen_at": "2026-12-07T22:53:41.414Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://salus.vc",
@@ -2765,7 +2765,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/salus-ventures-2",
-      "read_at": "2026-11-30T22:30:08.151Z"
+      "read_at": "2026-12-07T22:50:32.609Z"
     }
   },
   {
@@ -2933,7 +2933,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-11-30T22:33:00.733Z",
+    "last_seen_at": "2026-12-07T22:53:41.414Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://melt.ventures",
@@ -2953,7 +2953,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/melt-ventures-2",
-      "read_at": "2026-11-30T22:30:22.062Z"
+      "read_at": "2026-12-07T22:50:40.630Z"
     }
   },
   {
@@ -2970,7 +2970,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-11-30T22:33:00.733Z",
+    "last_seen_at": "2026-12-07T22:53:41.414Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://seekinvestments.com",
@@ -2995,7 +2995,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/seek-investments-2",
-      "read_at": "2026-11-30T22:30:28.033Z"
+      "read_at": "2026-12-07T22:50:50.903Z"
     }
   },
   {
@@ -3442,7 +3442,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-11-30T22:33:00.733Z",
+    "last_seen_at": "2026-12-07T22:53:41.414Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://significant.vc",
@@ -3463,7 +3463,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/significant-ventures",
-      "read_at": "2026-11-30T22:30:49.296Z"
+      "read_at": "2026-12-07T22:51:10.626Z"
     }
   },
   {
@@ -3630,7 +3630,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-11-30T22:33:00.733Z",
+    "last_seen_at": "2026-12-07T22:53:41.414Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://mafinancial.com",
@@ -3654,7 +3654,7 @@
       ],
       "active_jobs": 3,
       "source_url": "https://jobs.innovationbay.com/companies/ma-financial-group",
-      "read_at": "2026-11-30T22:30:58.846Z"
+      "read_at": "2026-12-07T22:51:20.657Z"
     }
   },
   {
@@ -3671,7 +3671,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-11-30T22:33:00.733Z",
+    "last_seen_at": "2026-12-07T22:53:41.414Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://sprint.vc",
@@ -3696,7 +3696,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/sprint-ventures-2",
-      "read_at": "2026-11-30T22:31:20.141Z"
+      "read_at": "2026-12-07T22:51:47.472Z"
     }
   },
   {
@@ -7189,25 +7189,37 @@
     "seen_on": [
       {
         "firm": "innovation-bay",
-        "url": "https://endeavourgroupcareers.com.au/job/liquor-team-member-bws-clayfield-in-clayfield-qld-4011-jid-15060",
-        "title": "Liquor Team Member - BWS Clayfield",
-        "at": "2026-11-28T17:35:20.751Z"
+        "url": "https://endeavourgroupcareers.com.au/job/liquor-team-member-bws-cobram-drive-in-cobram-vic-3644-jid-15128",
+        "title": "Liquor Team Member - BWS Cobram Drive",
+        "at": "2026-12-07T22:53:41.414Z"
       },
       {
         "firm": "innovation-bay",
-        "url": "https://endeavourgroupcareers.com.au/job/liquor-team-member-bws-albury-central-in-albury-nsw-2640-jid-15061",
-        "title": "Liquor Team Member - BWS Albury Central",
-        "at": "2026-11-28T17:35:20.751Z"
+        "url": "https://endeavourgroupcareers.com.au/job/head-chef-green-house-tavern-in-coffs-harbour-nsw-2450-jid-15135",
+        "title": "Head Chef - Green House Tavern",
+        "at": "2026-12-07T22:53:41.414Z"
       },
       {
         "firm": "innovation-bay",
-        "url": "https://endeavourgroupcareers.com.au/job/liquor-team-member-bws-gatton-spencer-st-in-gatton-qld-4343-jid-15125",
-        "title": "Liquor Team Member - BWS Gatton Spencer St",
-        "at": "2026-12-05T18:00:09.128Z"
+        "url": "https://endeavourgroupcareers.com.au/job/liquor-team-member-bws-park-sydney-in-erskineville-nsw-2043-jid-15129",
+        "title": "Liquor Team Member - BWS Park Sydney",
+        "at": "2026-12-07T22:53:41.414Z"
+      },
+      {
+        "firm": "innovation-bay",
+        "url": "https://endeavourgroupcareers.com.au/job/liquor-team-member-bws-green-square-in-zetland-nsw-2017-jid-15130",
+        "title": "Liquor Team Member - BWS Green Square",
+        "at": "2026-12-07T22:53:41.414Z"
+      },
+      {
+        "firm": "innovation-bay",
+        "url": "https://endeavourgroupcareers.com.au/job/liquor-team-member-bws-morwell-drive-in-morwell-vic-3840-jid-15134",
+        "title": "Liquor Team Member - BWS Morwell Drive",
+        "at": "2026-12-07T22:53:41.414Z"
       }
     ],
     "first_seen_at": "2026-11-28T17:35:20.751Z",
-    "last_seen_at": "2026-12-05T18:00:09.128Z",
+    "last_seen_at": "2026-12-07T22:53:41.414Z",
     "note": "Named by Innovation Bay's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   },
   {
@@ -7339,6 +7351,40 @@
     ],
     "first_seen_at": "2026-12-06T17:56:17.794Z",
     "last_seen_at": "2026-12-06T17:56:17.794Z",
+    "note": "Named by Innovation Bay's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
+  },
+  {
+    "id": "lead-tracksuit",
+    "kind": "unknown_company",
+    "name": "Tracksuit",
+    "status": "needs_review",
+    "seen_on": [
+      {
+        "firm": "blackbird",
+        "url": "https://jobs.ashbyhq.com/Tracksuit/4f64b076-eb90-46da-b018-f13ceb6a0a76",
+        "title": "Senior Financial Accountant",
+        "at": "2026-12-07T22:46:34.340Z"
+      }
+    ],
+    "first_seen_at": "2026-12-07T22:46:34.340Z",
+    "last_seen_at": "2026-12-07T22:46:34.340Z",
+    "note": "Named by a venture firm's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
+  },
+  {
+    "id": "lead-equity-venture-partners",
+    "kind": "unknown_company",
+    "name": "Equity Venture Partners",
+    "status": "needs_review",
+    "seen_on": [
+      {
+        "firm": "innovation-bay",
+        "url": "https://jobs.lever.co/deputy/0f2b6750-28ab-4cca-b716-eb2a1532fbe2",
+        "title": "Workplace Experience Manager",
+        "at": "2026-12-07T22:53:41.414Z"
+      }
+    ],
+    "first_seen_at": "2026-12-07T22:53:41.414Z",
+    "last_seen_at": "2026-12-07T22:53:41.414Z",
     "note": "Named by Innovation Bay's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   }
 ]
