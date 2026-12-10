@@ -565,7 +565,7 @@ describe('the text on the pages', () => {
     const sizes = new Map(rulesOf(`${styles}\n${news}`).filter(([, body]) => sizeOf(body)).map(([selector, body]) => [selector, sizeOf(body)]));
     const content = [
       '.entity-blurb', '.meta-row', '.index-row', '.index-row-label', '.verified-note', '.vouch-badge', '.concept-label',
-      '.job-card-meta', '.jobs-filters select', '.jobs-filter-count', '.news-meta', '.news-row-title', '.news-excerpt', '.news-checked', '.news-sub', '.news-label', '.news-method', '.news-tab', '.news-read', '.news-funding-title', '.news-none',
+      '.job-card-meta', '.jobs-filters select', '.jobs-filter-count', '.news-meta', '.news-row-title', '.news-excerpt', '.news-checked', '.news-sub', '.news-label', '.news-method', '.news-tab', '.news-read', '.news-funding-title', '.news-none', '.news-tag', '.news-date', '.news-day', '.news-count', '.news-btn', '.news-clear', '.news-lock', '.news-funding-n', '.news-stale', '.news-search input',
       '.curated-card-desc', '.curated-card-count', '.list-banner-desc', '.list-banner-count',
       '.startup-table', '.startup-table thead th', '.st-tags li', '.startup-list-count', '.startup-list-sort', '.startup-layout-btn',
       '.new-week-title', '.new-week-name', '.new-week-what', '.event-badge',

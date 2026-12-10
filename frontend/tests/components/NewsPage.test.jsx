@@ -12,16 +12,18 @@ const story = (id, over = {}) => ({ id, title: `Headline ${id}`, publisher: 'Dai
 const TOPICS = [{ id: 'funding', label: 'Funding' }, { id: 'launches', label: 'Launches' }, { id: 'acquisitions', label: 'Acquisitions' }, { id: 'venture-capital', label: 'Venture capital' }, { id: 'ecosystem', label: 'Ecosystem' }];
 const feed = (over = {}) => ({ window: 'recent', lead: null, supporting: [], funding_week: [], results: [], count: 0, older_count: 0, topics: {}, hasMore: false, nextOffset: null, last_checked_at: hoursAgo(2), stale: false, checked_twice_daily: false, sources: [{ name: 'Daily News', url: 'https://daily.example/' }], topic_list: TOPICS, ...over });
 const photo = (id) => ({ url: `https://img.example/${id}.jpg`, alt: '' });
+const link = (id) => screen.findByRole('link', { name: new RegExp(`^Headline ${id}\\b`) });
 
 describe('NewsPage', () => {
   beforeEach(() => { vi.clearAllMocks(); });
   afterEach(() => { vi.useRealTimers(); });
 
-  it('has a compact header, a slim topic row and a search box, and none of the old wording', async () => {
+  it('has the "News" masthead with the half sun, the supporting line, a topic row and search, and none of the old wording', async () => {
     fetchNewsFeed.mockResolvedValue(feed({ results: [story('a')] }));
     const { container } = render(<NewsPage />);
-    expect(await screen.findByRole('heading', { level: 1, name: 'Australian startup news' })).toBeInTheDocument();
-    expect(screen.getByText('Funding, launches and what comes next.')).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: 'News' })).toBeInTheDocument();
+    expect(container.querySelector('h1 .news-sun')).toHaveAttribute('aria-hidden', 'true');
+    expect(screen.getByText('From Australia’s startup community')).toBeInTheDocument();
     const tabs = within(screen.getByRole('navigation', { name: 'Topics' })).getAllByRole('button').map((b) => b.textContent);
     expect(tabs).toEqual(['Latest', 'Funding', 'Launches', 'Acquisitions', 'Venture capital', 'Ecosystem']);
     expect(screen.getByRole('button', { name: 'Latest' })).toHaveAttribute('aria-current', 'true');
@@ -29,7 +31,7 @@ describe('NewsPage', () => {
     expect(container.textContent).not.toMatch(/six hours|kept for|Get the latest|live feed|exclusive|breaking|trending/i);
   });
 
-  it('shows the last check, and "Checked twice daily" only when the server says the schedule has run', async () => {
+  it('shows the last check quietly, and "Checked twice daily" only when the server says the schedule has run', async () => {
     fetchNewsFeed.mockResolvedValue(feed({ results: [story('a')] }));
     const first = render(<NewsPage />);
     expect(await screen.findByText(/Last checked/)).toBeInTheDocument();
@@ -51,92 +53,134 @@ describe('NewsPage', () => {
     expect(screen.getByText('No stories to show yet.')).toBeInTheDocument();
   });
 
-  it('lays out a lead and two supporting stories, with a deliberate typographic tile when there is no picture', async () => {
+  it('shows a loading skeleton while the news is on its way', async () => {
+    let resolve;
+    fetchNewsFeed.mockReturnValue(new Promise((r) => { resolve = r; }));
+    render(<NewsPage />);
+    expect(screen.getByRole('status', { name: 'Loading the news' })).toBeInTheDocument();
+    await act(async () => { resolve(feed({ results: [story('a')] })); });
+    await link('a');
+    expect(screen.queryByRole('status', { name: 'Loading the news' })).toBeNull();
+  });
+
+  it('lays out the lead beside a panel and three stories beneath it, with a typographic layout when there is no picture', async () => {
     fetchNewsFeed.mockResolvedValue(feed({
       lead: story('lead', { topic_label: 'Funding', amount: '$62m' }),
       supporting: [story('s1', { topic_label: 'Launches' }), story('s2', { topic_label: 'Ecosystem' })],
-      results: [story('r1')],
+      results: [story('r1', { topic_label: 'Funding' }), story('r2'), story('r3')],
     }));
     const { container } = render(<NewsPage />);
-    const grid = await screen.findByRole('region', { name: 'Top stories' });
-    expect(grid).toHaveClass('news-grid-3');
-    const lead = within(grid).getAllByRole('article')[0];
-    expect(within(lead).getByRole('heading', { level: 2, name: /Headline lead/ })).toBeInTheDocument();
+    const lead = await screen.findByRole('article', { name: /Headline lead/ });
     expect(lead).toHaveClass('news-lead-type');
-    expect(within(lead).getByText('$62m')).toBeInTheDocument();
-    expect(grid.querySelectorAll('.news-support-type')).toHaveLength(2);
+    expect(within(lead).getByRole('heading', { level: 2, name: /Headline lead/ })).toBeInTheDocument();
+    expect(within(lead).getByText('$62m')).toBeInTheDocument(); // the amount sticker
+    expect(within(lead).getByRole('link', { name: /Read “Headline lead” at Daily News/ })).toHaveTextContent('Read at Daily News ↗');
+    const trio = screen.getByRole('region', { name: 'More top stories' });
+    const tiles = [...trio.querySelectorAll('.news-t')];
+    expect(tiles.map((t) => t.querySelector('h3').textContent.replace(/ \(opens in a new tab\)/, ''))).toEqual(['Headline s1', 'Headline s2', 'Headline r1']); // two supporting stories and the next of the list
+    expect(tiles.map((t) => t.className.match(/news-t-(ink|paper|photo)/)[1])).toEqual(['paper', 'ink', 'paper']);
     expect(container.querySelectorAll('.news-photo')).toHaveLength(0); // no empty image box
+    // the three are not repeated in the list below
+    const rows = [...container.querySelectorAll('.news-row')].map((r) => r.querySelector('.news-row-title').textContent);
+    expect(rows.join()).toMatch(/Headline r2/);
+    expect(rows.join()).not.toMatch(/Headline (r1|s1|s2|lead)/);
   });
 
   it('shows a picture only when the server sent one, with the publisher\'s caption or an empty alt, and falls back to type when it will not load', async () => {
     fetchNewsFeed.mockResolvedValue(feed({
       lead: story('lead', { topic_label: 'Funding', image: { url: 'https://img.example/lead.jpg', alt: 'Two founders at a desk' } }),
-      supporting: [story('s1', { topic_label: 'Launches', image: photo('s1') })],
-      results: [story('r1', { image: photo('r1') })],
+      supporting: [story('s1', { image: photo('s1') }), story('s2')],
+      results: [story('r1', { image: photo('r1') }), story('r2', { image: photo('r2') })],
     }));
     const { container } = render(<NewsPage />);
-    await screen.findByRole('region', { name: 'Top stories' });
+    await screen.findByRole('article', { name: /Headline lead/ });
     const imgs = [...container.querySelectorAll('img.news-photo')];
-    expect(imgs).toHaveLength(3);
+    expect(imgs).toHaveLength(4); // the lead, one trio story, one more trio story, one row
     expect(imgs[0]).toHaveAttribute('alt', 'Two founders at a desk');
     expect(imgs[1]).toHaveAttribute('alt', '');
     expect(imgs.every((i) => i.getAttribute('referrerpolicy') === 'no-referrer' && i.getAttribute('loading') === 'lazy')).toBe(true);
     expect(container.querySelector('.news-lead')).toHaveClass('news-lead-photo');
     fireEvent.error(imgs[0]);
     await waitFor(() => expect(container.querySelector('.news-lead')).toHaveClass('news-lead-type'));
-    expect(container.querySelectorAll('img.news-photo')).toHaveLength(2);
+    expect(container.querySelector('.news-lead .news-sun-xl')).not.toBeNull(); // the half sun stands in for the picture
+    expect(container.querySelectorAll('img.news-photo')).toHaveLength(3);
   });
 
-  it('adapts when there are fewer than three top stories, or none', async () => {
-    fetchNewsFeed.mockResolvedValue(feed({ lead: story('lead', { topic_label: 'Funding' }), supporting: [story('s1')], results: [story('r1')] }));
+  it('adapts when there are fewer than three stories under the lead, or none at all', async () => {
+    fetchNewsFeed.mockResolvedValue(feed({ lead: story('lead', { topic_label: 'Funding' }), supporting: [story('s1')], results: [] }));
     const first = render(<NewsPage />);
-    expect(await screen.findByRole('region', { name: 'Top stories' })).toHaveClass('news-grid-2');
+    expect(await screen.findByRole('region', { name: 'More top stories' })).toHaveClass('news-trio-1');
     first.unmount();
-    fetchNewsFeed.mockResolvedValue(feed({ lead: story('lead', { topic_label: 'Funding' }), results: [story('r1')] }));
+    fetchNewsFeed.mockResolvedValue(feed({ lead: story('lead', { topic_label: 'Funding' }) }));
     const second = render(<NewsPage />);
-    expect(await screen.findByRole('region', { name: 'Top stories' })).toHaveClass('news-grid-1');
+    await screen.findByRole('article', { name: /Headline lead/ });
+    expect(screen.queryByRole('region', { name: 'More top stories' })).toBeNull();
     second.unmount();
     fetchNewsFeed.mockResolvedValue(feed({ results: [story('r1')] }));
     render(<NewsPage />);
-    await screen.findByRole('link', { name: /^Headline r1/ });
-    expect(screen.queryByRole('region', { name: 'Top stories' })).toBeNull();
+    await link('r1');
+    expect(screen.queryByRole('article', { name: /Headline/ })).toBeNull();
+    expect(screen.queryByRole('region', { name: 'More top stories' })).toBeNull();
   });
 
-  it('lists the latest as rows, each with publisher, date, a topic, and a clear "Read at" link to the publisher', async () => {
-    fetchNewsFeed.mockResolvedValue(feed({ results: [story('a', { topic_label: 'Funding', paywall: 'partial', excerpt: 'A short excerpt.' })] }));
+  it('says so on a quiet day, when stories exist but none qualifies for the top', async () => {
+    fetchNewsFeed.mockResolvedValue(feed({ results: [story('r1')] }));
     render(<NewsPage />);
-    const link = await screen.findByRole('link', { name: /^Headline a/ });
-    expect(link).toHaveAttribute('href', 'https://example.test/a');
-    expect(link).toHaveAttribute('target', '_blank');
-    expect(link).toHaveAttribute('rel', expect.stringContaining('noopener'));
-    const row = link.closest('li');
+    expect(await screen.findByText('A quiet day. Here is the last fortnight.')).toBeInTheDocument();
+  });
+
+  it('lists the latest as dated rows under day headings, each with publisher and topic, and one link to the publisher', async () => {
+    fetchNewsFeed.mockResolvedValue(feed({ results: [
+      story('a', { topic_label: 'Funding', paywall: 'partial', excerpt: 'A short excerpt.', published_at: hoursAgo(5) }),
+      story('b', { published_at: hoursAgo(5) }),
+      story('c', { published_at: hoursAgo(80) }),
+    ] }));
+    const { container } = render(<NewsPage />);
+    const a = await link('a');
+    expect(a).toHaveAttribute('href', 'https://example.test/a');
+    expect(a).toHaveAttribute('target', '_blank');
+    expect(a).toHaveAttribute('rel', expect.stringContaining('noopener'));
+    const row = a.closest('li');
     expect(row).toHaveTextContent('Daily News');
     expect(within(row).getByText('Funding')).toBeInTheDocument();
     expect(within(row).getByText('May need a subscription')).toBeInTheDocument();
     expect(within(row).getByText('A short excerpt.')).toBeInTheDocument();
     expect(row.querySelector('time')).toHaveAttribute('datetime');
-    const read = within(row).getByRole('link', { name: /Read “Headline a” at Daily News/ });
-    expect(read).toHaveAttribute('href', 'https://example.test/a');
-    expect(read).toHaveTextContent('Read at Daily News ↗');
+    expect(row.querySelector('.news-date')).toHaveTextContent(/\d/);
+    expect(within(row).getAllByRole('link')).toHaveLength(1);
+    expect(container.querySelectorAll('li.news-day').length).toBe(2); // two different days
   });
 
-  it('has "Funding this week" beside the list and again after the first few stories (for a phone), and none when there are no funding stories', async () => {
-    const results = Array.from({ length: 6 }, (_, i) => story(`r${i}`));
-    fetchNewsFeed.mockResolvedValue(feed({ results, funding_week: [story('f1', { amount: '$2.9m' }), story('f2')] }));
+  it('does not head a day twice when the funding box splits the list', async () => {
+    const same = hoursAgo(5);
+    fetchNewsFeed.mockResolvedValue(feed({ results: Array.from({ length: 7 }, (_, i) => story(`r${i}`, { published_at: same })), funding_week: [story('f1')] }));
     const { container } = render(<NewsPage />);
-    await screen.findByRole('link', { name: /^Headline r0/ });
+    await link('r0');
+    expect(container.querySelectorAll('li.news-day')).toHaveLength(1);
+  });
+
+  it('has "Funding this week" beside the list and again after the first few stories (for a phone), without repeating the top stories, and none when there are no funding stories', async () => {
+    const results = Array.from({ length: 8 }, (_, i) => story(`r${i}`));
+    fetchNewsFeed.mockResolvedValue(feed({
+      lead: story('lead', { topic_label: 'Funding' }), supporting: [story('s1'), story('s2')],
+      results, funding_week: [story('f1', { amount: '$2.9m' }), story('r0', { amount: '$1m' })],
+    }));
+    const { container } = render(<NewsPage />);
+    await link('lead');
     const boxes = screen.getAllByRole('region', { name: 'Funding this week' });
     expect(boxes).toHaveLength(2);
     expect(container.querySelector('.news-side .news-funding-side')).not.toBeNull();
+    expect(within(boxes[0]).getByText('$2.9m')).toBeInTheDocument();
+    expect(within(boxes[0]).queryByText(/Headline r0/)).toBeNull(); // r0 is one of the three under the lead
+    expect(within(boxes[0]).getByText('[01]')).toBeInTheDocument();
     const inline = container.querySelector('.news-funding-inline');
     expect(inline.previousElementSibling.querySelectorAll('.news-row')).toHaveLength(4); // after the fourth story
-    expect(within(boxes[0]).getByText('$2.9m')).toBeInTheDocument();
   });
 
   it('leaves the funding section out when there is nothing to put in it', async () => {
     fetchNewsFeed.mockResolvedValue(feed({ results: [story('a')], funding_week: [] }));
     const { container } = render(<NewsPage />);
-    await screen.findByRole('link', { name: /^Headline a/ });
+    await link('a');
     expect(screen.queryByRole('region', { name: 'Funding this week' })).toBeNull();
     expect(container.querySelector('.news-side')).toBeNull();
     expect(container.querySelector('.news-body')).toHaveClass('news-body-solo');
@@ -145,7 +189,7 @@ describe('NewsPage', () => {
   it('asks the server for a topic, and for a search once typing pauses, not for each letter', async () => {
     fetchNewsFeed.mockResolvedValue(feed({ results: [story('a')] }));
     render(<NewsPage />);
-    await screen.findByRole('link', { name: /^Headline a/ });
+    await link('a');
     await userEvent.click(screen.getByRole('button', { name: 'Funding' }));
     await waitFor(() => expect(fetchNewsFeed).toHaveBeenLastCalledWith(expect.objectContaining({ topic: 'funding', q: '' })));
     expect(screen.getByRole('button', { name: 'Funding' })).toHaveAttribute('aria-current', 'true');
@@ -158,14 +202,14 @@ describe('NewsPage', () => {
   it('loads more stories after the first, and offers older coverage as a separate step', async () => {
     fetchNewsFeed.mockResolvedValueOnce(feed({ results: [story('a')], hasMore: true, nextOffset: 1, older_count: 7 }));
     render(<NewsPage />);
-    await screen.findByRole('link', { name: /^Headline a/ });
+    await link('a');
     fetchNewsFeed.mockResolvedValueOnce(feed({ results: [story('b')], hasMore: false, nextOffset: null, older_count: 7 }));
     await userEvent.click(screen.getByRole('button', { name: 'Load more' }));
-    expect(await screen.findByRole('link', { name: /^Headline b/ })).toBeInTheDocument();
+    expect(await link('b')).toBeInTheDocument();
     expect(fetchNewsFeed).toHaveBeenLastCalledWith(expect.objectContaining({ offset: 1, window: 'recent' }));
     fetchNewsFeed.mockResolvedValueOnce(feed({ window: 'older', results: [story('old', { published_at: hoursAgo(24 * 30) })] }));
     await userEvent.click(screen.getByRole('button', { name: 'Browse older stories (7)' }));
-    expect(await screen.findByRole('link', { name: /^Headline old/ })).toBeInTheDocument();
+    expect(await link('old')).toBeInTheDocument();
     expect(fetchNewsFeed).toHaveBeenLastCalledWith(expect.objectContaining({ window: 'older', offset: 0 }));
     expect(screen.getByRole('button', { name: 'Back to the last 14 days' })).toBeInTheDocument();
   });
@@ -196,8 +240,9 @@ describe('NewsPage', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('Could not load the news right now');
     first.unmount();
     fetchNewsFeed.mockResolvedValue(feed());
-    render(<NewsPage />);
+    const { container } = render(<NewsPage />);
     await screen.findByText(/No stories to show yet/);
+    expect(container.querySelector('.news-empty .news-sun')).not.toBeNull();
     await userEvent.click(screen.getByRole('button', { name: 'Funding' }));
     expect(await screen.findByText('No stories match.')).toBeInTheDocument();
     await act(async () => { await userEvent.click(screen.getByRole('button', { name: 'Clear filters' })); });
@@ -208,7 +253,7 @@ describe('NewsPage', () => {
     fetchNewsFeed.mockResolvedValue(feed({ results: [story('a')] }));
     const discover = vi.fn();
     render(<NewsPage chrome={{ go: { discover } }} />);
-    await screen.findByRole('link', { name: /^Headline a/ });
+    await link('a');
     await userEvent.click(within(screen.getByRole('navigation', { name: 'Main' })).getByRole('link', { name: 'Discover' }));
     expect(discover).toHaveBeenCalledTimes(1);
     expect(document.title).toBe('Australian startup news · Still Early');

@@ -944,7 +944,7 @@ describe('App', () => {
       await waitFor(() => expect(screen.queryByTestId('curated-lists')).not.toBeInTheDocument());
 
       await userEvent.click((await openMenu()).getByText('News'));
-      expect(await screen.findByRole('heading', { level: 1, name: 'Australian startup news' })).toBeInTheDocument();
+      expect(await screen.findByRole('heading', { level: 1, name: 'News' })).toBeInTheDocument();
       expect(window.location.pathname).toBe('/news');
       expect(screen.queryByTestId('map-view')).not.toBeInTheDocument();
       await userEvent.click(place('Discover')); // the header's own way back to the map
@@ -963,7 +963,7 @@ describe('App', () => {
     it('has them on the page over the map too, and its Explore link goes back to the map', async () => {
       render(<App />);
       await userEvent.click((await openMenu()).getByText('News'));
-      await screen.findByRole('heading', { level: 1, name: 'Australian startup news' });
+      await screen.findByRole('heading', { level: 1, name: 'News' });
       expect(screen.getByRole('link', { name: 'Go to home' })).toHaveAttribute('href', '/');
       await userEvent.click(place('Discover'));
       await waitFor(() => expect(screen.getByTestId('map-view')).toBeInTheDocument());
@@ -1047,7 +1047,7 @@ describe('App', () => {
       for (const [address, check] of [
         ['/jobs', () => screen.getByTestId('jobs-view')],
         ['/lists', () => screen.getByTestId('curated-lists')],
-        ['/news', () => screen.getByRole('heading', { level: 1, name: 'Australian startup news' })],
+        ['/news', () => screen.getByRole('heading', { level: 1, name: 'News' })],
         ['/?view=jobs', () => screen.getByTestId('jobs-view')],
         ['/?view=lists', () => screen.getByTestId('curated-lists')],
       ]) {

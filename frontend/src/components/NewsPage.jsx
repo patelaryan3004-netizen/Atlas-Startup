@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { fetchNewsFeed } from '../api.js';
 import { usePageMeta } from '../hooks/usePageMeta.js';
-import { checkedLabel, publishedLabel, safeHref } from '../newsFormat.js';
+import { checkedLabel, dayHeading, dayOf, publishedLabel, safeHref } from '../newsFormat.js';
 import SiteHeader from './brand/SiteHeader.jsx';
 import '../investors.css';
 import '../news.css';
@@ -16,12 +16,16 @@ const TOPICS = [
 ];
 const PAYWALL_WORDS = { yes: 'Subscribers', partial: 'May need a subscription' };
 const PAGE = 20;
+const TRIO = 3; // stories under the lead
 const INLINE_FUNDING_AFTER = 4; // on a phone the funding list sits after the first few stories
 
 // "A", "A and B", "A, B and C".
 const joinNames = (names) => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`);
 
-// A story's picture, only when the server sent one (the publisher permits it) and only while it loads: a picture that fails is a deliberate typographic tile, never an empty box.
+// The page's one graphic motif: first light, a half sun on a horizon.
+const Sun = ({ className = '' }) => <span className={`news-sun ${className}`} aria-hidden="true" />;
+
+// A story's picture, only when the server sent one (the publisher permits it); a picture that fails to load becomes a deliberate typographic layout, never an empty box.
 function usePicture(story) {
   const [failed, setFailed] = useState(false);
   const url = safeHref(story.image?.url);
@@ -29,18 +33,19 @@ function usePicture(story) {
   return <img className="news-photo" src={url} alt={story.image.alt ?? ''} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailed(true)} />;
 }
 
-function Headline({ story, className = '' }) {
+function Headline({ story, className = '', stretch = false }) {
   const href = safeHref(story.url);
+  const cls = `news-hl ${stretch ? 'news-hl-stretch' : ''} ${className}`;
   return href
-    ? <a className={`news-hl ${className}`} href={href} target="_blank" rel="noopener noreferrer">{story.title}<span className="sr-only"> (opens in a new tab)</span></a>
-    : <span className={`news-hl ${className}`}>{story.title}</span>;
+    ? <a className={cls} href={href} target="_blank" rel="noopener noreferrer">{story.title}<span className="sr-only"> (opens in a new tab)</span></a>
+    : <span className={cls}>{story.title}</span>;
 }
 
 function Meta({ story, topic = true }) {
   const profile = story.company && /^[a-z0-9-]+$/i.test(story.company.slug) ? story.company : null;
   return (
     <p className="news-meta">
-      {topic && story.topic_label && <span className="news-topic">{story.topic_label}</span>}
+      {topic && story.topic_label && <span className="news-tag">{story.topic_label}</span>}
       <span>{story.publisher}</span>
       <time dateTime={story.published_at}>{publishedLabel(story.published_at)}</time>
       {PAYWALL_WORDS[story.paywall] && <span className="news-lock">{PAYWALL_WORDS[story.paywall]}</span>}
@@ -49,72 +54,110 @@ function Meta({ story, topic = true }) {
   );
 }
 
-// The big story: a photograph with the headline over a dark gradient, or, with no photograph, a deliberate navy panel set in type.
+// The lead: a photograph beside a coral-tint panel (7 : 5). With no photograph the same space is a deliberate layout: a large half sun on paper.
 function LeadTile({ story }) {
   const photo = usePicture(story);
+  const href = safeHref(story.url);
   return (
-    <article className={photo ? 'news-tile news-lead news-lead-photo' : 'news-tile news-lead news-lead-type'} aria-labelledby="news-lead-title">
-      {photo}
-      <div className="news-lead-text">
-        <p className="news-meta news-lead-kicker">{story.topic_label ?? 'Latest'}{story.amount && <span className="news-amount">{story.amount}</span>}</p>
+    <article className={`news-lead ${photo ? 'news-lead-photo' : 'news-lead-type'}`} aria-labelledby="news-lead-title">
+      <div className="news-lead-art">
+        {photo ?? (
+          <>
+            {story.topic_label && <span className="news-ghost" aria-hidden="true">{story.topic_label}</span>}
+            <Sun className="news-sun-xl" />
+            <span className="news-horizon" aria-hidden="true" />
+          </>
+        )}
+      </div>
+      <div className="news-lead-panel">
+        <div className="news-lead-top">
+          <span className="news-tag">{story.topic_label ?? 'Latest'}</span>
+          {story.amount && <span className="news-sticker">{story.amount}</span>}
+        </div>
         <h2 id="news-lead-title"><Headline story={story} /></h2>
-        <Meta story={story} topic={false} />
+        <div className="news-lead-foot">
+          <Meta story={story} topic={false} />
+          {href && <a className="news-read" href={href} target="_blank" rel="noopener noreferrer" aria-label={`Read “${story.title}” at ${story.publisher} (opens in a new tab)`}>Read at {story.publisher} <span aria-hidden="true">↗</span></a>}
+        </div>
+        {photo && <Sun className="news-sun-lg" />}
+        {photo && <span className="news-horizon" aria-hidden="true" />}
       </div>
     </article>
   );
 }
 
-// A supporting story: a smaller photograph with the headline on a light surface beneath it, or the same surface set in type alone.
-function SupportTile({ story }) {
+// One of the three stories under the lead, on a shared grid with a different emphasis each: a photograph story (4 : 3, then 16 : 9), or, with no photograph, a navy
+// typographic tile in the middle and a light one beside it.
+function TrioTile({ story, index }) {
   const photo = usePicture(story);
+  const kind = photo ? 'news-t-photo' : index === 1 ? 'news-t-ink' : 'news-t-paper';
   return (
-    <article className={photo ? 'news-tile news-support' : 'news-tile news-support news-support-type'}>
-      {photo && <div className="news-support-photo">{photo}</div>}
-      <div className="news-support-text">
-        {!photo && story.topic_label && <p className="news-meta news-support-kicker">{story.topic_label}</p>}
-        <h3><Headline story={story} /></h3>
-        <Meta story={story} topic={Boolean(photo)} />
+    <article className={`news-t ${kind}`}>
+      {photo && <div className={index === 0 ? 'news-t-art news-ratio-43' : 'news-t-art news-ratio-169'}>{photo}</div>}
+      <div className="news-t-text">
+        {story.topic_label && <span className="news-tag">{story.topic_label}</span>}
+        <h3><Headline story={story} stretch /></h3>
+        <Meta story={story} topic={false} />
       </div>
+      {!photo && index === 1 && <Sun className="news-sun-sm" />}
     </article>
   );
 }
 
 function Row({ story }) {
   const photo = usePicture(story);
-  const href = safeHref(story.url);
   return (
     <li className="news-row">
+      <span className="news-date">{publishedLabel(story.published_at)}</span>
       <div className="news-row-main">
-        <h3 className="news-row-title"><Headline story={story} /></h3>
+        <h3 className="news-row-title"><Headline story={story} stretch /></h3>
         {story.excerpt && <p className="news-excerpt">{story.excerpt}</p>}
         <Meta story={story} />
-        {href && (
-          <a className="news-read" href={href} target="_blank" rel="noopener noreferrer" aria-label={`Read “${story.title}” at ${story.publisher} (opens in a new tab)`}>Read at {story.publisher} <span aria-hidden="true">↗</span></a>
-        )}
       </div>
-      {photo && <div className="news-row-photo">{photo}</div>}
+      <div className={photo ? 'news-row-photo' : 'news-row-photo news-row-none'} aria-hidden={photo ? undefined : 'true'}>{photo}</div>
+      <span className="news-go" aria-hidden="true">↗</span>
     </li>
   );
+}
+
+// The rows, with a small-caps heading over each day. `after` is the story just above (when the list is split by the funding box), so a day is not headed twice.
+function Rows({ stories, after = null }) {
+  const out = [];
+  let last = after ? dayOf(after.published_at) : null;
+  for (const s of stories) {
+    const k = dayOf(s.published_at);
+    if (k && k !== last) { out.push(<li key={`d-${k}-${s.id}`} className="news-day" aria-hidden="true">{dayHeading(s.published_at)}</li>); last = k; }
+    out.push(<Row key={s.id} story={s} />);
+  }
+  return <ul className="news-rows">{out}</ul>;
 }
 
 function FundingBox({ stories, className }) {
   if (!stories.length) return null;
   return (
     <section className={`news-funding ${className}`} aria-label="Funding this week">
-      <h2 className="news-label">Funding this week</h2>
-      <ul className="news-funding-list">
-        {stories.map((s) => (
+      <h2 className="news-label"><Sun className="news-sun-xs" />Funding this week</h2>
+      <ol className="news-funding-list">
+        {stories.map((s, i) => (
           <li key={s.id}>
-            <Headline story={s} className="news-funding-title" />
-            <p className="news-meta">
-              {s.amount && <span className="news-amount">{s.amount}</span>}
-              <span>{s.publisher}</span>
-              <time dateTime={s.published_at}>{publishedLabel(s.published_at)}</time>
-            </p>
+            <span className="news-funding-n" aria-hidden="true">[{String(i + 1).padStart(2, '0')}]</span>
+            <div>
+              {s.amount && <p className="news-amount">{s.amount}</p>}
+              <Headline story={s} className="news-funding-title" />
+              <p className="news-meta"><span>{s.publisher}</span><time dateTime={s.published_at}>{publishedLabel(s.published_at)}</time></p>
+            </div>
           </li>
         ))}
-      </ul>
+      </ol>
     </section>
+  );
+}
+
+function Skeleton() {
+  return (
+    <div className="news-skeleton" role="status" aria-label="Loading the news">
+      {[0, 1, 2, 3].map((i) => <div key={i} className="news-skel-row"><i className="s" /><div><i /><i className="s" /></div><i className="th" /></div>)}
+    </div>
   );
 }
 
@@ -146,6 +189,7 @@ export default function NewsPage({ chrome = {} }) {
     const ctrl = new AbortController();
     generation.current += 1;
     setMore({ busy: false, failed: false });
+    setPage((p) => ({ ...p, status: p.status === 'ready' ? 'ready' : 'loading' }));
     read(0, ctrl.signal)
       .then((r) => {
         if (ctrl.signal.aborted) return;
@@ -177,31 +221,39 @@ export default function NewsPage({ chrome = {} }) {
   const checked = checkedLabel(page.checked);
   const ready = page.status === 'ready';
   const hasGrid = Boolean(page.lead);
+  // The three stories under the lead: the server's supporting stories, then the next of the list; none of them is repeated below or in the funding box.
+  const trio = hasGrid ? [...page.supporting, ...page.results].slice(0, TRIO) : [];
+  const shown = new Set([page.lead?.id, ...trio.map((s) => s.id)].filter(Boolean));
+  const rows = page.results.filter((s) => !shown.has(s.id));
+  const funding = page.funding.filter((s) => !shown.has(s.id));
   const empty = ready && !hasGrid && page.results.length === 0;
-  const head = page.results.slice(0, INLINE_FUNDING_AFTER);
-  const tail = page.results.slice(INLINE_FUNDING_AFTER);
+  const quiet = ready && !hasGrid && page.results.length > 0 && !filtered && period === 'recent';
+  const head = rows.slice(0, INLINE_FUNDING_AFTER);
+  const tail = rows.slice(INLINE_FUNDING_AFTER);
 
   return (
     <div id="investorsView" className="news-page">
       <SiteHeader go={chrome.go} counts={chrome.counts} menu={chrome.menu} />
       <main className="inv-main" id="news-main">
-        <header className="news-head" aria-labelledby="news-title">
-          <h1 id="news-title">Australian startup news</h1>
-          <p className="news-sub">Funding, launches and what comes next.</p>
-          {ready && checked && (
-            <p className="news-checked">
-              Last checked <time dateTime={page.checked}>{checked}</time>
-              {page.twiceDaily && <span> · Checked twice daily</span>}
-            </p>
-          )}
-          {ready && page.stale && (
-            <p className="news-stale" role="status">
-              {checked
-                ? `The news has not been updated since ${checked}. An update may be overdue.`
-                : 'The news has not been checked yet.'}
-            </p>
-          )}
+        <header className="news-mast" aria-labelledby="news-title">
+          <h1 id="news-title">News<Sun className="news-sun-title" /></h1>
+          <div className="news-mast-side">
+            <p className="news-sub">From Australia’s startup community</p>
+            {ready && checked && (
+              <p className="news-checked">
+                Last checked <time dateTime={page.checked}>{checked}</time>
+                {page.twiceDaily && <span> · Checked twice daily</span>}
+              </p>
+            )}
+          </div>
         </header>
+        {ready && page.stale && (
+          <p className="news-stale" role="status">
+            {checked
+              ? `The news has not been updated since ${checked}. An update may be overdue.`
+              : 'The news has not been checked yet.'}
+          </p>
+        )}
 
         <div className="news-bar">
           <nav aria-label="Topics" className="news-tabs-wrap">
@@ -212,62 +264,61 @@ export default function NewsPage({ chrome = {} }) {
               ))}
             </ul>
           </nav>
-          <label className="field news-search">
+          <label className="news-search">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
             <input type="search" value={text} onChange={(e) => setText(e.target.value)} placeholder="Search headlines or companies" aria-label="Search headlines or companies" autoComplete="off" maxLength={100} />
           </label>
         </div>
 
-        {page.status === 'loading' && <p className="news-none" role="status">Loading…</p>}
+        {page.status === 'loading' && <Skeleton />}
         {page.status === 'error' && <p className="news-none" role="alert">Could not load the news right now. Try again in a moment.</p>}
 
-        {hasGrid && (
-          <section className={`news-grid news-grid-${1 + page.supporting.length}`} aria-label="Top stories">
-            <LeadTile story={page.lead} />
-            {page.supporting.length > 0 && (
-              <div className="news-supporting">
-                {page.supporting.map((s) => <SupportTile key={s.id} story={s} />)}
-              </div>
-            )}
+        {hasGrid && <LeadTile story={page.lead} />}
+        {trio.length > 0 && (
+          <section className={`news-trio news-trio-${trio.length}`} aria-label="More top stories">
+            {trio.map((s, i) => <TrioTile key={s.id} story={s} index={i} />)}
           </section>
         )}
 
-        {(ready && !empty) && (
-          <div className={page.funding.length ? 'news-body' : 'news-body news-body-solo'}>
+        {ready && !empty && (
+          <div className={funding.length ? 'news-body' : 'news-body news-body-solo'}>
             <section className="news-latest" aria-label={period === 'older' ? 'Older stories' : 'Latest'}>
-              <h2 className="news-label">{period === 'older' ? 'Older stories' : 'Latest'}</h2>
-              <ul className="news-rows">
-                {head.map((s) => <Row key={s.id} story={s} />)}
-              </ul>
-              <FundingBox stories={page.funding} className="news-funding-inline" />
-              <ul className="news-rows">
-                {tail.map((s) => <Row key={s.id} story={s} />)}
-              </ul>
+              <div className="news-index-head">
+                <h2 className="news-label"><Sun className="news-sun-xs" />{period === 'older' ? 'Older stories' : 'Latest'}</h2>
+                {period === 'recent' && page.count > 0 && <span className="news-count">{page.count} {page.count === 1 ? 'story' : 'stories'} in the last 14 days</span>}
+              </div>
+              {quiet && <p className="news-quiet"><Sun className="news-sun-sm" />A quiet day. Here is the last fortnight.</p>}
+              <Rows stories={head} />
+              <FundingBox stories={funding} className="news-funding-inline" />
+              <Rows stories={tail} after={head.at(-1)} />
               <div className="news-foot">
                 {page.hasMore && (
-                  <button type="button" className="btn btn-secondary news-more" onClick={loadMore} disabled={more.busy}>
+                  <button type="button" className="news-btn" onClick={loadMore} disabled={more.busy}>
                     {more.busy ? 'Loading…' : more.failed ? 'Could not load more: try again' : 'Load more'}
                   </button>
                 )}
                 {period === 'recent' && page.olderCount > 0 && !filtered && (
-                  <button type="button" className="btn btn-quiet news-more" onClick={() => setPeriod('older')}>Browse older stories ({page.olderCount})</button>
+                  <button type="button" className="news-btn news-btn-quiet" onClick={() => setPeriod('older')}>Browse older stories ({page.olderCount})</button>
                 )}
-                {period === 'older' && <button type="button" className="btn btn-quiet news-more" onClick={() => setPeriod('recent')}>Back to the last 14 days</button>}
+                {period === 'older' && <button type="button" className="news-btn news-btn-quiet" onClick={() => setPeriod('recent')}>Back to the last 14 days</button>}
               </div>
             </section>
-            {page.funding.length > 0 && (
+            {funding.length > 0 && (
               <aside className="news-side">
-                <FundingBox stories={page.funding} className="news-funding-side" />
+                <FundingBox stories={funding} className="news-funding-side" />
               </aside>
             )}
           </div>
         )}
 
         {empty && (
-          <p className="news-none">
-            {filtered ? 'No stories match.' : period === 'older' ? 'No older stories yet.' : 'No stories to show yet.'}
-            {filtered && <button type="button" className="news-clear" onClick={clear}>Clear filters</button>}
-          </p>
+          <div className="news-empty">
+            <Sun className="news-sun-md" />
+            <div>
+              <p className="news-empty-title">{filtered ? 'No stories match.' : period === 'older' ? 'No older stories yet.' : 'No stories to show yet.'}</p>
+              {filtered && <button type="button" className="news-clear" onClick={clear}>Clear filters</button>}
+            </div>
+          </div>
         )}
 
         {ready && (

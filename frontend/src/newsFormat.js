@@ -11,6 +11,13 @@ export function publishedLabel(iso, now = Date.now()) {
   return new Intl.DateTimeFormat('en-AU', { timeZone: ZONE, day: 'numeric', month: 'short', year: sameYear ? undefined : 'numeric' }).format(t);
 }
 
+// "Thu 10 Dec": the day heading over a day's stories; the key is that day on Melbourne's clock, so stories of one day sit under one heading. null for a date that is not one.
+export function dayHeading(iso) {
+  const t = parse(iso);
+  return t === null ? null : new Intl.DateTimeFormat('en-AU', { timeZone: ZONE, weekday: 'short', day: 'numeric', month: 'short' }).format(t);
+}
+export const dayOf = (iso) => { const t = parse(iso); return t === null ? null : dayKey(t); };
+
 // "10 Dec, 11:10 am AEDT": when the news was last checked, in Melbourne time, with the zone said. null when it never was.
 export function checkedLabel(iso) {
   const t = parse(iso);
