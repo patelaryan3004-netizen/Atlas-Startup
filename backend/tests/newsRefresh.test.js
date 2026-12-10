@@ -205,7 +205,7 @@ describe('storage', () => {
     const reopened = createNewsStore(dir); // as if the server had restarted
     const data = await reopened();
     const view = queryFeed({ ...data, registry: [] }, { now: NOW });
-    expect([view.lead?.url, ...view.results.map((r) => r.url)].sort()).toEqual(['https://daily.example/a', 'https://daily.example/b']);
+    expect([view.lead?.url, ...view.supporting.map((r) => r.url), ...view.results.map((r) => r.url)].filter(Boolean).sort()).toEqual(['https://daily.example/a', 'https://daily.example/b']);
     expect(view.last_checked_at).toBe('2026-12-10T00:10:00.000Z');
   });
 
@@ -235,5 +235,38 @@ describe('the shared fetcher answers a conditional request', () => {
     const again = await fetcher.get('https://feed.example/rss', { accept: 'application/rss+xml', allow: ['application/rss+xml'], headers: { 'If-None-Match': '"abc"' } });
     expect(again).toMatchObject({ status: 304, text: '' });
     expect(seen[1]['If-None-Match']).toBe('"abc"');
+  });
+});
+
+describe('pictures and the trigger', () => {
+  const withPicture = (link) => `<item><title>Startup X raises $5m seed round</title><link>${link}</link><pubDate>Wed, 09 Dec 2026 23:00:00 +0000</pubDate><media:content url="https://img.example/p.jpg" medium="image"/><media:description>Two founders</media:description></item>`;
+  const feedWith = (item) => `<?xml version="1.0"?><rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/"><channel>${item}</channel></rss>`;
+
+  it('keeps a picture address only for a source whose registry row permits pictures, and never otherwise', async () => {
+    const off = await setup([source({ image_allowed: false })]);
+    await run(off, { [URL1]: feedWith(withPicture('https://daily.example/p1')) });
+    expect((await readArticles(off))[0].image).toBeNull();
+    const on = await setup([source({ image_allowed: true })]);
+    await run(on, { [URL1]: feedWith(withPicture('https://daily.example/p1')) });
+    expect((await readArticles(on))[0].image).toEqual({ url: 'https://img.example/p.jpg', caption: 'Two founders' });
+  });
+
+  it('reads a picture from the item\'s own markup when there is no media tag, and refuses tracking pixels, logos and non-https addresses', async () => {
+    const { parseFeed } = await import('../src/news/parse.js');
+    const html = (img) => `<rss><channel><item><title>T</title><link>https://a.example/x</link><description><![CDATA[<p>hi</p>${img}]]></description></item></channel></rss>`;
+    expect(parseFeed(html('<img src="https://cdn.example/photo.jpg" alt="">')).items[0].image.url).toBe('https://cdn.example/photo.jpg');
+    expect(parseFeed(html('<img src="https://cdn.example/tracking-pixel.gif">')).items[0].image).toBeNull();
+    expect(parseFeed(html('<img src="https://cdn.example/site-logo.png">')).items[0].image).toBeNull();
+    expect(parseFeed(html('<img src="http://cdn.example/photo.jpg">')).items[0].image).toBeNull();
+  });
+
+  it('records when the SCHEDULE last ran a refresh that worked, apart from a person\'s run', async () => {
+    const dir = await setup();
+    await run(dir, { [URL1]: rss([rssItem()]) }, { trigger: 'dispatch' });
+    expect((await readState(dir)).last_scheduled_success_at).toBeNull();
+    await run(dir, { [URL1]: rss([rssItem()]) }, { trigger: 'schedule' });
+    expect((await readState(dir)).last_scheduled_success_at).toBe('2026-12-10T00:10:00.000Z');
+    await run(dir, { [URL1]: refusal('timeout') }, { trigger: 'dispatch' });
+    expect((await readState(dir)).last_scheduled_success_at).toBe('2026-12-10T00:10:00.000Z'); // a failed or manual run never changes it
   });
 });

@@ -1,5 +1,5 @@
 // RSS 2.0 and Atom, read without a library: the fields a news list needs, as plain data. Nothing here fetches anything.
-import { unwrap, plainText } from './text.js';
+import { unwrap, plainText, decodeEntities } from './text.js';
 
 const first = (block, tags) => {
   for (const tag of tags) {
@@ -24,7 +24,30 @@ export function parseDate(raw) {
   return Number.isFinite(t) ? new Date(t).toISOString() : null;
 }
 
-// -> { format: 'rss' | 'atom', items: [{ title, link, guid, published, modified, categories, description }] }. Throws when the text is not a feed.
+// The picture a feed item carries, if it carries one: a media:content / media:thumbnail / enclosure that is an image, else the first <img> in the item's own markup. Only an https
+// address is kept; the address is data, not a file: nothing is downloaded here. -> { url, caption } | null.
+const NOT_A_PHOTO = /(?:pixel|spacer|1x1|tracking|avatar|gravatar|emoji|sprite|logo)/i;
+function imageOf(block) {
+  const candidates = [];
+  for (const m of block.matchAll(/<media:(?:content|thumbnail)\b([^>]*)>/gi)) {
+    const a = m[1];
+    const url = /url=["']([^"']+)["']/i.exec(a)?.[1];
+    const kind = /(?:medium|type)=["']([^"']+)["']/i.exec(a)?.[1] ?? '';
+    if (url && (!kind || /image/i.test(kind) || /\.(?:jpe?g|png|webp|avif)(?:\?|$)/i.test(url))) candidates.push(url);
+  }
+  for (const m of block.matchAll(/<enclosure\b([^>]*)>/gi)) {
+    const url = /url=["']([^"']+)["']/i.exec(m[1])?.[1];
+    if (url && /type=["']image\//i.test(m[1])) candidates.push(url);
+  }
+  const markup = unwrap(first(block, ['content:encoded', 'content', 'description']) ?? '');
+  for (const m of markup.matchAll(/<img\b[^>]*?\bsrc=["']([^"']+)["']/gi)) candidates.push(m[1]);
+  const url = candidates.map((u) => decodeEntities(u).trim()).find((u) => /^https:\/\//i.test(u) && u.length <= 600 && !NOT_A_PHOTO.test(u));
+  if (!url) return null;
+  const caption = plainText(unwrap(first(block, ['media:description', 'media:title']) ?? '')).slice(0, 200) || null;
+  return { url, caption };
+}
+
+// -> { format: 'rss' | 'atom', items: [{ title, link, guid, published, modified, categories, description, image }] }. Throws when the text is not a feed.
 export function parseFeed(xml) {
   const text = String(xml ?? '');
   const isAtom = /<feed[\s>]/i.test(text) && !/<rss[\s>]/i.test(text);
@@ -41,7 +64,7 @@ export function parseFeed(xml) {
     const categories = [...block.matchAll(/<category\b[^>]*?(?:term=["']([^"']+)["'][^>]*\/>|>([\s\S]*?)<\/category>)/gi)]
       .map((m) => plainText(unwrap(m[1] ?? m[2] ?? ''))).filter(Boolean);
     const description = first(block, isAtom ? ['summary', 'content'] : ['description']) ?? null;
-    return { title, link, guid, published, modified, categories, description: description ? plainText(unwrap(description)) : '' };
+    return { title, link, guid, published, modified, categories, description: description ? plainText(unwrap(description)) : '', image: imageOf(block) };
   });
   return { format: isAtom ? 'atom' : 'rss', items };
 }

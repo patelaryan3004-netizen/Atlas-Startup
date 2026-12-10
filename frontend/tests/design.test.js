@@ -565,7 +565,7 @@ describe('the text on the pages', () => {
     const sizes = new Map(rulesOf(`${styles}\n${news}`).filter(([, body]) => sizeOf(body)).map(([selector, body]) => [selector, sizeOf(body)]));
     const content = [
       '.entity-blurb', '.meta-row', '.index-row', '.index-row-label', '.verified-note', '.vouch-badge', '.concept-label',
-      '.job-card-meta', '.jobs-filters select', '.jobs-filter-count', '.news-meta', '.news-link', '.news-excerpt', '.news-checked', '.news-day', '.news-method', '.news-chip',
+      '.job-card-meta', '.jobs-filters select', '.jobs-filter-count', '.news-meta', '.news-row-title', '.news-excerpt', '.news-checked', '.news-sub', '.news-label', '.news-method', '.news-tab', '.news-read', '.news-funding-title', '.news-none',
       '.curated-card-desc', '.curated-card-count', '.list-banner-desc', '.list-banner-count',
       '.startup-table', '.startup-table thead th', '.st-tags li', '.startup-list-count', '.startup-list-sort', '.startup-layout-btn',
       '.new-week-title', '.new-week-name', '.new-week-what', '.event-badge',

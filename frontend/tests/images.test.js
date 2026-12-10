@@ -79,10 +79,11 @@ describe('every image tag', () => {
   const all = sources().filter((f) => f.endsWith('.jsx')).flatMap((file) => [...code(file).matchAll(IMAGE_TAG)].map(([tag]) => ({ file: rel(file), tag })));
 
   it('is found where the logos are drawn (this test would otherwise check nothing)', () => {
+    // the news page draws one, only where the publisher permits a story's picture (components/NewsPage.jsx)
     // the logos beside a name are drawn in one place now, the shared avatar (EntityCard: the cards, the rows, the previews and the company's panel); the investors' own are the other
     // (components/investors/common.jsx draws two: a firm's logo and a person's picture, which is drawn only from a secure address a record holds)
     // (the hiring desk draws two: a company's mark, and a place card's picture: components/jobs/parts.jsx)
-    expect(all.map((i) => i.file).sort()).toEqual(['components/EntityCard.jsx', 'components/gallery/Cover.jsx','components/investors/common.jsx', 'components/investors/common.jsx', 'components/jobs/parts.jsx', 'components/jobs/parts.jsx', 'components/landing/Hero.jsx']);
+    expect(all.map((i) => i.file).sort()).toEqual(['components/EntityCard.jsx', 'components/NewsPage.jsx', 'components/gallery/Cover.jsx','components/investors/common.jsx', 'components/investors/common.jsx', 'components/jobs/parts.jsx', 'components/jobs/parts.jsx', 'components/landing/Hero.jsx']);
   });
 
   it('has an alt (empty: the name is beside it), and decodes off the main thread', () => {

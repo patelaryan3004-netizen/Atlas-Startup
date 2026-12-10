@@ -4,7 +4,7 @@ import request from 'supertest';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { queryFeed, leadOf, freshness, STALE_AFTER_HOURS } from '../src/news/feed.js';
+import { queryFeed, leadOf, gridOf, fundingWeek, amountOf, freshness, STALE_AFTER_HOURS } from '../src/news/feed.js';
 import { createNewsRouter } from '../src/routes/news.js';
 import { HttpError } from '../src/catalog/respond.js';
 import { validateRegistry, loadRegistry } from '../src/news/registry.js';
@@ -23,7 +23,7 @@ describe('the feed', () => {
 
   it('lists the last 14 days newest first, with older coverage reached separately', () => {
     const recent = queryFeed({ articles, state: state() }, { now: NOW });
-    expect([recent.lead.id, ...recent.results.map((r) => r.id)]).toEqual(['a', 'b', 'c']);
+    expect([recent.lead.id, ...recent.supporting.map((r) => r.id), ...recent.results.map((r) => r.id)]).toEqual(['a', 'b', 'c']);
     expect(recent.older_count).toBe(2);
     const older = queryFeed({ articles, state: state() }, { window: 'older', now: NOW });
     expect(older.results.map((r) => r.id)).toEqual(['d', 'e']);
@@ -49,11 +49,13 @@ describe('the feed', () => {
     const many = Array.from({ length: 30 }, (_, i) => art(`m${i}`, 1 + i, { topic: 'funding' }));
     const first = queryFeed({ articles: many, state: state() }, { now: NOW, limit: 10 });
     expect(first.lead.id).toBe('m0');
+    expect(first.supporting.map((s) => s.id)).toEqual(['m1', 'm2']);
+    expect(first.results[0].id).toBe('m3'); // the grid is not repeated in the list
     expect(first.results).toHaveLength(10);
     expect(first).toMatchObject({ hasMore: true, nextOffset: 10 });
     const next = queryFeed({ articles: many, state: state() }, { now: NOW, limit: 10, offset: 10 });
     expect(next.lead).toBeNull();
-    expect(next.results[0].id).toBe('m11');
+    expect(next.results[0].id).toBe('m13');
   });
 });
 
@@ -211,5 +213,67 @@ describe('what a refresh commits and deploys', () => {
     expect(decide({ articlesChanged: false, successAdvanced: true, slot: '2026-12-10 AM' })).toMatchObject({ commit: true, deploy: true });
     expect(decide({ articlesChanged: false, successAdvanced: true, slot: '2026-12-10 PM' })).toMatchObject({ commit: true, deploy: false });
     expect(decide({ articlesChanged: false, successAdvanced: false, slot: '2026-12-10 AM' })).toMatchObject({ commit: false, deploy: false });
+  });
+});
+
+describe('the top of the page: a lead and two supporting stories', () => {
+  const from = (id, h, publisher, over = {}) => art(id, h, { publisher, topic: 'funding', ...over });
+
+  it('is the lead, then the next two newest topic stories of the week, from other publishers when there are some', () => {
+    const list = [from('a', 2, 'Daily'), from('b', 3, 'Daily'), from('c', 5, 'Weekly'), from('d', 6, 'Monthly'), from('e', 7, 'Daily')];
+    const { lead, supporting } = gridOf(list, NOW);
+    expect(lead.id).toBe('a');
+    expect(supporting.map((s) => s.id)).toEqual(['c', 'd']); // b is also Daily: other publishers first
+  });
+
+  it('adapts when there are fewer than three: two stories, one, or none; and never uses subscriber content, an unclassified story or one older than a week', () => {
+    expect(gridOf([from('a', 2, 'Daily'), from('b', 3, 'Weekly')], NOW).supporting.map((s) => s.id)).toEqual(['b']);
+    expect(gridOf([from('a', 2, 'Daily')], NOW).supporting).toEqual([]);
+    expect(gridOf([from('a', 2, 'Daily', { paywall: 'partial' }), from('b', 3, 'W', { topic: null })], NOW)).toEqual({ lead: null, supporting: [] });
+    expect(gridOf([from('a', 2, 'Daily'), from('old', 24 * 9, 'Weekly')], NOW).supporting).toEqual([]);
+  });
+
+  it('is only sent with the plain first page; a topic or a search shows no grid, and the later pages are the list', () => {
+    const list = [from('a', 2, 'Daily'), from('b', 3, 'Weekly'), from('c', 5, 'Monthly')];
+    expect(queryFeed({ articles: list, state: state() }, { now: NOW }).supporting).toHaveLength(2);
+    expect(queryFeed({ articles: list, state: state() }, { now: NOW, topic: 'funding' }).supporting).toEqual([]);
+    expect(queryFeed({ articles: list, state: state() }, { now: NOW, offset: 1 }).supporting).toEqual([]);
+  });
+});
+
+describe('Funding this week', () => {
+  it('lists up to five funding stories of the last 7 days, newest first, not the ones in the grid, and nothing when there are none', () => {
+    const list = [art('a', 2, { topic: 'funding' }), art('b', 3, { topic: 'funding' }), art('c', 5, { topic: 'funding' }), ...Array.from({ length: 6 }, (_, i) => art(`f${i}`, 10 + i, { topic: 'funding' })), art('l', 4, { topic: 'launches' }), art('old', 24 * 9, { topic: 'funding' })];
+    const view = queryFeed({ articles: list, state: state() }, { now: NOW });
+    const grid = new Set([view.lead.id, ...view.supporting.map((s) => s.id)]);
+    expect(view.funding_week).toHaveLength(5);
+    expect(view.funding_week.every((f) => !grid.has(f.id) && f.topic === 'funding')).toBe(true);
+    expect(view.funding_week.map((f) => f.id)).toEqual(['c', 'f0', 'f1', 'f2', 'f3']); // the grid took a, b and the launch l
+    expect(queryFeed({ articles: [art('x', 3, { topic: 'launches' })], state: state() }, { now: NOW }).funding_week).toEqual([]);
+    expect(fundingWeek([], NOW)).toEqual([]);
+  });
+
+  it('shows an amount only when the headline states it, as written, and none otherwise', () => {
+    expect(amountOf('Hercules raises $62m in Series A')).toBe('$62m');
+    expect(amountOf('Startup lands A$2.9 million seed round')).toBe('A$2.9 million');
+    expect(amountOf('Firm closes US$20m round')).toBe('US$20m');
+    expect(amountOf('Elita gets a capital raise and a new product')).toBeNull();
+    const v = queryFeed({ articles: [art('a', 2, { topic: 'funding', title: 'Hercules raises $62m' }), art('b', 3, { topic: 'launches', title: 'Launch with $5m fanfare' })], state: state() }, { now: NOW });
+    expect(v.lead.amount).toBe('$62m');
+    expect(v.supporting[0].amount).toBeNull(); // only a funding story carries an amount
+  });
+});
+
+describe('pictures and "checked twice daily"', () => {
+  it('serves a picture only when the stored story has one, with the publisher\'s caption as its alt text or an empty alt', () => {
+    const v = queryFeed({ articles: [art('a', 2, { topic: 'funding', image: { url: 'https://img.example/a.jpg', caption: 'Founders in an office' } }), art('b', 3, { topic: 'launches', image: { url: 'https://img.example/b.jpg', caption: null } }), art('c', 5, { topic: 'funding' })], state: state() }, { now: NOW });
+    expect(v.lead.image).toEqual({ url: 'https://img.example/a.jpg', alt: 'Founders in an office' });
+    expect(v.supporting[0].image).toEqual({ url: 'https://img.example/b.jpg', alt: '' });
+    expect(v.supporting[1].image).toBeNull();
+  });
+  it('says twice daily only after the schedule itself has run a refresh that worked, and not while the news is overdue', () => {
+    expect(freshness({ last_success_at: hoursAgo(2) }, NOW).checked_twice_daily).toBe(false);
+    expect(freshness({ last_success_at: hoursAgo(2), last_scheduled_success_at: hoursAgo(2) }, NOW).checked_twice_daily).toBe(true);
+    expect(freshness({ last_success_at: hoursAgo(80), last_scheduled_success_at: hoursAgo(80) }, NOW).checked_twice_daily).toBe(false);
   });
 });

@@ -9,7 +9,7 @@ export const SCHEMA = 1;
 export const MAX_AGE_DAYS = 365;
 export const MAX_ARTICLES = 3000;
 
-export const emptyState = () => ({ schema: SCHEMA, last_run_at: null, last_success_at: null, last_run: null, sources: {} });
+export const emptyState = () => ({ schema: SCHEMA, last_run_at: null, last_success_at: null, last_scheduled_success_at: null, last_run: null, sources: {} });
 
 async function readJson(file, fallback) {
   try { return JSON.parse(await readFile(file, 'utf-8')); } catch (err) { if (err.code === 'ENOENT') return fallback; throw err; }
