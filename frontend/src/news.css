@@ -1,6 +1,6 @@
 /* The news page: an editorial front page, not a stack of cards. A serif headline, a quiet bar of filters, one lead story, then a compact list under day headings.
    Everything reads the shared tokens (styles.css): white page, dark text, forest green for the one accent. */
-.news-page .inv-main { max-width: calc(880px + 2 * var(--page-pad)); }
+#investorsView.news-page .inv-main { max-width: calc(880px + 2 * var(--page-pad)); }
 .news-page .news-head { display: grid; gap: var(--space-1); padding-top: var(--space-2); }
 .news-page .news-head h1 { margin: 0; font-family: var(--font-serif); font-size: var(--fs-h1); font-weight: 400; line-height: 1.02; letter-spacing: -0.02em; text-wrap: balance; }
 .news-page .news-sub { margin: 0; max-width: 56ch; font-size: var(--t-lede); line-height: 1.5; color: var(--text-2); }
