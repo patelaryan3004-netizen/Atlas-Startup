@@ -183,9 +183,19 @@ export function fetchMeta({ onSnapshot } = {}) {
   return getJson(metaUrl(), { failure: 'Failed to fetch filter metadata', onSnapshot });
 }
 
-export async function fetchNews(force = false) {
-  const res = await fetch(`${BASE}/news${force ? '?refresh=1' : ''}`);
+// The latest stories in the short shape the map's ticker and a company's panel read: { source, deals: [{ headline, meta, url }], last_checked_at, stale }.
+// They are read from what the twice-daily refresh stored: asking never makes the server collect anything.
+export async function fetchNews() {
+  const res = await fetch(`${BASE}/news`);
   if (!res.ok) throw new Error('Failed to fetch news');
+  return res.json();
+}
+
+// A page of the news page's stories: { lead, results, count, topics, hasMore, nextOffset, last_checked_at, stale, sources, ... }.
+// window: 'recent' (the last 14 days, the default) or 'older'; topic: a topic id; q: words from a headline or a company's name.
+export async function fetchNewsFeed({ window = 'recent', topic = '', q = '', offset = 0, limit = 20, signal } = {}) {
+  const res = await fetch(`${BASE}/news/feed${toQuery({ window, topic, q, offset: offset ? String(offset) : '', limit: String(limit) })}`, signal ? { signal } : undefined);
+  if (!res.ok) throw Object.assign(new Error('Failed to fetch news'), { status: res.status });
   return res.json();
 }
 

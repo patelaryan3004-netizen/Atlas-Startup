@@ -1,98 +1,54 @@
 import { Router } from 'express';
-import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { HttpError } from '../catalog/respond.js';
+import { offsetParams } from '../http/paging.js';
+import { loadRegistry } from '../news/registry.js';
+import { TOPICS } from '../news/classify.js';
+import { createNewsStore, queryFeed, freshness, RECENT_DAYS } from '../news/feed.js';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const SEED_PATH = path.join(__dirname, '..', 'data', 'seedDeals.json');
+const DEFAULT_DIR = process.env.NEWS_DATA_DIR || path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'data');
+const CACHE = 'public, max-age=300, stale-while-revalidate=600';
 
-const CACHE_MS = 6 * 60 * 60 * 1000; // 6 hours
-let cache = { ts: 0, deals: null, live: false }; // live: the kept headlines were read from the feed (not the short list kept with the site)
+// The news a visitor reads is whatever the last refresh stored (src/news/refresh.js, run twice a day by a workflow): a page load reads files and never goes out to a publisher.
+//   GET /api/news                                         the latest stories, in the older shape the map's ticker and a company's panel read: { source, deals: [{ headline, meta, url }], last_checked_at, stale }
+//   GET /api/news/feed?window=recent|older&topic=&q=&limit=&offset=
+//        { lead, results, count, topics, hasMore, nextOffset, last_checked_at, stale, sources, ... }
+export function createNewsRouter({ dir = DEFAULT_DIR } = {}) {
+  const router = Router();
+  const load = createNewsStore(dir);
+  const registry = async () => { try { return await loadRegistry(dir); } catch { return []; } };
 
-const RSS_URL = `https://news.google.com/rss/search?q=${encodeURIComponent('Australian startup funding')}&hl=en-AU&gl=AU&ceid=AU:en`;
-
-function decodeEntities(s) {
-  return s
-    .replace('<![CDATA[', '')
-    .replace(']]>', '')
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&#39;/g, '’')
-    .replace(/&quot;/g, '"')
-    .trim();
-}
-
-function parseRssItems(xml, limit) {
-  const items = [];
-  const itemRegex = /<item>([\s\S]*?)<\/item>/g;
-  let m;
-  while ((m = itemRegex.exec(xml)) && items.length < limit) {
-    const block = m[1];
-    const title = (block.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || '';
-    const link = (block.match(/<link>([\s\S]*?)<\/link>/) || [])[1] || '';
-    const pubDate = (block.match(/<pubDate>([\s\S]*?)<\/pubDate>/) || [])[1] || '';
-    const source = (block.match(/<source[^>]*>([\s\S]*?)<\/source>/) || [])[1] || '';
-    if (title && link) {
-      items.push({ title: decodeEntities(title), link: decodeEntities(link), pubDate, source: decodeEntities(source) });
-    }
-  }
-  return items;
-}
-
-function toDeal(item) {
-  const date = item.pubDate
-    ? new Date(item.pubDate).toLocaleDateString('en-AU', { day: 'numeric', month: 'short' })
-    : '';
-  return {
-    headline: item.title,
-    meta: [item.source, date].filter(Boolean).join(' · '),
-    url: item.link,
-  };
-}
-
-// Real live source: Google News RSS, no API key required. Throws on any
-// failure so the route can fall back to the seed file rather than error out.
-async function fetchLiveDeals() {
-  const res = await fetch(RSS_URL, { headers: { 'User-Agent': 'au-startup-map/1.0' } });
-  if (!res.ok) throw new Error(`news fetch failed: ${res.status}`);
-  const xml = await res.text();
-  const items = parseRssItems(xml, 20);
-  if (!items.length) throw new Error('no news items parsed');
-  return items.map(toDeal);
-}
-
-async function loadSeedDeals() {
-  const raw = await readFile(SEED_PATH, 'utf-8');
-  return JSON.parse(raw);
-}
-
-const router = Router();
-
-// GET /api/news — recent AU startup deal headlines, cached server-side for 6h. "source" says where they came from: live (just read
-// from the feed), cache (read from the feed within the last 6 hours) or seeded (the short list kept with the site: the feed could not
-// be read, and it stays "seeded" for as long as that list is what is kept).
-// ?refresh=1 bypasses the cache and forces a fresh fetch.
-router.get('/', async (req, res, next) => {
-  try {
-    const force = req.query.refresh === '1' || req.query.force === 'true';
-    const now = Date.now();
-    if (!force && cache.deals && now - cache.ts < CACHE_MS) {
-      return res.json({ source: cache.live ? 'cache' : 'seeded', deals: cache.deals });
-    }
-
+  router.get('/', async (req, res, next) => {
     try {
-      const deals = await fetchLiveDeals();
-      cache = { ts: now, deals, live: true };
-      res.json({ source: 'live', deals });
-    } catch (liveErr) {
-      const deals = await loadSeedDeals();
-      cache = { ts: now, deals, live: false };
-      res.json({ source: 'seeded', deals });
-    }
-  } catch (err) {
-    next(err);
-  }
-});
+      const data = await load();
+      const now = Date.now();
+      const view = queryFeed({ ...data, registry: [] }, { limit: 20, now });
+      const rows = [view.lead, ...view.results].filter(Boolean);
+      const day = new Intl.DateTimeFormat('en-AU', { day: 'numeric', month: 'short', timeZone: 'Australia/Melbourne' });
+      res.set('Cache-Control', CACHE).json({
+        source: 'stored',
+        deals: rows.map((a) => ({ headline: a.title, meta: `${a.publisher} · ${day.format(new Date(a.published_at))}`, url: a.url })),
+        ...freshness(data.state, now),
+      });
+    } catch (err) { next(err); }
+  });
 
-export default router;
+  router.get('/feed', async (req, res, next) => {
+    try {
+      const q = req.query;
+      const window = q.window === undefined ? 'recent' : String(q.window);
+      if (!['recent', 'older'].includes(window)) throw new HttpError(400, 'window must be recent or older');
+      const topic = q.topic === undefined || q.topic === '' || q.topic === 'all' ? null : String(q.topic);
+      if (topic && !TOPICS.some((t) => t.id === topic)) throw new HttpError(400, `topic must be one of ${TOPICS.map((t) => t.id).join(', ')}`);
+      const search = q.q === undefined ? '' : String(q.q).slice(0, 100);
+      const { limit, offset } = offsetParams(q, { max: 50, fallback: 20 });
+      const data = await load();
+      res.set('Cache-Control', CACHE).json({ ...queryFeed({ ...data, registry: await registry() }, { window, topic, q: search, offset, limit }), recent_days: RECENT_DAYS, topic_list: TOPICS });
+    } catch (err) { next(err); }
+  });
+
+  return router;
+}
+
+export default createNewsRouter();

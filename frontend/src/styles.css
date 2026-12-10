@@ -696,17 +696,7 @@ html:not(.js) #root{height:auto;min-height:100%;}
 .list-banner-side{display:flex;flex:none;flex-direction:column;align-items:flex-end;gap:6px;}
 .list-banner-count{font-size:var(--t-small);font-weight:600;color:var(--accent-ink);}
 
-/* The news page: a column of headlines, each a link to the publisher. */
-.news-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 14px;}
-.news-bar .inv-count{margin:0;}
-.news-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;}
-.news-link{
-  display:flex;flex-direction:column;gap:5px;padding:14px 16px;text-decoration:none;color:var(--ink);
-  background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);transition:border-color .15s ease,background-color .15s ease;
-}
-.news-link:hover{border-color:rgb(var(--accent-rgb) / .45);background:var(--bg-subtle);}
-.news-headline{font-size:var(--t-body);font-weight:600;line-height:1.4;}
-.news-meta{font-size:var(--t-small);color:var(--muted);}
+/* The news page's own styles are in news.css. */
 
 @media (max-width:640px){
   .list-banner-side{flex-direction:row;align-items:center;justify-content:space-between;}

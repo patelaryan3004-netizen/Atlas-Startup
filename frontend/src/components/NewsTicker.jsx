@@ -1,28 +1,24 @@
 import { useCallback, useEffect, useState } from 'react';
 import { fetchNews } from '../api.js';
 
-const STATUS_LABEL = { live: 'live', cache: 'cached', seeded: 'seeded' };
+const STATUS_LABEL = { stored: 'latest' };
 
-// The news on the map: a small pill ("News") until it is pressed, then a card with the headlines, a refresh and a way to hide it.
+// The news on the map: a small pill ("News") until it is pressed, then a card with the latest headlines and a way to hide it.
 export default function NewsTicker({ visible, onClose }) {
   const [deals, setDeals] = useState([]);
-  const [status, setStatus] = useState('live');
-  const [refreshing, setRefreshing] = useState(false);
+  const [status, setStatus] = useState('latest');
   const [expanded, setExpanded] = useState(false);
 
-  const load = useCallback((force = false) => {
-    if (force) setRefreshing(true);
-    return fetchNews(force)
-      .then(({ source, deals }) => {
-        setDeals(deals);
-        setStatus(STATUS_LABEL[source] || source);
-      })
-      .catch(() => setStatus('unavailable'))
-      .finally(() => setRefreshing(false));
-  }, []);
+  // The stories stored by the twice-daily refresh: reading them never makes the server collect anything.
+  const load = useCallback(() => fetchNews()
+    .then(({ source, deals, stale }) => {
+      setDeals(deals);
+      setStatus(stale ? 'not updated recently' : STATUS_LABEL[source] || source);
+    })
+    .catch(() => setStatus('unavailable')), []);
 
   useEffect(() => {
-    load(false);
+    load();
   }, [load]);
 
   if (!visible) return null;
@@ -33,10 +29,9 @@ export default function NewsTicker({ visible, onClose }) {
         <>
           <div className="nt-head">
             <button className="nt-title" aria-expanded="true" aria-controls="newsTickerBody" onClick={() => setExpanded(false)}>
-              AU Startup Deals <span className="nt-live">● {refreshing ? 'refreshing…' : status}</span>
+              AU Startup Deals <span className="nt-live">● {status}</span>
             </button>
             <div className="nt-head-actions">
-              <button className="nt-refresh" title="Get the latest news" onClick={() => load(true)} disabled={refreshing}>↻</button>
               <button className="nt-close" title="Hide news" onClick={onClose}>✕</button>
             </div>
           </div>

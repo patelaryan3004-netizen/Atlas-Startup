@@ -1,0 +1,61 @@
+/* The news page: an editorial front page, not a stack of cards. A serif headline, a quiet bar of filters, one lead story, then a compact list under day headings.
+   Everything reads the shared tokens (styles.css): white page, dark text, forest green for the one accent. */
+.news-page .inv-main { max-width: calc(880px + 2 * var(--page-pad)); }
+.news-page .news-head { display: grid; gap: var(--space-1); padding-top: var(--space-2); }
+.news-page .news-head h1 { margin: 0; font-family: var(--font-serif); font-size: var(--fs-h1); font-weight: 400; line-height: 1.02; letter-spacing: -0.02em; text-wrap: balance; }
+.news-page .news-sub { margin: 0; max-width: 56ch; font-size: var(--t-lede); line-height: 1.5; color: var(--text-2); }
+.news-checked { margin: var(--space-1) 0 0; font-size: var(--t-small); color: var(--text-2); }
+.news-checked time { color: var(--text); font-weight: 500; }
+.news-stale { margin: var(--space-1) 0 0; padding: 10px 14px; border: 1px solid var(--border); border-left: 3px solid var(--coral); border-radius: var(--r-sm); background: var(--peach); font-size: var(--t-small); line-height: 1.5; }
+
+/* filters and search */
+.news-tools { display: grid; gap: var(--space-2); margin: var(--space-4) 0 var(--space-3); padding-bottom: var(--space-3); border-bottom: 1px solid var(--border); }
+.news-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.news-chip {
+  min-height: 40px; padding: 0 16px; border: 1px solid var(--border); border-radius: var(--radius-pill); background: var(--bg);
+  color: var(--text); font-family: var(--font); font-size: var(--t-small); font-weight: 500; line-height: 1; cursor: pointer; transition: background-color .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease);
+}
+.news-chip:hover { background: var(--bg-subtle); border-color: rgb(var(--ink-rgb) / .35); }
+.news-chip[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: var(--on-green); }
+.news-chip:focus-visible, .news-more:focus-visible, .news-link:focus-visible, .news-company:focus-visible, .news-clear:focus-visible { outline: var(--focus); outline-offset: 2px; }
+.news-search { max-width: 420px; }
+.news-search .field { height: var(--control-sm); }
+
+/* the lead: the newest classified story of the last three days, set larger; nothing here says it matters most */
+.news-lead { margin: 0 0 var(--space-4); padding-bottom: var(--space-4); border-bottom: 1px solid var(--border); }
+.news-lead .news-kicker { margin: 0 0 var(--space-1); font-size: var(--t-small); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--green); }
+.news-lead h2 { margin: 0; font-family: var(--font-serif); font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); font-weight: 400; line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance; }
+.news-lead .news-link { color: var(--text); font-family: inherit; font-size: inherit; font-weight: inherit; line-height: inherit; text-decoration: none; }
+.news-lead .news-link:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.news-lead .news-excerpt { margin: var(--space-1) 0 0; max-width: 62ch; font-size: var(--t-body); line-height: 1.55; color: var(--text-2); }
+
+/* the list: day headings, then rows divided by hairlines */
+.news-day { margin: var(--space-4) 0 0; font-size: var(--t-small); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--text-2); }
+.news-day:first-child { margin-top: 0; }
+.news-list { margin: 6px 0 0; padding: 0; list-style: none; }
+.news-item { display: grid; gap: 4px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.news-item:last-child { border-bottom: 0; }
+.news-link { color: var(--text); font-size: var(--t-body); font-weight: 600; line-height: 1.4; text-decoration: none; text-wrap: pretty; }
+.news-link:hover { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+.news-excerpt { margin: 0; font-size: var(--t-small); line-height: 1.5; color: var(--text-2); }
+.news-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: var(--t-small); color: var(--text-2); }
+.news-meta .badge { height: 20px; }
+.news-company { color: var(--green); font-weight: 500; text-decoration: none; }
+.news-company:hover { text-decoration: underline; }
+
+/* paging, older stories, the footnote */
+.news-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: var(--space-4) 0 0; }
+.news-more { min-height: 44px; }
+.news-none { margin: var(--space-3) 0; color: var(--text-2); font-size: var(--t-body); }
+.news-clear { margin-left: 8px; padding: 0; border: 0; background: none; color: var(--green); font: inherit; text-decoration: underline; cursor: pointer; }
+.news-method { max-width: 70ch; margin: var(--space-6) 0 0; padding-top: var(--space-2); border-top: 1px solid var(--border); font-size: var(--t-small); line-height: 1.6; color: var(--text-2); }
+.news-method a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+@media (max-width: 640px) {
+  .news-page .news-head h1 { font-size: clamp(2.25rem, 9vw, 2.75rem); }
+  .news-tools { margin-top: var(--space-3); }
+  .news-chip { min-height: 44px; padding: 0 14px; }
+  .news-search { max-width: none; }
+  .news-search .field { height: var(--control); }
+  .news-item { padding: 16px 0; }
+}
