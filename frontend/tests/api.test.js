@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import {
-  fetchMeta, fetchNews, submitStartup, submitEdit, submitFeedback,
+  fetchMeta, fetchNews, fetchNewsFeed, submitStartup, submitEdit, submitFeedback,
   fetchStartupPage, fetchMarkers, fetchSummary, fetchCount, fetchCounts, fetchStartup, fetchStartupsByName, fetchSuggestions, fetchPerson,
   fetchInvestors, fetchInvestorMeta, fetchInvestor, fetchInvestorPerson, fetchInvestorsByName, submitInvestorCorrection, exportUrl,
 } from '../src/api.js';
@@ -58,10 +58,10 @@ describe('api.js', () => {
   });
 
   it('fetchNews calls /api/news and returns the parsed body', async () => {
-    mockFetchOnce({ source: 'live', deals: [] });
+    mockFetchOnce({ source: 'stored', deals: [] });
     const news = await fetchNews();
     expect(global.fetch).toHaveBeenCalledWith('/api/news');
-    expect(news.source).toBe('live');
+    expect(news.source).toBe('stored');
   });
 
   it('fetchNews throws when the response is not ok', async () => {
@@ -69,10 +69,18 @@ describe('api.js', () => {
     await expect(fetchNews()).rejects.toThrow('Failed to fetch news');
   });
 
-  it('fetchNews(true) requests a forced refresh, bypassing the server cache', async () => {
-    mockFetchOnce({ source: 'live', deals: [] });
+  it('fetchNews never asks the server to collect: there is no refresh parameter', async () => {
+    mockFetchOnce({ source: 'stored', deals: [] });
     await fetchNews(true);
-    expect(global.fetch).toHaveBeenCalledWith('/api/news?refresh=1');
+    expect(global.fetch).toHaveBeenCalledWith('/api/news');
+  });
+
+  it('fetchNewsFeed asks for a page, leaving out what is empty', async () => {
+    mockFetchOnce({ lead: null, results: [] });
+    await fetchNewsFeed({ topic: 'funding', q: 'canva', offset: 20 });
+    expect(global.fetch).toHaveBeenCalledWith('/api/news/feed?window=recent&topic=funding&q=canva&offset=20&limit=20', undefined);
+    mockFetchOnce({}, false);
+    await expect(fetchNewsFeed()).rejects.toThrow('Failed to fetch news');
   });
 
   it('submitStartup POSTs JSON to /api/submissions and returns the created record', async () => {

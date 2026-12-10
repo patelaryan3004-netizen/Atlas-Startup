@@ -216,6 +216,8 @@ export function createFetcher({
     if (res.status === 401 || res.status === 403) refuse('access_controlled', `HTTP ${res.status}: access-controlled, so not retried or worked around`, finalUrl);
     if (res.status === 429 || res.status === 503) { coolingDown.add(host); noteWait(host, res); refuse('rate_limited', `HTTP ${res.status}: ${host} asked us to slow down`, finalUrl); }
     if (res.status >= 400) refuse('http_error', `HTTP ${res.status}`, finalUrl);
+    // A conditional request (If-None-Match / If-Modified-Since, sent only by a caller that asks for it) answered "not changed": no body, nothing more to read.
+    if (res.status === 304) return { url: original, finalUrl, status: 304, contentType: '', text: '', validators: { etag: res.headers.get('etag'), lastModified: res.headers.get('last-modified') } };
     if (finalUrl !== original && LOGIN_PATH.test(new URL(finalUrl).pathname) && !LOGIN_PATH.test(new URL(original).pathname)) {
       refuse('access_controlled', 'redirected to a login page', finalUrl);
     }
@@ -232,7 +234,8 @@ export function createFetcher({
       // failure as before the headers, and handled the same way.
       return refuse(err.name === 'TimeoutError' || err.name === 'AbortError' ? 'timeout' : 'network_error', err.message, finalUrl);
     }
-    return binary ? { url: original, finalUrl, status: res.status, contentType: type, body: text } : { url: original, finalUrl, status: res.status, contentType: type, text };
+    const validators = { etag: res.headers.get('etag'), lastModified: res.headers.get('last-modified') };
+    return binary ? { url: original, finalUrl, status: res.status, contentType: type, body: text, validators } : { url: original, finalUrl, status: res.status, contentType: type, text, validators };
   }
 
   // headers: for a licensed API's key. Sent only to the origin first asked for, never

@@ -19,6 +19,7 @@ const explore = css('explore.css');
 const people = css('people.css');
 const info = css('info.css');
 const gallery = css('gallery.css');
+const news = css('news.css');
 
 const token = (text, name) => new RegExp(`${name}\\s*:\\s*([^;]+);`).exec(text)?.[1].trim();
 
@@ -561,10 +562,10 @@ describe('the text on the pages', () => {
   const TEXT = new Set(['var(--t-body)', 'var(--t-small)']);
 
   it('is body and small, the app\'s two text sizes, on the content pages: the card, the table, the lists, the news, the dialogs and the footer', () => {
-    const sizes = new Map(rulesOf(styles).filter(([, body]) => sizeOf(body)).map(([selector, body]) => [selector, sizeOf(body)]));
+    const sizes = new Map(rulesOf(`${styles}\n${news}`).filter(([, body]) => sizeOf(body)).map(([selector, body]) => [selector, sizeOf(body)]));
     const content = [
       '.entity-blurb', '.meta-row', '.index-row', '.index-row-label', '.verified-note', '.vouch-badge', '.concept-label',
-      '.job-card-meta', '.jobs-filters select', '.jobs-filter-count', '.news-meta', '.news-headline',
+      '.job-card-meta', '.jobs-filters select', '.jobs-filter-count', '.news-meta', '.news-link', '.news-excerpt', '.news-checked', '.news-day', '.news-method', '.news-chip',
       '.curated-card-desc', '.curated-card-count', '.list-banner-desc', '.list-banner-count',
       '.startup-table', '.startup-table thead th', '.st-tags li', '.startup-list-count', '.startup-list-sort', '.startup-layout-btn',
       '.new-week-title', '.new-week-name', '.new-week-what', '.event-badge',

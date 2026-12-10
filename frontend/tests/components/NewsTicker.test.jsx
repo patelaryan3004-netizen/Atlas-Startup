@@ -28,27 +28,26 @@ describe('NewsTicker', () => {
     vi.clearAllMocks();
   });
 
-  it('is only a small pill until pressed: no card, no headline, no refresh or hide', async () => {
-    fetchNews.mockResolvedValue({ source: 'live', deals: [deal] });
+  it('is only a small pill until pressed: no card, no headline, no hide', async () => {
+    fetchNews.mockResolvedValue({ source: 'stored', deals: [deal] });
     render(<NewsTicker visible={true} onClose={() => {}} />);
 
-    await screen.findByText(/live/);
+    await screen.findByText(/latest/);
     expect(pill()).toHaveTextContent('News');
     expect(pill()).toHaveAttribute('aria-expanded', 'false');
     expect(screen.queryByText(deal.headline)).not.toBeInTheDocument();
     expect(screen.queryByText(/AU Startup Deals/)).not.toBeInTheDocument();
     expect(screen.queryByTitle('Hide news')).not.toBeInTheDocument();
-    expect(screen.queryByTitle('Get the latest news')).not.toBeInTheDocument();
   });
 
-  it('expands to show the headline and meta for every deal, labeling the status as live', async () => {
-    fetchNews.mockResolvedValue({ source: 'live', deals: [deal] });
+  it('expands to show the headline and meta for every deal, labeling the status as the latest', async () => {
+    fetchNews.mockResolvedValue({ source: 'stored', deals: [deal] });
     render(<NewsTicker visible={true} onClose={() => {}} />);
-    await screen.findByText(/live/);
+    await screen.findByText(/latest/);
 
     await expand();
     expect(screen.getByText(/AU Startup Deals/)).toBeInTheDocument();
-    expect(screen.getByText(/● live/)).toBeInTheDocument();
+    expect(screen.getByText(/● latest/)).toBeInTheDocument();
     expect(screen.getByText(deal.headline)).toBeInTheDocument();
     expect(screen.getByText(deal.meta)).toBeInTheDocument();
     expect(screen.getByText(deal.headline).closest('a')).toHaveAttribute('href', deal.url);
@@ -56,16 +55,16 @@ describe('NewsTicker', () => {
   });
 
   it('says the status to a screen reader on the pill, and in a tooltip', async () => {
-    fetchNews.mockResolvedValue({ source: 'cache', deals: [deal] });
+    fetchNews.mockResolvedValue({ source: 'stored', deals: [deal] });
     render(<NewsTicker visible={true} onClose={() => {}} />);
-    expect(await screen.findByText(/cached/)).toBeInTheDocument();
-    expect(pill()).toHaveAttribute('title', 'AU Startup Deals · cached');
+    expect(await screen.findByText(/latest/)).toBeInTheDocument();
+    expect(pill()).toHaveAttribute('title', 'AU Startup Deals · latest');
   });
 
-  it('labels the status as seeded when the backend had to fall back', async () => {
-    fetchNews.mockResolvedValue({ source: 'seeded', deals: [deal] });
+  it('says so when the stored news has not been updated recently', async () => {
+    fetchNews.mockResolvedValue({ source: 'stored', deals: [deal], stale: true });
     render(<NewsTicker visible={true} onClose={() => {}} />);
-    expect(await screen.findByText(/seeded/)).toBeInTheDocument();
+    expect(await screen.findByText(/not updated recently/)).toBeInTheDocument();
   });
 
   it('shows "unavailable" if the fetch fails, with a muted dot', async () => {
@@ -76,16 +75,16 @@ describe('NewsTicker', () => {
   });
 
   it('renders nothing when visible is false', () => {
-    fetchNews.mockResolvedValue({ source: 'live', deals: [deal] });
+    fetchNews.mockResolvedValue({ source: 'stored', deals: [deal] });
     const { container } = render(<NewsTicker visible={false} onClose={() => {}} />);
     expect(container.firstChild).toBeNull();
   });
 
   it('calls onClose when the hide button is clicked', async () => {
-    fetchNews.mockResolvedValue({ source: 'live', deals: [deal] });
+    fetchNews.mockResolvedValue({ source: 'stored', deals: [deal] });
     const onClose = vi.fn();
     render(<NewsTicker visible={true} onClose={onClose} />);
-    await screen.findByText(/live/);
+    await screen.findByText(/latest/);
 
     await expand();
     await userEvent.click(screen.getByTitle('Hide news'));
@@ -93,9 +92,9 @@ describe('NewsTicker', () => {
   });
 
   it('collapses again to the pill when the title is clicked a second time', async () => {
-    fetchNews.mockResolvedValue({ source: 'live', deals: [deal] });
+    fetchNews.mockResolvedValue({ source: 'stored', deals: [deal] });
     render(<NewsTicker visible={true} onClose={() => {}} />);
-    await screen.findByText(/live/);
+    await screen.findByText(/latest/);
 
     await expand();
     expect(screen.getByText(deal.headline)).toBeInTheDocument();
@@ -105,17 +104,13 @@ describe('NewsTicker', () => {
     expect(pill()).toBeInTheDocument();
   });
 
-  it('refresh button forces a live re-fetch and shows the new deals', async () => {
-    const secondDeal = { headline: 'Fresh headline', meta: 'Melbourne · Series A', url: 'https://example.com/fresh' };
-    fetchNews.mockResolvedValueOnce({ source: 'cache', deals: [deal] });
+  it('has no refresh button: it reads what was stored, and asking never makes the server collect', async () => {
+    fetchNews.mockResolvedValue({ source: 'stored', deals: [deal] });
     render(<NewsTicker visible={true} onClose={() => {}} />);
-    await screen.findByText(/cached/);
-
+    await screen.findByText(/latest/);
     await expand();
-    fetchNews.mockResolvedValueOnce({ source: 'live', deals: [secondDeal] });
-    await userEvent.click(screen.getByTitle('Get the latest news'));
-    expect(await screen.findByText('Fresh headline')).toBeInTheDocument();
-    expect(screen.getByText(/● live/)).toBeInTheDocument();
-    expect(fetchNews).toHaveBeenLastCalledWith(true);
+    expect(screen.queryByTitle('Get the latest news')).not.toBeInTheDocument();
+    expect(fetchNews).toHaveBeenCalledTimes(1);
+    expect(fetchNews).toHaveBeenCalledWith();
   });
 });

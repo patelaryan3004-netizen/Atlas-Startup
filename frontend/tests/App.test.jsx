@@ -18,6 +18,7 @@ vi.mock('../src/api.js', () => ({
   fetchSuggestions: vi.fn(),
   fetchMeta: vi.fn(),
   fetchNews: vi.fn(),
+  fetchNewsFeed: vi.fn(),
   submitStartup: vi.fn(),
   DIRECTORY_URL: '/directory',
 }));
@@ -121,7 +122,7 @@ vi.mock('../src/components/network/ProfileEditor.jsx', () => ({ default: () => <
 vi.mock('../src/components/network/ModerationPage.jsx', () => ({ default: () => <div data-testid="moderation-view" /> }));
 
 import {
-  fetchStartupPage, fetchSummary, fetchMarkers, fetchInstitutionPins, fetchInvestorPins, fetchInvestorMeta, fetchInvestor, fetchInvestors, fetchStartup, fetchStartupsByName, fetchPerson, fetchSuggestions, fetchMeta, fetchNews,
+  fetchStartupPage, fetchSummary, fetchMarkers, fetchInstitutionPins, fetchInvestorPins, fetchInvestorMeta, fetchInvestor, fetchInvestors, fetchStartup, fetchStartupsByName, fetchPerson, fetchSuggestions, fetchMeta, fetchNews, fetchNewsFeed,
 } from '../src/api.js';
 import App from '../src/App.jsx';
 
@@ -192,7 +193,8 @@ describe('App', () => {
     fetchStartupsByName.mockResolvedValue({ results: [] });
     fetchPerson.mockResolvedValue({ name: 'Melanie Perkins', companies: [] });
     fetchSuggestions.mockResolvedValue({ companies: [], people: [], investors: [], industries: [], locations: [] });
-    fetchNews.mockResolvedValue({ source: 'live', deals: [] });
+    fetchNews.mockResolvedValue({ source: 'stored', deals: [] });
+    fetchNewsFeed.mockResolvedValue({ lead: null, results: [], hasMore: false, nextOffset: null, count: 0, older_count: 0, last_checked_at: null, stale: true, sources: [], topic_list: [] });
   });
 
   describe('what it asks the server for', () => {

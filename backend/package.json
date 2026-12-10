@@ -21,7 +21,8 @@
     "jobsync": "node scripts/jobsync.mjs",
     "db:status": "node scripts/db.mjs status",
     "db:migrate": "node scripts/db.mjs migrate",
-    "founding:import": "node scripts/db.mjs founding-import"
+    "founding:import": "node scripts/db.mjs founding-import",
+    "news": "node scripts/news.mjs"
   },
   "dependencies": {
     "cors": "^2.8.5",
