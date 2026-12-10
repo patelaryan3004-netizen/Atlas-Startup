@@ -146,9 +146,24 @@ describe('the registry', () => {
     expect(validateRegistry([{ ...base, status: 'awaiting_review' }]).join()).toMatch(/only a working source/);
     expect(validateRegistry([{ ...base }, { ...base }]).join()).toMatch(/duplicate/);
   });
-  it('ships with no story and no read recorded: a fresh start, no invented coverage', async () => {
-    const articles = JSON.parse(await readFile(path.join(here, '..', 'src', 'data', 'news_articles.json'), 'utf-8'));
-    expect(articles.articles).toEqual([]);
+  it('ships stored news that is sound: each story has a publisher address and a real, past publication time from a registered source, with no duplicate', async () => {
+    const dir = path.join(here, '..', 'src', 'data');
+    const rows = await loadRegistry(dir);
+    const { articles } = JSON.parse(await readFile(path.join(dir, 'news_articles.json'), 'utf-8'));
+    const state = JSON.parse(await readFile(path.join(dir, 'news_state.json'), 'utf-8'));
+    const ids = new Set(rows.map((s) => s.id));
+    const seen = new Set();
+    for (const a of articles) {
+      expect(ids.has(a.source_id), `${a.url}: source ${a.source_id} is not in the registry`).toBe(true);
+      expect(a.url, a.id).toMatch(/^https:\/\//);
+      expect(Number.isNaN(Date.parse(a.published_at)), `${a.url}: published_at`).toBe(false);
+      expect(Date.parse(a.published_at), `${a.url}: published in the future`).toBeLessThanOrEqual(Date.parse(state.last_run_at ?? new Date().toISOString()) + 86400000);
+      expect(a.first_seen_at >= a.published_at || a.modified_at !== undefined, a.id).toBe(true);
+      expect(seen.has(a.key), `${a.url}: duplicate`).toBe(false);
+      seen.add(a.key);
+    }
+    if (articles.length) expect(state.last_success_at, 'stories without a recorded successful read').toBeTruthy();
+    expect(articles.map((a) => a.published_at)).toEqual([...articles.map((a) => a.published_at)].sort().reverse());
   });
 });
 

@@ -40,7 +40,7 @@ Checked on 10 December 2026 with a real refresh into an isolated copy of the dat
 | Startup Daily | working | 7 | RSS; robots allow |
 | SmartCompany (startups) | working | 10 | RSS |
 | SmartCompany (all news) | working | 1 | RSS; general news filtered to startup stories; same address as the startups feed counts once |
-| InnovationAus | working | 1 | RSS; Premium content on its pages; filtered |
+| InnovationAus | awaiting review, not read | 0 | RSS reads from a home connection, but answers 403 to GitHub's servers (11 Dec 2026): the scheduled job cannot read it, and it is not worked around |
 | Business News Australia | working | 10 | RSS at `/rss.xml`; filtered (40 of 50 refused as unrelated) |
 | Startup News (WA) | working | 13 | RSS; publishes only now and then (newest 4 Nov) |
 | Capital Brief | working | 2 | Atom "Latest"; headline and link only (its robots.txt says ai-input=no; this system uses no AI); subscription publication |
