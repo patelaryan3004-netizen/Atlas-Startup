@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { fetchNewsFeed } from '../api.js';
 import { usePageMeta } from '../hooks/usePageMeta.js';
-import { checkedLabel, groupByDay, publishedLabel, safeHref } from '../newsFormat.js';
+import { checkedLabel, publishedLabel, safeHref } from '../newsFormat.js';
 import SiteHeader from './brand/SiteHeader.jsx';
 import '../investors.css';
 import '../news.css';
@@ -16,44 +16,121 @@ const TOPICS = [
 ];
 const PAYWALL_WORDS = { yes: 'Subscribers', partial: 'May need a subscription' };
 const PAGE = 20;
+const INLINE_FUNDING_AFTER = 4; // on a phone the funding list sits after the first few stories
 
 // "A", "A and B", "A, B and C".
 const joinNames = (names) => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`);
 
-function Story({ story, lead = false }) {
+// A story's picture, only when the server sent one (the publisher permits it) and only while it loads: a picture that fails is a deliberate typographic tile, never an empty box.
+function usePicture(story) {
+  const [failed, setFailed] = useState(false);
+  const url = safeHref(story.image?.url);
+  if (!url || failed) return null;
+  return <img className="news-photo" src={url} alt={story.image.alt ?? ''} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailed(true)} />;
+}
+
+function Headline({ story, className = '' }) {
   const href = safeHref(story.url);
-  const headline = href
-    ? <a className="news-link" href={href} target="_blank" rel="noopener noreferrer">{story.title}<span className="sr-only"> (opens in a new tab)</span></a>
-    : <span className="news-link">{story.title}</span>;
+  return href
+    ? <a className={`news-hl ${className}`} href={href} target="_blank" rel="noopener noreferrer">{story.title}<span className="sr-only"> (opens in a new tab)</span></a>
+    : <span className={`news-hl ${className}`}>{story.title}</span>;
+}
+
+function Meta({ story, topic = true }) {
   const profile = story.company && /^[a-z0-9-]+$/i.test(story.company.slug) ? story.company : null;
-  const meta = (
+  return (
     <p className="news-meta">
+      {topic && story.topic_label && <span className="news-topic">{story.topic_label}</span>}
       <span>{story.publisher}</span>
       <time dateTime={story.published_at}>{publishedLabel(story.published_at)}</time>
-      {story.topic_label && <span className="badge badge-green">{story.topic_label}</span>}
-      {PAYWALL_WORDS[story.paywall] && <span className="badge badge-peach">{PAYWALL_WORDS[story.paywall]}</span>}
+      {PAYWALL_WORDS[story.paywall] && <span className="news-lock">{PAYWALL_WORDS[story.paywall]}</span>}
       {profile && <a className="news-company" href={`/startup/${profile.slug}`} aria-label={`${profile.name} on Still Early`}>{profile.name} profile</a>}
     </p>
   );
-  const excerpt = story.excerpt ? <p className="news-excerpt">{story.excerpt}</p> : null;
-  return lead
-    ? (<article className="news-lead" aria-labelledby="news-lead-title"><p className="news-kicker">Latest</p><h2 id="news-lead-title">{headline}</h2>{excerpt}{meta}</article>)
-    : (<li className="news-item">{headline}{excerpt}{meta}</li>);
 }
 
-// Australian startup news, read from what the twice-daily refresh stored. A visitor's page load never makes the server collect anything: it only reads.
+// The big story: a photograph with the headline over a dark gradient, or, with no photograph, a deliberate navy panel set in type.
+function LeadTile({ story }) {
+  const photo = usePicture(story);
+  return (
+    <article className={photo ? 'news-tile news-lead news-lead-photo' : 'news-tile news-lead news-lead-type'} aria-labelledby="news-lead-title">
+      {photo}
+      <div className="news-lead-text">
+        <p className="news-meta news-lead-kicker">{story.topic_label ?? 'Latest'}{story.amount && <span className="news-amount">{story.amount}</span>}</p>
+        <h2 id="news-lead-title"><Headline story={story} /></h2>
+        <Meta story={story} topic={false} />
+      </div>
+    </article>
+  );
+}
+
+// A supporting story: a smaller photograph with the headline on a light surface beneath it, or the same surface set in type alone.
+function SupportTile({ story }) {
+  const photo = usePicture(story);
+  return (
+    <article className={photo ? 'news-tile news-support' : 'news-tile news-support news-support-type'}>
+      {photo && <div className="news-support-photo">{photo}</div>}
+      <div className="news-support-text">
+        {!photo && story.topic_label && <p className="news-meta news-support-kicker">{story.topic_label}</p>}
+        <h3><Headline story={story} /></h3>
+        <Meta story={story} topic={Boolean(photo)} />
+      </div>
+    </article>
+  );
+}
+
+function Row({ story }) {
+  const photo = usePicture(story);
+  const href = safeHref(story.url);
+  return (
+    <li className="news-row">
+      <div className="news-row-main">
+        <h3 className="news-row-title"><Headline story={story} /></h3>
+        {story.excerpt && <p className="news-excerpt">{story.excerpt}</p>}
+        <Meta story={story} />
+        {href && (
+          <a className="news-read" href={href} target="_blank" rel="noopener noreferrer" aria-label={`Read “${story.title}” at ${story.publisher} (opens in a new tab)`}>Read at {story.publisher} <span aria-hidden="true">↗</span></a>
+        )}
+      </div>
+      {photo && <div className="news-row-photo">{photo}</div>}
+    </li>
+  );
+}
+
+function FundingBox({ stories, className }) {
+  if (!stories.length) return null;
+  return (
+    <section className={`news-funding ${className}`} aria-label="Funding this week">
+      <h2 className="news-label">Funding this week</h2>
+      <ul className="news-funding-list">
+        {stories.map((s) => (
+          <li key={s.id}>
+            <Headline story={s} className="news-funding-title" />
+            <p className="news-meta">
+              {s.amount && <span className="news-amount">{s.amount}</span>}
+              <span>{s.publisher}</span>
+              <time dateTime={s.published_at}>{publishedLabel(s.published_at)}</time>
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+// Australian startup news, read from what the refresh stored. A visitor's page load never makes the server collect anything: it only reads.
 // Each story links to the publisher's own page and says who published it and when; nothing here is written by this site.
 export default function NewsPage({ chrome = {} }) {
   const [topic, setTopic] = useState('');
   const [text, setText] = useState('');
   const [q, setQ] = useState('');
   const [period, setPeriod] = useState('recent');
-  const [page, setPage] = useState({ status: 'loading', lead: null, results: [], hasMore: false, nextOffset: null, count: 0, olderCount: 0, checked: null, stale: false, sources: [], topics: TOPICS });
+  const [page, setPage] = useState({ status: 'loading', lead: null, supporting: [], results: [], funding: [], hasMore: false, nextOffset: null, count: 0, olderCount: 0, checked: null, stale: false, twiceDaily: false, sources: [], topics: TOPICS });
   const [more, setMore] = useState({ busy: false, failed: false });
   const generation = useRef(0);
   usePageMeta({
     title: 'Australian startup news · Still Early',
-    description: 'Funding, launches and the people building what comes next: recent Australian startup news, each story linked to its publisher.',
+    description: 'Funding, launches and what comes next: recent Australian startup news, each story linked to its publisher.',
     path: '/news',
   });
 
@@ -70,7 +147,13 @@ export default function NewsPage({ chrome = {} }) {
     generation.current += 1;
     setMore({ busy: false, failed: false });
     read(0, ctrl.signal)
-      .then((r) => { if (!ctrl.signal.aborted) setPage({ status: 'ready', lead: r.lead, results: r.results, hasMore: r.hasMore, nextOffset: r.nextOffset, count: r.count, olderCount: r.older_count ?? 0, checked: r.last_checked_at, stale: r.stale, sources: r.sources ?? [], topics: r.topic_list ?? TOPICS }); })
+      .then((r) => {
+        if (ctrl.signal.aborted) return;
+        setPage({
+          status: 'ready', lead: r.lead, supporting: r.supporting ?? [], results: r.results, funding: r.funding_week ?? [], hasMore: r.hasMore, nextOffset: r.nextOffset, count: r.count,
+          olderCount: r.older_count ?? 0, checked: r.last_checked_at, stale: r.stale, twiceDaily: Boolean(r.checked_twice_daily), sources: r.sources ?? [], topics: r.topic_list ?? TOPICS,
+        });
+      })
       .catch((err) => { if (!ctrl.signal.aborted && err.name !== 'AbortError') setPage((p) => ({ ...p, status: 'error' })); });
     return () => ctrl.abort();
   }, [read]);
@@ -92,8 +175,11 @@ export default function NewsPage({ chrome = {} }) {
   const filtered = Boolean(topic || q);
   const clear = () => { setTopic(''); setText(''); setQ(''); };
   const checked = checkedLabel(page.checked);
-  const groups = groupByDay(page.results);
-  const empty = page.status === 'ready' && !page.lead && page.results.length === 0;
+  const ready = page.status === 'ready';
+  const hasGrid = Boolean(page.lead);
+  const empty = ready && !hasGrid && page.results.length === 0;
+  const head = page.results.slice(0, INLINE_FUNDING_AFTER);
+  const tail = page.results.slice(INLINE_FUNDING_AFTER);
 
   return (
     <div id="investorsView" className="news-page">
@@ -101,67 +187,90 @@ export default function NewsPage({ chrome = {} }) {
       <main className="inv-main" id="news-main">
         <header className="news-head" aria-labelledby="news-title">
           <h1 id="news-title">Australian startup news</h1>
-          <p className="news-sub">Funding, launches and the people building what comes next.</p>
-          {page.status === 'ready' && checked && <p className="news-checked">Last checked <time dateTime={page.checked}>{checked}</time></p>}
-          {page.status === 'ready' && page.stale && (
+          <p className="news-sub">Funding, launches and what comes next.</p>
+          {ready && checked && (
+            <p className="news-checked">
+              Last checked <time dateTime={page.checked}>{checked}</time>
+              {page.twiceDaily && <span> · Checked twice daily</span>}
+            </p>
+          )}
+          {ready && page.stale && (
             <p className="news-stale" role="status">
               {checked
-                ? `The news has not been updated since ${checked}. It is checked twice a day, so an update may be overdue.`
+                ? `The news has not been updated since ${checked}. An update may be overdue.`
                 : 'The news has not been checked yet.'}
             </p>
           )}
         </header>
 
-        <div className="news-tools">
-          <ul className="news-chips" aria-label="Topics">
-            <li><button type="button" className="news-chip" aria-pressed={topic === ''} onClick={() => setTopic('')}>All</button></li>
-            {page.topics.map((t) => (
-              <li key={t.id}><button type="button" className="news-chip" aria-pressed={topic === t.id} onClick={() => setTopic(topic === t.id ? '' : t.id)}>{t.label}</button></li>
-            ))}
-          </ul>
-          <div className="news-search">
-            <label className="field">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-              <input type="search" value={text} onChange={(e) => setText(e.target.value)} placeholder="Search headlines or companies" aria-label="Search headlines or companies" autoComplete="off" maxLength={100} />
-            </label>
-          </div>
+        <div className="news-bar">
+          <nav aria-label="Topics" className="news-tabs-wrap">
+            <ul className="news-tabs">
+              <li><button type="button" className="news-tab" aria-pressed={topic === ''} aria-current={topic === '' ? 'true' : undefined} onClick={() => setTopic('')}>Latest</button></li>
+              {page.topics.map((t) => (
+                <li key={t.id}><button type="button" className="news-tab" aria-pressed={topic === t.id} aria-current={topic === t.id ? 'true' : undefined} onClick={() => setTopic(topic === t.id ? '' : t.id)}>{t.label}</button></li>
+              ))}
+            </ul>
+          </nav>
+          <label className="field news-search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+            <input type="search" value={text} onChange={(e) => setText(e.target.value)} placeholder="Search headlines or companies" aria-label="Search headlines or companies" autoComplete="off" maxLength={100} />
+          </label>
         </div>
 
         {page.status === 'loading' && <p className="news-none" role="status">Loading…</p>}
         {page.status === 'error' && <p className="news-none" role="alert">Could not load the news right now. Try again in a moment.</p>}
 
-        {period === 'older' && page.status === 'ready' && <h2 className="news-day" style={{ marginTop: 0 }}>Older stories</h2>}
-        {page.lead && <Story story={page.lead} lead />}
-
-        {groups.map((g) => (
-          <section key={g.key} aria-label={g.label}>
-            <h2 className="news-day">{g.label}</h2>
-            <ul className="news-list">{g.items.map((s) => <Story key={s.id} story={s} />)}</ul>
+        {hasGrid && (
+          <section className={`news-grid news-grid-${1 + page.supporting.length}`} aria-label="Top stories">
+            <LeadTile story={page.lead} />
+            {page.supporting.length > 0 && (
+              <div className="news-supporting">
+                {page.supporting.map((s) => <SupportTile key={s.id} story={s} />)}
+              </div>
+            )}
           </section>
-        ))}
+        )}
+
+        {(ready && !empty) && (
+          <div className={page.funding.length ? 'news-body' : 'news-body news-body-solo'}>
+            <section className="news-latest" aria-label={period === 'older' ? 'Older stories' : 'Latest'}>
+              <h2 className="news-label">{period === 'older' ? 'Older stories' : 'Latest'}</h2>
+              <ul className="news-rows">
+                {head.map((s) => <Row key={s.id} story={s} />)}
+              </ul>
+              <FundingBox stories={page.funding} className="news-funding-inline" />
+              <ul className="news-rows">
+                {tail.map((s) => <Row key={s.id} story={s} />)}
+              </ul>
+              <div className="news-foot">
+                {page.hasMore && (
+                  <button type="button" className="btn btn-secondary news-more" onClick={loadMore} disabled={more.busy}>
+                    {more.busy ? 'Loading…' : more.failed ? 'Could not load more: try again' : 'Load more'}
+                  </button>
+                )}
+                {period === 'recent' && page.olderCount > 0 && !filtered && (
+                  <button type="button" className="btn btn-quiet news-more" onClick={() => setPeriod('older')}>Browse older stories ({page.olderCount})</button>
+                )}
+                {period === 'older' && <button type="button" className="btn btn-quiet news-more" onClick={() => setPeriod('recent')}>Back to the last 14 days</button>}
+              </div>
+            </section>
+            {page.funding.length > 0 && (
+              <aside className="news-side">
+                <FundingBox stories={page.funding} className="news-funding-side" />
+              </aside>
+            )}
+          </div>
+        )}
 
         {empty && (
           <p className="news-none">
-            {filtered ? 'No stories match.' : period === 'older' ? 'No older stories yet.' : 'No stories to show yet. The news is checked twice a day.'}
+            {filtered ? 'No stories match.' : period === 'older' ? 'No older stories yet.' : 'No stories to show yet.'}
             {filtered && <button type="button" className="news-clear" onClick={clear}>Clear filters</button>}
           </p>
         )}
 
-        {page.status === 'ready' && (
-          <div className="news-foot">
-            {page.hasMore && (
-              <button type="button" className="btn btn-secondary news-more" onClick={loadMore} disabled={more.busy}>
-                {more.busy ? 'Loading…' : more.failed ? 'Could not load more: try again' : 'Show more stories'}
-              </button>
-            )}
-            {period === 'recent' && page.olderCount > 0 && !filtered && (
-              <button type="button" className="btn btn-quiet news-more" onClick={() => setPeriod('older')}>Browse older stories ({page.olderCount})</button>
-            )}
-            {period === 'older' && <button type="button" className="btn btn-quiet news-more" onClick={() => setPeriod('recent')}>Back to the last 14 days</button>}
-          </div>
-        )}
-
-        {page.status === 'ready' && (
+        {ready && (
           <p className="news-method">
             {page.sources.length > 0 ? `Read from ${joinNames(page.sources.map((x) => x.name))}. ` : ''}
             This is a partial view of Australian startup news, not all of it. Each story links to the publisher, which holds the article; some publishers ask for a subscription. Topics are set by simple rules on the headline, and a story with no clear topic has none.

@@ -65,6 +65,8 @@ export function normaliseItem(item, source, { now, matcher, baseUrl }) {
     paywall: source.paywall === 'yes' || source.paywall === 'partial' ? source.paywall : null,
     // Only where the registry says the publisher permits it: a short excerpt, as the publisher wrote it.
     excerpt: source.excerpt_allowed && item.description ? excerptOf(item.description) || null : null,
+    // Only where the registry says the publisher permits it: the address of the picture the publisher's own feed gave (never copied or stored by this site), and its caption if it gave one.
+    image: source.image_allowed && item.image ? { url: item.image.url, caption: item.image.caption } : null,
   };
   return { article };
 }
@@ -84,6 +86,7 @@ function merge(store, a) {
   existing.company = a.company ?? existing.company;
   existing.paywall = a.paywall ?? existing.paywall;
   if (a.excerpt) existing.excerpt = a.excerpt;
+  if (a.image) existing.image = a.image;
   return 'seen';
 }
 
@@ -123,7 +126,7 @@ async function pool(items, size, worker) {
 }
 
 // -> a summary of the run. `dryRun` reads and judges but writes nothing. `companies` is the directory (name, slug) for reliable company links.
-export async function runRefresh({ dir, fetcher = newsFetcher(), now = Date.now, companies = [], concurrency = 3, retries = 2, only = null, dryRun = false, sleep } = {}) {
+export async function runRefresh({ dir, fetcher = newsFetcher(), now = Date.now, companies = [], concurrency = 3, retries = 2, only = null, dryRun = false, sleep, trigger = 'manual' } = {}) {
   const startedAt = now();
   const registry = await loadRegistry(dir);
   const state = await readState(dir);
@@ -183,6 +186,7 @@ export async function runRefresh({ dir, fetcher = newsFetcher(), now = Date.now,
     sources_read: due.length,
     sources_ok: ok,
     sources_failed: due.length - ok,
+    trigger,
     new_stories: newStories,
     stored_stories: articles.length,
   };
@@ -192,6 +196,8 @@ export async function runRefresh({ dir, fetcher = newsFetcher(), now = Date.now,
     last_run_at: run.at,
     // A refresh in which nothing could be read is not a success, and does not say the news is up to date.
     last_success_at: ok > 0 ? new Date(now()).toISOString() : state.last_success_at,
+    // The last time the SCHEDULE (not a person) ran a refresh that read at least one source: the only thing that lets the page say the news is checked twice a day.
+    last_scheduled_success_at: ok > 0 && trigger === 'schedule' ? new Date(now()).toISOString() : state.last_scheduled_success_at ?? null,
     last_run: run,
   };
   if (!dryRun) {

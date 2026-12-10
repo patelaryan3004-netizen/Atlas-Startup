@@ -42,7 +42,9 @@ function gitDiffers(file) {
 switch (command) {
   case 'refresh': {
     const only = typeof flags.only === 'string' ? flags.only.split(',') : null;
-    const r = await runRefresh({ dir, companies: await companies(), only, dryRun: Boolean(flags['dry-run']) });
+    // GITHUB_EVENT_NAME is 'schedule' when GitHub's own timer started the run, 'workflow_dispatch' when a person did; anything else is a manual run.
+    const trigger = process.env.GITHUB_EVENT_NAME === 'schedule' ? 'schedule' : process.env.GITHUB_EVENT_NAME ? 'dispatch' : 'manual';
+    const r = await runRefresh({ dir, companies: await companies(), only, dryRun: Boolean(flags['dry-run']), trigger });
     for (const [id, row] of Object.entries(r.perSource)) {
       const c = row.last_counts;
       const rej = Object.entries(c.rejected).map(([k, n]) => `${k} ${n}`).join(', ');
