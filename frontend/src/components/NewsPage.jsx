@@ -25,12 +25,37 @@ const joinNames = (names) => (names.length < 2 ? names.join('') : `${names.slice
 // The page's one graphic motif: first light, a half sun on a horizon.
 const Sun = ({ className = '' }) => <span className={`news-sun ${className}`} aria-hidden="true" />;
 
-// A story's picture, only when the server sent one (the publisher permits it); a picture that fails to load becomes a deliberate typographic layout, never an empty box.
-function usePicture(story) {
+// A story's picture. In order: the publisher's own picture, only when the server sent one (that source permits it); else an approved licensed photograph from the register
+// (served from this site, with its credit and an "Illustrative image" or "File photo" label); else nothing, and the page draws the typographic layout. A picture that fails to
+// load becomes the typographic layout too, credit and all, never an empty box. `licensed: false` is for places too small to carry a credit (the index rows).
+// -> { img, credit } (both null when there is no picture).
+const PHOTO_BASE = /^\/img\/news\/[a-z0-9-]+$/;
+function usePicture(story, { sizes = '100vw', licensed = true } = {}) {
   const [failed, setFailed] = useState(false);
-  const url = safeHref(story.image?.url);
-  if (!url || failed) return null;
-  return <img className="news-photo" src={url} alt={story.image.alt ?? ''} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailed(true)} />;
+  const publisher = safeHref(story.image?.url);
+  if (failed) return { img: null, credit: null };
+  if (publisher) return { img: <img className="news-photo" src={publisher} alt={story.image.alt ?? ''} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailed(true)} />, credit: null };
+  const p = licensed ? story.photo : null;
+  if (!p || !PHOTO_BASE.test(p.base ?? '') || !Array.isArray(p.widths) || !p.widths.length) return { img: null, credit: null };
+  const srcSet = (fmt) => p.widths.map((w) => `${p.base}-${w}.${fmt} ${w}w`).join(', ');
+  const widest = Math.max(...p.widths);
+  const img = (
+    <picture>
+      {(p.formats ?? []).includes('avif') && <source type="image/avif" srcSet={srcSet('avif')} sizes={sizes} />}
+      <source type="image/webp" srcSet={srcSet('webp')} sizes={sizes} />
+      <img className="news-photo" src={`${p.base}-${widest}.webp`} srcSet={srcSet('webp')} sizes={sizes} alt={p.alt ?? ''} width={p.width ?? undefined} height={p.height ?? undefined} loading="lazy" decoding="async" style={{ objectPosition: `${Number(p.focal?.x ?? 50)}% ${Number(p.focal?.y ?? 50)}%` }} onError={() => setFailed(true)} />
+    </picture>
+  );
+  const creditUrl = safeHref(p.credit?.url);
+  const licenseUrl = safeHref(p.credit?.license_url);
+  const credit = (
+    <p className="news-credit">
+      <span className="news-credit-label">{p.label}</span>
+      {p.credit?.text && <span>{creditUrl ? <a href={creditUrl} target="_blank" rel="noopener noreferrer">{p.credit.text}</a> : p.credit.text}</span>}
+      {p.credit?.license && <span>{licenseUrl ? <a href={licenseUrl} target="_blank" rel="noopener noreferrer">{p.credit.license}</a> : p.credit.license}</span>}
+    </p>
+  );
+  return { img, credit };
 }
 
 function Headline({ story, className = '', stretch = false }) {
@@ -56,12 +81,12 @@ function Meta({ story, topic = true }) {
 
 // The lead: a photograph beside a coral-tint panel (7 : 5). With no photograph the same space is a deliberate layout: a large half sun on paper.
 function LeadTile({ story }) {
-  const photo = usePicture(story);
+  const { img: photo, credit } = usePicture(story, { sizes: '(max-width: 760px) 100vw, 58vw' });
   const href = safeHref(story.url);
   return (
     <article className={`news-lead ${photo ? 'news-lead-photo' : 'news-lead-type'}`} aria-labelledby="news-lead-title">
       <div className="news-lead-art">
-        {photo ?? (
+        {photo ? <>{photo}{credit && <div className="news-credit-bar">{credit}</div>}</> : (
           <>
             {story.topic_label && <span className="news-ghost" aria-hidden="true">{story.topic_label}</span>}
             <Sun className="news-sun-xl" />
@@ -89,11 +114,11 @@ function LeadTile({ story }) {
 // One of the three stories under the lead, on a shared grid with a different emphasis each: a photograph story (4 : 3, then 16 : 9), or, with no photograph, a navy
 // typographic tile in the middle and a light one beside it.
 function TrioTile({ story, index }) {
-  const photo = usePicture(story);
+  const { img: photo, credit } = usePicture(story, { sizes: '(max-width: 760px) 100vw, 33vw' });
   const kind = photo ? 'news-t-photo' : index === 1 ? 'news-t-ink' : 'news-t-paper';
   return (
     <article className={`news-t ${kind}`}>
-      {photo && <div className={index === 0 ? 'news-t-art news-ratio-43' : 'news-t-art news-ratio-169'}>{photo}</div>}
+      {photo && <figure className="news-t-fig"><div className={index === 0 ? 'news-t-art news-ratio-43' : 'news-t-art news-ratio-169'}>{photo}</div>{credit}</figure>}
       <div className="news-t-text">
         {story.topic_label && <span className="news-tag">{story.topic_label}</span>}
         <h3><Headline story={story} stretch /></h3>
@@ -105,7 +130,7 @@ function TrioTile({ story, index }) {
 }
 
 function Row({ story }) {
-  const photo = usePicture(story);
+  const { img: photo } = usePicture(story, { sizes: '120px', licensed: false });
   return (
     <li className="news-row">
       <span className="news-date">{publishedLabel(story.published_at)}</span>

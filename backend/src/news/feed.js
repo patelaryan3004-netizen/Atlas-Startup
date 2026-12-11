@@ -1,9 +1,10 @@
 // What a visitor is shown, worked out from the stored news. Reading only: nothing here fetches anything.
 import { stat } from 'node:fs/promises';
 import path from 'node:path';
-import { readArticles, readState, byNewest } from './newsData.js';
+import { readArticles, readState, readRegister, byNewest } from './newsData.js';
 import { TOPICS } from './classify.js';
 import { offsetInfo } from '../http/paging.js';
+import { publicPhoto, registerMap } from './photos.js';
 
 export const RECENT_DAYS = 14;
 // The lead story rule (also in docs/news.md): the newest story published in the last 3 days that has a classified topic and is not marked as subscriber content.
@@ -21,21 +22,23 @@ export const amountOf = (title) => (AMOUNT.exec(String(title ?? ''))?.[0] ?? nul
 
 // `image` only when the source's registry row permits it (the refresh stores nothing otherwise). The picture is the publisher's own address; alt text is the publisher's caption
 // when the feed gave one, and empty otherwise (the headline beside the picture already says what the story is, and a picture is not described by guessing).
-export const publicArticle = (a) => ({
+export const publicArticle = (a, photos = new Map()) => ({
   id: a.id, title: a.title, publisher: a.publisher, url: a.url, published_at: a.published_at, modified_at: a.modified_at ?? null,
   topic: a.topic ?? null, topic_label: a.topic ? labelOf[a.topic] ?? null : null, company: a.company ?? null, paywall: a.paywall ?? null, excerpt: a.excerpt ?? null,
   image: a.image?.url ? { url: a.image.url, alt: a.image.caption ?? '' } : null,
   amount: a.topic === 'funding' ? amountOf(a.title) : null,
+  // An approved licensed photograph (photos.js), chosen once when the story was stored: used where the publisher's own picture is not allowed or not given.
+  photo: a.photo_id ? publicPhoto(photos.get(a.photo_id)) : null,
 });
 
 // Stored news, re-read only when a file changed (a deploy brings new files; the process keeps nothing else).
 export function createNewsStore(dir) {
   let cache = { key: null, value: null };
   return async function load() {
-    const files = ['news_articles.json', 'news_state.json'].map((f) => path.join(dir, f));
+    const files = ['news_articles.json', 'news_state.json', 'news_images.json'].map((f) => path.join(dir, f));
     const stamps = await Promise.all(files.map((f) => stat(f).then((s) => `${s.mtimeMs}:${s.size}`, () => 'none')));
     const key = stamps.join('|');
-    if (cache.key !== key) cache = { key, value: { articles: (await readArticles(dir)).sort(byNewest), state: await readState(dir) } };
+    if (cache.key !== key) cache = { key, value: { articles: (await readArticles(dir)).sort(byNewest), state: await readState(dir), photos: registerMap(await readRegister(dir)) } };
     return cache.value;
   };
 }
@@ -88,7 +91,7 @@ export function fundingWeek(recent, now, exclude = new Set()) {
 }
 
 // window 'recent' (the last 14 days) or 'older'; topic and q narrow it; the lead only comes with the plain first page of the recent news.
-export function queryFeed({ articles, state, registry = [] }, { window = 'recent', topic = null, q = '', offset = 0, limit = 20, now = Date.now() } = {}) {
+export function queryFeed({ articles, state, registry = [], photos = new Map() }, { window = 'recent', topic = null, q = '', offset = 0, limit = 20, now = Date.now() } = {}) {
   const cut = new Date(now - RECENT_DAYS * DAY).toISOString();
   const inWindow = [...articles].sort(byNewest).filter((a) => (window === 'older' ? a.published_at < cut : a.published_at >= cut));
   const words = tokens(q);
@@ -104,12 +107,24 @@ export function queryFeed({ articles, state, registry = [] }, { window = 'recent
   const rest = plain ? filtered.filter((a) => !gridIds.has(a.id)) : filtered;
   const page = rest.slice(offset, offset + limit);
   const funding = window === 'recent' ? fundingWeek(recentAll, now, gridIds) : [];
+  const pub = (a) => publicArticle(a, photos);
+  const top = plain && offset === 0 && grid.lead;
+  const leadOut = top ? pub(grid.lead) : null;
+  const supportingOut = plain && offset === 0 ? grid.supporting.map(pub) : [];
+  const resultsOut = page.map(pub);
+  const fundingOut = funding.map(pub);
+  // Licensed photographs are drawn only for the four stories at the top of the page (the lead and the three under it), and the same photograph is not shown twice among them: the
+  // later story is drawn as typography instead. A story's stored choice is never changed by this; the rest carry no photograph.
+  const drawn = [leadOut, ...supportingOut, ...resultsOut].filter(Boolean).slice(0, top ? 4 : 0);
+  const seenPhotos = new Set();
+  for (const s of drawn) if (!s.image && s.photo) { if (seenPhotos.has(s.photo.id)) s.photo = null; else seenPhotos.add(s.photo.id); }
+  for (const s of [leadOut, ...supportingOut, ...resultsOut, ...fundingOut]) if (s && !drawn.includes(s)) s.photo = null;
   return {
     window,
-    lead: plain && offset === 0 && grid.lead ? publicArticle(grid.lead) : null,
-    supporting: plain && offset === 0 ? grid.supporting.map(publicArticle) : [],
-    funding_week: funding.map(publicArticle),
-    results: page.map(publicArticle),
+    lead: leadOut,
+    supporting: supportingOut,
+    funding_week: fundingOut,
+    results: resultsOut,
     count: filtered.length,
     older_count: window === 'recent' ? articles.length - articles.filter((a) => a.published_at >= cut).length : null,
     topics: counts,
