@@ -922,13 +922,13 @@
   },
   {
     "company_id": "applied-ev",
-    "checked_at": "2026-12-04T10:44:29.551Z",
-    "outcome": "careers_page_only",
+    "checked_at": "2026-12-11T02:39:11.982Z",
+    "outcome": "no_careers_found",
     "review": true,
-    "careers_url": "https://www.appliedev.com/post/applied-ev-and-oxa-join-forces-to-deliver-the-first-turnkey-solution-for-industrial-mobility-automation-at-scale",
+    "careers_url": null,
     "boards": [],
     "source_ids": [],
-    "note": "It has a careers page (https://www.appliedev.com/post/applied-ev-and-oxa-join-forces-to-deliver-the-first-turnkey-solution-for-industrial-mobility-automation-at-scale) but nothing on the pages read links to a job board we recognise (a board drawn by script is not visible to a plain page read).",
+    "note": "No careers page or job-board link was found on the homepage or the pages it links to.",
     "next_check_at": null
   },
   {
@@ -1023,7 +1023,7 @@
   },
   {
     "company_id": "aravax",
-    "checked_at": "2026-12-04T10:44:29.551Z",
+    "checked_at": "2026-12-11T02:39:11.982Z",
     "outcome": "careers_page_only",
     "review": true,
     "careers_url": "https://www.aravax.com.au/about-aravax/careers/",
@@ -1269,7 +1269,7 @@
   },
   {
     "company_id": "baraja",
-    "checked_at": "2026-12-04T10:44:33.234Z",
+    "checked_at": "2026-12-11T02:39:16.081Z",
     "outcome": "no_website",
     "review": false,
     "careers_url": null,
@@ -1291,7 +1291,7 @@
   },
   {
     "company_id": "atomo-diagnostics",
-    "checked_at": "2026-12-04T10:44:32.468Z",
+    "checked_at": "2026-12-11T02:39:11.983Z",
     "outcome": "careers_page_only",
     "review": true,
     "careers_url": "https://www.atomodiagnostics.com/why-atomo/careers/",
@@ -1324,7 +1324,7 @@
   },
   {
     "company_id": "bae-juice",
-    "checked_at": "2026-12-04T10:44:32.868Z",
+    "checked_at": "2026-12-11T02:39:14.589Z",
     "outcome": "no_careers_found",
     "review": true,
     "careers_url": null,
@@ -1489,13 +1489,13 @@
   },
   {
     "company_id": "biotome",
-    "checked_at": "2026-12-04T10:44:33.690Z",
-    "outcome": "no_careers_found",
+    "checked_at": "2026-12-11T02:39:16.670Z",
+    "outcome": "careers_page_only",
     "review": true,
-    "careers_url": null,
+    "careers_url": "https://www.biotome.com.au/post/biotome-joins-endless-frontier-labs-2026-27-life-sciences-cohort",
     "boards": [],
     "source_ids": [],
-    "note": "No careers page or job-board link was found on the homepage or the pages it links to.",
+    "note": "It has a careers page (https://www.biotome.com.au/post/biotome-joins-endless-frontier-labs-2026-27-life-sciences-cohort) but nothing on the pages read links to a job board we recognise (a board drawn by script is not visible to a plain page read).",
     "next_check_at": null
   },
   {
@@ -1677,7 +1677,7 @@
   },
   {
     "company_id": "brevity-care-software",
-    "checked_at": "2026-12-04T10:44:41.327Z",
+    "checked_at": "2026-12-11T02:39:20.857Z",
     "outcome": "careers_page_only",
     "review": true,
     "careers_url": "https://www.brevity.com.au/brevity-job-vacancies/",
@@ -1688,7 +1688,7 @@
   },
   {
     "company_id": "breed-australia",
-    "checked_at": "2026-12-04T10:44:38.965Z",
+    "checked_at": "2026-12-11T02:39:19.991Z",
     "outcome": "no_careers_found",
     "review": true,
     "careers_url": null,
@@ -1774,7 +1774,7 @@
   },
   {
     "company_id": "brighte",
-    "checked_at": "2026-12-04T10:45:33.775Z",
+    "checked_at": "2026-12-11T02:40:16.888Z",
     "outcome": "unsupported_provider",
     "review": true,
     "careers_url": "https://brighte.com.au/careers",
@@ -1971,7 +1971,7 @@
   },
   {
     "company_id": "cape",
-    "checked_at": "2026-12-04T10:44:43.984Z",
+    "checked_at": "2026-12-11T02:39:23.454Z",
     "outcome": "careers_page_only",
     "review": true,
     "careers_url": "https://www.getcape.io/about/careers",
@@ -2138,7 +2138,7 @@
   },
   {
     "company_id": "cars-like",
-    "checked_at": "2026-12-04T10:44:44.635Z",
+    "checked_at": "2026-12-11T02:39:24.263Z",
     "outcome": "no_careers_found",
     "review": true,
     "careers_url": null,
@@ -2450,7 +2450,7 @@
   },
   {
     "company_id": "colabs-australia",
-    "checked_at": "2026-12-04T10:44:46.012Z",
+    "checked_at": "2026-12-11T02:39:25.651Z",
     "outcome": "no_careers_found",
     "review": true,
     "careers_url": null,
@@ -2505,7 +2505,7 @@
   },
   {
     "company_id": "collybus",
-    "checked_at": "2026-12-04T10:44:47.663Z",
+    "checked_at": "2026-12-11T02:39:27.125Z",
     "outcome": "no_careers_found",
     "review": true,
     "careers_url": null,
@@ -3001,7 +3001,7 @@
   },
   {
     "company_id": "deneb-space",
-    "checked_at": "2026-12-04T10:44:48.431Z",
+    "checked_at": "2026-12-11T02:39:28.073Z",
     "outcome": "no_careers_found",
     "review": true,
     "careers_url": null,
@@ -3045,13 +3045,13 @@
   },
   {
     "company_id": "designer-journeys",
-    "checked_at": "2026-12-04T10:44:50.223Z",
-    "outcome": "no_careers_found",
+    "checked_at": "2026-12-11T02:39:29.499Z",
+    "outcome": "unreadable",
     "review": true,
     "careers_url": null,
     "boards": [],
     "source_ids": [],
-    "note": "No careers page or job-board link was found on the homepage or the pages it links to.",
+    "note": "The website could not be read (robots_unavailable: fetch failed).",
     "next_check_at": null
   },
   {
@@ -3144,7 +3144,7 @@
   },
   {
     "company_id": "dimple",
-    "checked_at": "2026-12-04T10:44:50.593Z",
+    "checked_at": "2026-12-11T02:39:30.122Z",
     "outcome": "no_careers_found",
     "review": true,
     "careers_url": null,
@@ -3397,7 +3397,7 @@
   },
   {
     "company_id": "edsemble",
-    "checked_at": "2026-12-04T10:44:52.638Z",
+    "checked_at": "2026-12-11T02:39:31.645Z",
     "outcome": "no_careers_found",
     "review": true,
     "careers_url": null,
@@ -3419,7 +3419,7 @@
   },
   {
     "company_id": "electralith",
-    "checked_at": "2026-12-04T10:44:55.053Z",
+    "checked_at": "2026-12-11T02:39:34.427Z",
     "outcome": "no_website",
     "review": false,
     "careers_url": null,
@@ -3441,7 +3441,7 @@
   },
   {
     "company_id": "eiz-technology",
-    "checked_at": "2026-12-04T10:44:53.002Z",
+    "checked_at": "2026-12-11T02:39:32.313Z",
     "outcome": "no_careers_found",
     "review": true,
     "careers_url": null,
@@ -3604,7 +3604,7 @@
   },
   {
     "company_id": "ena-respiratory",
-    "checked_at": "2026-12-04T10:44:55.433Z",
+    "checked_at": "2026-12-11T02:39:35.026Z",
     "outcome": "no_careers_found",
     "review": true,
     "careers_url": null,
@@ -3792,7 +3792,7 @@
   },
   {
     "company_id": "eudaemon-technologies",
-    "checked_at": "2026-12-04T10:44:55.854Z",
+    "checked_at": "2026-12-11T02:39:36.177Z",
     "outcome": "no_careers_found",
     "review": true,
     "careers_url": null,
@@ -3825,7 +3825,7 @@
   },
   {
     "company_id": "everbility",
-    "checked_at": "2026-12-04T10:44:56.946Z",
+    "checked_at": "2026-12-11T02:39:36.796Z",
     "outcome": "no_careers_found",
     "review": true,
     "careers_url": null,
@@ -4087,7 +4087,7 @@
   },
   {
     "company_id": "fishburners",
-    "checked_at": "2026-12-04T10:44:57.319Z",
+    "checked_at": "2026-12-11T02:39:40.027Z",
     "outcome": "no_careers_found",
     "review": true,
     "careers_url": null,
@@ -4109,7 +4109,7 @@
   },
   {
     "company_id": "fleet-space-technologies",
-    "checked_at": "2026-12-04T10:44:29.551Z",
+    "checked_at": "2026-12-11T02:39:11.982Z",
     "outcome": "careers_page_only",
     "review": true,
     "careers_url": "https://www.fleetspace.com/careers",
@@ -4375,7 +4375,7 @@
   },
   {
     "company_id": "gloss-guide",
-    "checked_at": "2026-12-04T10:45:00.529Z",
+    "checked_at": "2026-12-11T02:39:41.288Z",
     "outcome": "unreadable",
     "review": true,
     "careers_url": null,
@@ -4520,7 +4520,7 @@
   },
   {
     "company_id": "govconnex",
-    "checked_at": "2026-12-04T10:45:01.032Z",
+    "checked_at": "2026-12-11T02:39:42.274Z",
     "outcome": "careers_page_only",
     "review": true,
     "careers_url": "https://www.govconnex.com/au/careers",
@@ -5228,7 +5228,7 @@
   },
   {
     "company_id": "inspection-express",
-    "checked_at": "2026-12-04T10:45:01.421Z",
+    "checked_at": "2026-12-11T02:39:42.896Z",
     "outcome": "no_careers_found",
     "review": true,
     "careers_url": null,
@@ -5261,7 +5261,7 @@
   },
   {
     "company_id": "integral-ad-science",
-    "checked_at": "2026-12-04T10:45:36.988Z",
+    "checked_at": "2026-12-11T02:40:20.452Z",
     "outcome": "unsupported_provider",
     "review": true,
     "careers_url": "https://integralads.com/about-ias/careers/",
@@ -5281,7 +5281,7 @@
   },
   {
     "company_id": "inspire9",
-    "checked_at": "2026-12-04T10:45:02.900Z",
+    "checked_at": "2026-12-11T02:39:44.378Z",
     "outcome": "careers_page_only",
     "review": true,
     "careers_url": "https://www.inspire9.com/events-melbourne/careers-in-a-changing-market-and-building-better-teams-hybrid-event",
@@ -5292,7 +5292,7 @@
   },
   {
     "company_id": "intelligencebank",
-    "checked_at": "2026-12-04T10:45:37.370Z",
+    "checked_at": "2026-12-11T02:40:21.212Z",
     "outcome": "unsupported_provider",
     "review": true,
     "careers_url": "https://intelligencebank.com/careers/",
@@ -5312,7 +5312,7 @@
   },
   {
     "company_id": "instant",
-    "checked_at": "2026-12-04T10:45:05.369Z",
+    "checked_at": "2026-12-11T02:39:46.944Z",
     "outcome": "careers_page_only",
     "review": true,
     "careers_url": "https://instant.one/careers",
@@ -5365,7 +5365,7 @@
   },
   {
     "company_id": "invest-inya-farmer",
-    "checked_at": "2026-12-04T10:45:06.191Z",
+    "checked_at": "2026-12-11T02:39:47.526Z",
     "outcome": "careers_page_only",
     "review": true,
     "careers_url": "https://iif.today/join",
@@ -5675,7 +5675,7 @@
   },
   {
     "company_id": "keeyu",
-    "checked_at": "2026-12-04T10:45:06.565Z",
+    "checked_at": "2026-12-11T02:39:48.132Z",
     "outcome": "no_website",
     "review": false,
     "careers_url": null,
@@ -5789,7 +5789,7 @@
   },
   {
     "company_id": "kite-therapy",
-    "checked_at": "2026-12-04T10:45:06.922Z",
+    "checked_at": "2026-12-11T02:39:48.685Z",
     "outcome": "no_website",
     "review": false,
     "careers_url": null,
@@ -6533,7 +6533,7 @@
   },
   {
     "company_id": "mastt",
-    "checked_at": "2026-12-04T10:45:07.348Z",
+    "checked_at": "2026-12-11T02:39:49.296Z",
     "outcome": "careers_page_only",
     "review": true,
     "careers_url": "https://www.mastt.com/careers",
@@ -6698,7 +6698,7 @@
   },
   {
     "company_id": "memphasys",
-    "checked_at": "2026-12-04T10:45:07.727Z",
+    "checked_at": "2026-12-11T02:39:49.853Z",
     "outcome": "no_careers_found",
     "review": true,
     "careers_url": null,
@@ -6810,7 +6810,7 @@
   },
   {
     "company_id": "mimecast",
-    "checked_at": "2026-12-04T10:45:10.289Z",
+    "checked_at": "2026-12-11T02:39:52.125Z",
     "outcome": "no_careers_found",
     "review": true,
     "careers_url": null,
@@ -6899,7 +6899,7 @@
   },
   {
     "company_id": "moregooddays",
-    "checked_at": "2026-12-04T10:45:10.701Z",
+    "checked_at": "2026-12-11T02:39:52.727Z",
     "outcome": "no_careers_found",
     "review": true,
     "careers_url": null,
@@ -6921,7 +6921,7 @@
   },
   {
     "company_id": "mvsi-onboard",
-    "checked_at": "2026-12-04T10:45:12.280Z",
+    "checked_at": "2026-12-11T02:39:54.924Z",
     "outcome": "careers_page_only",
     "review": true,
     "careers_url": "https://www.mvsi-onboard.com/careers",
@@ -6987,7 +6987,7 @@
   },
   {
     "company_id": "myob",
-    "checked_at": "2026-12-04T10:45:14.808Z",
+    "checked_at": "2026-12-11T02:39:56.964Z",
     "outcome": "careers_page_only",
     "review": true,
     "careers_url": "https://www.myob.com/au/features/job-management-software",
@@ -7529,7 +7529,7 @@
   },
   {
     "company_id": "optalert",
-    "checked_at": "2026-12-04T10:45:15.276Z",
+    "checked_at": "2026-12-11T02:39:57.565Z",
     "outcome": "careers_page_only",
     "review": true,
     "careers_url": "https://www.optalert.com/careers/",
@@ -7626,7 +7626,7 @@
   },
   {
     "company_id": "owna",
-    "checked_at": "2026-12-04T10:45:15.657Z",
+    "checked_at": "2026-12-11T02:39:58.176Z",
     "outcome": "careers_page_only",
     "review": true,
     "careers_url": "https://owna.com.au/careers/",
@@ -8015,7 +8015,7 @@
   },
   {
     "company_id": "point-of-rental-software",
-    "checked_at": "2026-12-04T10:45:16.660Z",
+    "checked_at": "2026-12-11T02:39:58.785Z",
     "outcome": "careers_page_only",
     "review": true,
     "careers_url": "https://www.point-of-rental.com/company/careers/",
@@ -8566,7 +8566,7 @@
   },
   {
     "company_id": "redowl",
-    "checked_at": "2026-12-04T10:45:21.142Z",
+    "checked_at": "2026-12-11T02:40:04.062Z",
     "outcome": "no_careers_found",
     "review": true,
     "careers_url": null,
@@ -8777,7 +8777,7 @@
   },
   {
     "company_id": "rohlok",
-    "checked_at": "2026-12-04T10:45:22.576Z",
+    "checked_at": "2026-12-11T02:40:04.783Z",
     "outcome": "no_careers_found",
     "review": true,
     "careers_url": null,
@@ -8954,7 +8954,7 @@
   },
   {
     "company_id": "sapia-ai",
-    "checked_at": "2026-12-04T10:45:24.320Z",
+    "checked_at": "2026-12-11T02:40:05.632Z",
     "outcome": "careers_page_only",
     "review": true,
     "careers_url": "https://sapia.ai/platform/jas/",
@@ -9031,7 +9031,7 @@
   },
   {
     "company_id": "scx-ai",
-    "checked_at": "2026-12-04T10:45:24.681Z",
+    "checked_at": "2026-12-11T02:40:07.993Z",
     "outcome": "unreadable",
     "review": true,
     "careers_url": null,
@@ -9099,7 +9099,7 @@
   },
   {
     "company_id": "securitybreak",
-    "checked_at": "2026-12-04T10:45:25.626Z",
+    "checked_at": "2026-12-11T02:40:08.576Z",
     "outcome": "no_careers_found",
     "review": true,
     "careers_url": null,
@@ -9220,7 +9220,7 @@
   },
   {
     "company_id": "sherpa",
-    "checked_at": "2026-12-04T10:45:26.575Z",
+    "checked_at": "2026-12-11T02:40:09.160Z",
     "outcome": "careers_page_only",
     "review": true,
     "careers_url": "https://www.sherpa.net.au/careers?hsLang=en-au",
@@ -9290,7 +9290,7 @@
   },
   {
     "company_id": "signonsite",
-    "checked_at": "2026-12-04T10:45:27.821Z",
+    "checked_at": "2026-12-11T02:40:10.035Z",
     "outcome": "no_careers_found",
     "review": true,
     "careers_url": null,
@@ -9334,7 +9334,7 @@
   },
   {
     "company_id": "skyciv",
-    "checked_at": "2026-12-04T10:45:28.483Z",
+    "checked_at": "2026-12-11T02:40:10.624Z",
     "outcome": "careers_page_only",
     "review": true,
     "careers_url": "https://skyciv.com/careers-at-skyciv/",
@@ -9452,7 +9452,7 @@
   },
   {
     "company_id": "snug",
-    "checked_at": "2026-12-04T10:45:30.043Z",
+    "checked_at": "2026-12-11T02:40:13.015Z",
     "outcome": "no_careers_found",
     "review": true,
     "careers_url": null,
@@ -9549,7 +9549,7 @@
   },
   {
     "company_id": "spacetoco",
-    "checked_at": "2026-12-04T10:45:38.157Z",
+    "checked_at": "2026-12-11T02:40:21.830Z",
     "outcome": "unsupported_provider",
     "review": true,
     "careers_url": "https://blog.spacetoco.com/co-create",
@@ -9637,7 +9637,7 @@
   },
   {
     "company_id": "start-my-tomorrow",
-    "checked_at": "2026-12-04T10:45:30.842Z",
+    "checked_at": "2026-12-11T02:40:13.592Z",
     "outcome": "careers_page_only",
     "review": true,
     "careers_url": "https://www.startmytomorrow.com/join-now",
@@ -10446,7 +10446,7 @@
   },
   {
     "company_id": "tutero",
-    "checked_at": "2026-12-04T10:45:31.366Z",
+    "checked_at": "2026-12-11T02:40:14.183Z",
     "outcome": "careers_page_only",
     "review": true,
     "careers_url": "https://www.tutero.com/au/info/join-tutero-now",
@@ -10744,7 +10744,7 @@
   },
   {
     "company_id": "vervoe",
-    "checked_at": "2026-12-04T10:45:32.710Z",
+    "checked_at": "2026-12-11T02:40:15.042Z",
     "outcome": "careers_page_only",
     "review": true,
     "careers_url": "https://vervoe.com/job-simulation/",

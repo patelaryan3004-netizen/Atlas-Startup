@@ -117,18 +117,6 @@
     "seen_on": [
       {
         "firm": "airtree",
-        "url": "https://au.linkedin.com/jobs/view/sales-development-representative-at-firmable-4462735306?position=6&pageNum=0&refId=NImiTt2L4sLmPAWo%2FpdsMw%3D%3D&trackingId=q2ha%2B3rvMu2pUkA7DnzzsA%3D%3D",
-        "title": "Sales Development Representative",
-        "at": "2026-12-08T21:18:53.055Z"
-      },
-      {
-        "firm": "airtree",
-        "url": "https://au.linkedin.com/jobs/view/account-executive-at-firmable-4489408232?position=5&pageNum=0&refId=NImiTt2L4sLmPAWo%2FpdsMw%3D%3D&trackingId=DwselAozuJS0Kemt7SxFmw%3D%3D",
-        "title": "Account Executive",
-        "at": "2026-12-08T21:18:53.055Z"
-      },
-      {
-        "firm": "airtree",
         "url": "https://au.linkedin.com/jobs/view/data-it-support-analyst-at-firmable-4489407272?position=2&pageNum=0&refId=NImiTt2L4sLmPAWo%2FpdsMw%3D%3D&trackingId=W9UfUFOzzO%2BpvSNkH1HZAg%3D%3D",
         "title": "Data & IT Support Analyst",
         "at": "2026-12-08T21:18:53.055Z"
@@ -144,10 +132,22 @@
         "url": "https://au.linkedin.com/jobs/view/sales-development-representative-at-firmable-4462735306?position=5&pageNum=0&refId=VCUeaZgVlAFDgBgvVX08HA%3D%3D&trackingId=YpAQsvOOsu1pwYW%2F3pEaVg%3D%3D",
         "title": "Sales Development Representative",
         "at": "2026-12-10T00:00:34.300Z"
+      },
+      {
+        "firm": "airtree",
+        "url": "https://au.linkedin.com/jobs/view/account-executive-at-firmable-4489408232?position=5&pageNum=0&refId=hGQSOcrmtihlBRfBPBFcHA%3D%3D&trackingId=a0EHn9SdKpDPlqPaDajkBQ%3D%3D",
+        "title": "Account Executive",
+        "at": "2026-12-11T02:33:07.917Z"
+      },
+      {
+        "firm": "airtree",
+        "url": "https://au.linkedin.com/jobs/view/data-it-support-analyst-at-firmable-4489407272?position=2&pageNum=0&refId=hGQSOcrmtihlBRfBPBFcHA%3D%3D&trackingId=MN9OY8tzrVIvvTf71%2BBqcQ%3D%3D",
+        "title": "Data & IT Support Analyst",
+        "at": "2026-12-11T02:33:07.917Z"
       }
     ],
     "first_seen_at": "2026-11-20T14:29:52.306Z",
-    "last_seen_at": "2026-12-10T00:00:34.300Z",
+    "last_seen_at": "2026-12-11T02:33:07.917Z",
     "note": "Named by a venture firm's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   },
   {
@@ -507,10 +507,16 @@
         "url": "https://aett.wd3.myworkdayjobs.com/Versent/job/Melbourne-VIC/Finance-Business-Partner---6-months-fixed-term_JR1683",
         "title": "Finance Business Partner - 6 months fixed term",
         "at": "2026-11-23T21:22:53.598Z"
+      },
+      {
+        "firm": "innovation-bay",
+        "url": "https://aett.wd3.myworkdayjobs.com/Versent/job/Sydney-NSW/ServiceNow-Solution-Architect_JR1709",
+        "title": "ServiceNow Solution Architect",
+        "at": "2026-12-11T02:39:09.423Z"
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-11-23T21:22:53.598Z",
+    "last_seen_at": "2026-12-11T02:39:09.423Z",
     "note": "Named by Innovation Bay's job board company list with an Australian place; the directory does not hold it. Approve it to add it, or reject it.",
     "profile": {
       "website": "http://stax.io",
@@ -3571,7 +3577,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-12-04T10:44:27.801Z",
+    "last_seen_at": "2026-12-11T02:39:09.423Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://azcende.com",
@@ -3593,7 +3599,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/azcende-2",
-      "read_at": "2026-12-04T10:41:53.419Z"
+      "read_at": "2026-12-11T02:36:38.904Z"
     }
   },
   {
@@ -4468,7 +4474,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-12-04T10:44:27.801Z",
+    "last_seen_at": "2026-12-11T02:39:09.423Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://perennial.net.au",
@@ -4489,7 +4495,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/perennial-partners-2",
-      "read_at": "2026-12-04T10:43:03.172Z"
+      "read_at": "2026-12-11T02:37:48.835Z"
     }
   },
   {
@@ -5610,19 +5616,37 @@
     "seen_on": [
       {
         "firm": "innovation-bay",
-        "url": "https://jobs.innovationbay.com/companies/versent",
-        "title": "Versent | Innovation Bay company list",
-        "at": "2026-11-20T16:30:02.331Z"
-      },
-      {
-        "firm": "innovation-bay",
         "url": "https://aett.wd3.myworkdayjobs.com/Versent/job/Melbourne-VIC/Finance-Business-Partner---6-months-fixed-term_JR1683",
         "title": "Finance Business Partner - 6 months fixed term",
         "at": "2026-11-23T21:22:53.598Z"
+      },
+      {
+        "firm": "innovation-bay",
+        "url": "https://aett.wd3.myworkdayjobs.com/Versent/job/Sydney-NSW/Identity-Engineer--Auth0-Managed-Services-_JR1718",
+        "title": "Identity Engineer (Auth0 Managed Services)",
+        "at": "2026-12-11T02:39:09.423Z"
+      },
+      {
+        "firm": "innovation-bay",
+        "url": "https://aett.wd3.myworkdayjobs.com/Versent/job/Sydney-NSW/Principal-Engineer_JR1713",
+        "title": "Principal Engineer",
+        "at": "2026-12-11T02:39:09.423Z"
+      },
+      {
+        "firm": "innovation-bay",
+        "url": "https://aett.wd3.myworkdayjobs.com/Versent/job/Sydney-NSW/Lead-Identity-Engineer--Auth0-Managed-Services-_JR1719",
+        "title": "Lead Identity Engineer (Auth0 Managed Services)",
+        "at": "2026-12-11T02:39:09.423Z"
+      },
+      {
+        "firm": "innovation-bay",
+        "url": "https://aett.wd3.myworkdayjobs.com/Versent/job/Sydney-NSW/ServiceNow-Solution-Architect_JR1709",
+        "title": "ServiceNow Solution Architect",
+        "at": "2026-12-11T02:39:09.423Z"
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-11-23T21:22:53.598Z",
+    "last_seen_at": "2026-12-11T02:39:09.423Z",
     "note": "Named by Innovation Bay's job board company list with an Australian place; the directory does not hold it. Approve it to add it, or reject it.",
     "profile": {
       "website": "http://versent.com.au",
@@ -7382,10 +7406,16 @@
         "url": "https://jobs.ashbyhq.com/Tracksuit/4f64b076-eb90-46da-b018-f13ceb6a0a76",
         "title": "Senior Financial Accountant",
         "at": "2026-12-07T22:46:34.340Z"
+      },
+      {
+        "firm": "blackbird",
+        "url": "https://jobs.ashbyhq.com/Tracksuit/fcc8eaca-052f-48f9-b5ca-778539ee7727",
+        "title": "Customer Success Manager",
+        "at": "2026-12-11T02:32:43.289Z"
       }
     ],
     "first_seen_at": "2026-12-07T22:46:34.340Z",
-    "last_seen_at": "2026-12-07T22:46:34.340Z",
+    "last_seen_at": "2026-12-11T02:32:43.289Z",
     "note": "Named by a venture firm's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   },
   {
@@ -7425,7 +7455,7 @@
       }
     ],
     "first_seen_at": "2026-12-10T00:00:53.923Z",
-    "last_seen_at": "2026-12-10T00:00:53.923Z",
+    "last_seen_at": "2026-12-11T02:33:24.730Z",
     "note": "Named by a venture firm's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   },
   {
@@ -7444,5 +7474,28 @@
     "first_seen_at": "2026-12-10T00:05:37.064Z",
     "last_seen_at": "2026-12-10T00:05:37.064Z",
     "note": "Named by Innovation Bay's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
+  },
+  {
+    "id": "lead-frame-io",
+    "kind": "unknown_company",
+    "name": "Frame.io",
+    "status": "needs_review",
+    "seen_on": [
+      {
+        "firm": "accel",
+        "url": "https://adobe.wd5.myworkdayjobs.com/external_experienced/job/Sydney/ACS-Account-Executive_R173854-1",
+        "title": "ACS Account Executive",
+        "at": "2026-12-11T02:33:37.720Z"
+      },
+      {
+        "firm": "accel",
+        "url": "https://adobe.wd5.myworkdayjobs.com/external_experienced/job/Sydney/ACS-Account-Executive_R173853",
+        "title": "ACS Account Executive",
+        "at": "2026-12-11T02:33:37.720Z"
+      }
+    ],
+    "first_seen_at": "2026-12-11T02:33:37.720Z",
+    "last_seen_at": "2026-12-11T02:33:37.720Z",
+    "note": "Named by a venture firm's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   }
 ]
