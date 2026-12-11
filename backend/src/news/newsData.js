@@ -28,6 +28,12 @@ export async function readArticles(dir) {
   return Array.isArray(doc.articles) ? doc.articles : [];
 }
 
+// The approved-image register (photos.js): empty when there is none, so the news works without it.
+export async function readRegister(dir) {
+  const rows = await readJson(path.join(dir, 'news_images.json'), []);
+  return Array.isArray(rows) ? rows : [];
+}
+
 export const articlesText = (articles) => `{\n"schema": ${SCHEMA},\n"articles": [\n${articles.map((a) => JSON.stringify(a)).join(',\n')}\n]\n}\n`;
 
 export async function writeArticles(dir, articles) {

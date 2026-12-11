@@ -12,6 +12,7 @@ const story = (id, over = {}) => ({ id, title: `Headline ${id}`, publisher: 'Dai
 const TOPICS = [{ id: 'funding', label: 'Funding' }, { id: 'launches', label: 'Launches' }, { id: 'acquisitions', label: 'Acquisitions' }, { id: 'venture-capital', label: 'Venture capital' }, { id: 'ecosystem', label: 'Ecosystem' }];
 const feed = (over = {}) => ({ window: 'recent', lead: null, supporting: [], funding_week: [], results: [], count: 0, older_count: 0, topics: {}, hasMore: false, nextOffset: null, last_checked_at: hoursAgo(2), stale: false, checked_twice_daily: false, sources: [{ name: 'Daily News', url: 'https://daily.example/' }], topic_list: TOPICS, ...over });
 const photo = (id) => ({ url: `https://img.example/${id}.jpg`, alt: '' });
+const licensed = (id, over = {}) => ({ id, kind: 'illustrative', label: 'Illustrative image', alt: 'A line of wind turbines on a dry hillside', focal: { x: 55, y: 35 }, base: `/img/news/${id}`, widths: [640, 1280], formats: ['avif', 'webp'], width: 1920, height: 1080, credit: { text: 'Photo: Ed Dunens', url: 'https://commons.wikimedia.org/wiki/File:Waubra.jpg', license: 'CC BY 2.0', license_url: 'https://creativecommons.org/licenses/by/2.0/' }, ...over });
 const link = (id) => screen.findByRole('link', { name: new RegExp(`^Headline ${id}\\b`) });
 
 describe('NewsPage', () => {
@@ -104,6 +105,52 @@ describe('NewsPage', () => {
     await waitFor(() => expect(container.querySelector('.news-lead')).toHaveClass('news-lead-type'));
     expect(container.querySelector('.news-lead .news-sun-xl')).not.toBeNull(); // the half sun stands in for the picture
     expect(container.querySelectorAll('img.news-photo')).toHaveLength(3);
+  });
+
+  it('shows an approved licensed photograph from this site, responsive, with its label and a credit linked to the creator and the licence', async () => {
+    fetchNewsFeed.mockResolvedValue(feed({ lead: story('lead', { topic_label: 'Funding', photo: licensed('waubra-wind-farm-2020') }), supporting: [story('s1', { photo: licensed('mount-majura-solar-farm-2024', { label: 'File photo, 2 June 2017' }) })], results: [story('r1')] }));
+    const { container } = render(<NewsPage />);
+    const lead = await screen.findByRole('article', { name: /Headline lead/ });
+    expect(lead).toHaveClass('news-lead-photo');
+    const img = lead.querySelector('picture img');
+    expect(img).toHaveAttribute('src', '/img/news/waubra-wind-farm-2020-1280.webp');
+    expect(img).toHaveAttribute('alt', 'A line of wind turbines on a dry hillside');
+    expect(img).toHaveAttribute('width', '1920');
+    expect(img.style.objectPosition).toBe('55% 35%');
+    expect(lead.querySelector('source[type="image/avif"]')).toHaveAttribute('srcset', '/img/news/waubra-wind-farm-2020-640.avif 640w, /img/news/waubra-wind-farm-2020-1280.avif 1280w');
+    expect(lead.querySelector('source[type="image/webp"]')).toHaveAttribute('srcset', expect.stringContaining('-640.webp 640w'));
+    const credit = lead.querySelector('.news-credit');
+    expect(credit).toHaveTextContent('Illustrative image');
+    expect(within(credit).getByRole('link', { name: 'Photo: Ed Dunens' })).toHaveAttribute('href', 'https://commons.wikimedia.org/wiki/File:Waubra.jpg');
+    expect(within(credit).getByRole('link', { name: 'CC BY 2.0' })).toHaveAttribute('href', 'https://creativecommons.org/licenses/by/2.0/');
+    // a trio story carries its own caption, with a file photograph's date
+    const tile = container.querySelector('.news-t-photo');
+    expect(tile.querySelector('figcaption, .news-credit')).toHaveTextContent('File photo, 2 June 2017');
+    // the small index rows have no room for a credit, so they never draw a licensed photograph
+    expect(container.querySelectorAll('.news-row picture')).toHaveLength(0);
+  });
+
+  it('prefers the publisher\'s own picture when one is permitted, and refuses a photograph address that is not one of this site\'s own', async () => {
+    fetchNewsFeed.mockResolvedValue(feed({
+      lead: story('lead', { image: photo('lead'), photo: licensed('waubra-wind-farm-2020') }),
+      supporting: [story('s1', { photo: licensed('x', { base: 'https://evil.example/img/news/x' }) }), story('s2', { photo: licensed('y', { base: '/img/other/y' }) })],
+      results: [story('r1')],
+    }));
+    const { container } = render(<NewsPage />);
+    const lead = await screen.findByRole('article', { name: /Headline lead/ });
+    expect(lead.querySelector('img')).toHaveAttribute('src', 'https://img.example/lead.jpg'); // the publisher's picture, no licensed credit
+    expect(lead.querySelector('.news-credit')).toBeNull();
+    expect(container.querySelectorAll('.news-t picture')).toHaveLength(0); // both refused: typography
+  });
+
+  it('falls back to the typographic layout, credit and all, when a licensed photograph will not load', async () => {
+    fetchNewsFeed.mockResolvedValue(feed({ lead: story('lead', { topic_label: 'Funding', photo: licensed('waubra-wind-farm-2020') }), results: [story('r1')] }));
+    const { container } = render(<NewsPage />);
+    const lead = await screen.findByRole('article', { name: /Headline lead/ });
+    fireEvent.error(lead.querySelector('picture img'));
+    await waitFor(() => expect(container.querySelector('.news-lead')).toHaveClass('news-lead-type'));
+    expect(container.querySelector('.news-credit')).toBeNull();
+    expect(container.querySelector('.news-lead .news-sun-xl')).not.toBeNull();
   });
 
   it('adapts when there are fewer than three stories under the lead, or none at all', async () => {

@@ -30,7 +30,7 @@ describe('the app owns no picture files to optimise', () => {
     // design with every word taken out of them (scripts/art). They are drawn by one image tag (components/landing/Hero.jsx), tested below.
     // The hiring desk's four place cards (/jobs) are the third: three photographs of Melbourne, Sydney and Perth (webp, from Unsplash, credited on the page and in docs/hiring-desk.md)
     // and the outline of Australia for Remote AU (the map's own coastline, as an svg). They are drawn by one image tag (components/jobs/parts.jsx), tested below.
-    expect(pictures(publicDir).map((f) => String(f).replace(/\\/g, '/')).filter((f) => !f.startsWith('img/covers/')).sort()).toEqual(['favicon.svg', 'img/hero-night-sm.webp', 'img/hero-night.webp', 'img/jobs/melbourne.webp', 'img/jobs/perth.webp', 'img/jobs/remote.svg', 'img/jobs/sydney.webp', 'og-image.png']);
+    expect(pictures(publicDir).map((f) => String(f).replace(/\\/g, '/')).filter((f) => !f.startsWith('img/covers/') && !f.startsWith('img/news/')).sort()).toEqual(['favicon.svg', 'img/hero-night-sm.webp', 'img/hero-night.webp', 'img/jobs/melbourne.webp', 'img/jobs/perth.webp', 'img/jobs/remote.svg', 'img/jobs/sydney.webp', 'og-image.png']);
     for (const file of sources()) {
       expect(text(file), rel(file)).not.toMatch(/(?:import|url\()\s*\(?['"]?[^'")\s]*\.(png|jpe?g|gif|webp|avif|bmp)/i);
     }
@@ -79,11 +79,11 @@ describe('every image tag', () => {
   const all = sources().filter((f) => f.endsWith('.jsx')).flatMap((file) => [...code(file).matchAll(IMAGE_TAG)].map(([tag]) => ({ file: rel(file), tag })));
 
   it('is found where the logos are drawn (this test would otherwise check nothing)', () => {
-    // the news page draws one, only where the publisher permits a story's picture (components/NewsPage.jsx)
+    // the news page draws two: the publisher's own picture where its source permits one, and an approved licensed photograph from this site's register (components/NewsPage.jsx)
     // the logos beside a name are drawn in one place now, the shared avatar (EntityCard: the cards, the rows, the previews and the company's panel); the investors' own are the other
     // (components/investors/common.jsx draws two: a firm's logo and a person's picture, which is drawn only from a secure address a record holds)
     // (the hiring desk draws two: a company's mark, and a place card's picture: components/jobs/parts.jsx)
-    expect(all.map((i) => i.file).sort()).toEqual(['components/EntityCard.jsx', 'components/NewsPage.jsx', 'components/gallery/Cover.jsx','components/investors/common.jsx', 'components/investors/common.jsx', 'components/jobs/parts.jsx', 'components/jobs/parts.jsx', 'components/landing/Hero.jsx']);
+    expect(all.map((i) => i.file).sort()).toEqual(['components/EntityCard.jsx', 'components/NewsPage.jsx', 'components/NewsPage.jsx', 'components/gallery/Cover.jsx','components/investors/common.jsx', 'components/investors/common.jsx', 'components/jobs/parts.jsx', 'components/jobs/parts.jsx', 'components/landing/Hero.jsx']);
   });
 
   it('has an alt (empty: the name is beside it), and decodes off the main thread', () => {
@@ -129,5 +129,17 @@ describe('the map\'s pins, built as elements', () => {
     expect(map).toContain("import { logoUrl, isRealLogo } from '../logo.js';");
     expect(map).toContain('logo || (domain ? logoUrl(domain, 96) : null)');
     expect(map).not.toMatch(/gstatic|clearbit|favicon/i);
+  });
+});
+
+// The approved news photographs (img/news/<id>-<width>.avif and .webp, from the register backend/src/data/news_images.json) are the fifth picture files the site owns: free, licensed
+// photographs made once by backend/scripts/news-images.mjs. Counted apart from the four above; each is small and each is in the register.
+describe('the approved news photographs', () => {
+  it('are avif and webp files named by the register, each small, and nothing else is kept in their folder', () => {
+    const dir = path.resolve(src, '..', 'public', 'img', 'news');
+    const register = JSON.parse(readFileSync(path.resolve(src, '..', '..', 'backend', 'src', 'data', 'news_images.json'), 'utf8'));
+    const expected = register.flatMap((r) => r.asset.widths.flatMap((w) => r.asset.formats.map((f) => `${r.id}-${w}.${f}`))).sort();
+    expect(readdirSync(dir).sort()).toEqual(expected);
+    for (const name of readdirSync(dir)) expect(statSync(path.join(dir, name)).size, name).toBeLessThan(700_000);
   });
 });

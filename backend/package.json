@@ -22,7 +22,8 @@
     "db:status": "node scripts/db.mjs status",
     "db:migrate": "node scripts/db.mjs migrate",
     "founding:import": "node scripts/db.mjs founding-import",
-    "news": "node scripts/news.mjs"
+    "news": "node scripts/news.mjs",
+    "news-images": "node scripts/news-images.mjs"
   },
   "dependencies": {
     "cors": "^2.8.5",

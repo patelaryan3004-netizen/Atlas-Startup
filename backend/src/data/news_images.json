@@ -1,0 +1,1042 @@
+[
+ {
+  "id": "gilmour-space-pimpama-2017",
+  "kind": "subject",
+  "subject": {
+   "type": "company",
+   "name": "Gilmour Space Technologies",
+   "slug": "gilmour-space-technologies"
+  },
+  "tags": [
+   "space",
+   "rocket",
+   "engineering",
+   "queensland"
+  ],
+  "people": false,
+  "alt": "The corrugated-iron engineering facility of Gilmour Space Technologies at Pimpama, Queensland, with the company badge on its wall and star trails in the night sky above",
+  "note": "Photographed by the company's founder and released by him under CC BY-SA 4.0; an actual photograph of the subject (its Pimpama engineering facility), so it is shown as a file photograph with its date.",
+  "photo_date": "2017-06-02",
+  "source": {
+   "site": "Wikimedia Commons",
+   "page_url": "https://commons.wikimedia.org/wiki/File:Pimpama_Engineering_Facility.jpg",
+   "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Pimpama_Engineering_Facility.jpg?width=1920"
+  },
+  "credit": {
+   "name": "Adam Gilmour",
+   "text": "Photo: Adam Gilmour",
+   "url": "https://commons.wikimedia.org/wiki/File:Pimpama_Engineering_Facility.jpg"
+  },
+  "license": {
+   "name": "CC BY-SA 4.0",
+   "url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "share_alike": true,
+   "permission_evidence": "Licence stated on the Commons file page and read through the Commons API (LicenseShortName \"CC BY-SA 4.0\", usage terms \"Creative Commons Attribution-Share Alike 4.0\"), checked 2026-12-11",
+   "restrictions": null
+  },
+  "checked_on": "2026-12-11",
+  "approved": true,
+  "edits": "Resized and converted to AVIF and WebP. The file is not cropped or altered otherwise; the page crops it with CSS around the focal point.",
+  "attribution": "Required: creator, source and licence link; share-alike applies to the image file itself (our resized copy is offered under the same licence)",
+  "focal": {
+   "x": 50,
+   "y": 42
+  },
+  "asset": {
+   "base": "/img/news/gilmour-space-pimpama-2017",
+   "widths": [
+    640,
+    1280
+   ],
+   "formats": [
+    "avif",
+    "webp"
+   ],
+   "width": 1920,
+   "height": 1280,
+   "sha256": "f98599034a5290c093b5df89c8e8c6fd0f604e1aed3753cffa98dceee4d179d1",
+   "bytes": 201998
+  }
+ },
+ {
+  "id": "waubra-wind-farm-2020",
+  "kind": "illustrative",
+  "subject": null,
+  "tags": [
+   "wind",
+   "energy",
+   "renewable",
+   "victoria"
+  ],
+  "people": false,
+  "alt": "A line of wind turbines on a dry hillside above a reservoir at the Waubra wind farm in Victoria",
+  "note": null,
+  "photo_date": "2020-01-21",
+  "source": {
+   "site": "Wikimedia Commons",
+   "page_url": "https://commons.wikimedia.org/wiki/File:Waubra_Wind_Farm-2.jpg",
+   "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Waubra_Wind_Farm-2.jpg?width=1920"
+  },
+  "credit": {
+   "name": "Ed Dunens",
+   "text": "Photo: Ed Dunens",
+   "url": "https://commons.wikimedia.org/wiki/File:Waubra_Wind_Farm-2.jpg"
+  },
+  "license": {
+   "name": "CC BY 2.0",
+   "url": "https://creativecommons.org/licenses/by/2.0",
+   "share_alike": false,
+   "permission_evidence": "Licence stated on the Commons file page and read through the Commons API (LicenseShortName \"CC BY 2.0\", usage terms \"Creative Commons Attribution 2.0\"), checked 2026-12-11",
+   "restrictions": null
+  },
+  "checked_on": "2026-12-11",
+  "approved": true,
+  "edits": "Resized and converted to AVIF and WebP. The file is not cropped or altered otherwise; the page crops it with CSS around the focal point.",
+  "attribution": "Required: creator, source and licence link",
+  "focal": {
+   "x": 55,
+   "y": 35
+  },
+  "asset": {
+   "base": "/img/news/waubra-wind-farm-2020",
+   "widths": [
+    640,
+    1280
+   ],
+   "formats": [
+    "avif",
+    "webp"
+   ],
+   "width": 1920,
+   "height": 1080,
+   "sha256": "f36b91fc432a9a337b032339d08d93aaf1cf7264492048e96057b61ba57b004e",
+   "bytes": 210282
+  }
+ },
+ {
+  "id": "ev-charging-gold-coast-2018",
+  "kind": "illustrative",
+  "subject": null,
+  "tags": [
+   "ev",
+   "mobility",
+   "energy",
+   "queensland"
+  ],
+  "people": false,
+  "alt": "Two orange \"EV charging only\" signs above an electric vehicle charger in a car park at Pacific Fair on the Gold Coast",
+  "note": null,
+  "photo_date": "2018-11-10",
+  "source": {
+   "site": "Wikimedia Commons",
+   "page_url": "https://commons.wikimedia.org/wiki/File:Electric_vehicle_charging_stations_at_the_Pacific_Fair,_Gold_Coast,_Australia.jpg",
+   "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Electric_vehicle_charging_stations_at_the_Pacific_Fair%2C_Gold_Coast%2C_Australia.jpg?width=1920"
+  },
+  "credit": {
+   "name": "Kgbo",
+   "text": "Photo: Kgbo",
+   "url": "https://commons.wikimedia.org/wiki/File:Electric_vehicle_charging_stations_at_the_Pacific_Fair,_Gold_Coast,_Australia.jpg"
+  },
+  "license": {
+   "name": "CC BY-SA 4.0",
+   "url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "share_alike": true,
+   "permission_evidence": "Licence stated on the Commons file page and read through the Commons API (LicenseShortName \"CC BY-SA 4.0\", usage terms \"Creative Commons Attribution-Share Alike 4.0\"), checked 2026-12-11",
+   "restrictions": null
+  },
+  "checked_on": "2026-12-11",
+  "approved": true,
+  "edits": "Resized and converted to AVIF and WebP. The file is not cropped or altered otherwise; the page crops it with CSS around the focal point.",
+  "attribution": "Required: creator, source and licence link; share-alike applies to the image file itself (our resized copy is offered under the same licence)",
+  "focal": {
+   "x": 50,
+   "y": 50
+  },
+  "asset": {
+   "base": "/img/news/ev-charging-gold-coast-2018",
+   "widths": [
+    640,
+    1280
+   ],
+   "formats": [
+    "avif",
+    "webp"
+   ],
+   "width": 1920,
+   "height": 1526,
+   "sha256": "6b7a624416ce289c89b40257e557ed58bc0ab33c50513c88e56dff253b8dfe30",
+   "bytes": 299683
+  }
+ },
+ {
+  "id": "data-centre-roof-2025",
+  "kind": "illustrative",
+  "subject": null,
+  "tags": [
+   "software",
+   "data",
+   "cloud",
+   "ai"
+  ],
+  "people": false,
+  "alt": "An aerial view of rows of cooling units on the roof of a data centre",
+  "note": null,
+  "photo_date": "2025-11-23",
+  "source": {
+   "site": "Wikimedia Commons",
+   "page_url": "https://commons.wikimedia.org/wiki/File:Data_center_roof.jpg",
+   "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Data_center_roof.jpg?width=1920"
+  },
+  "credit": {
+   "name": "Rsparks3",
+   "text": "Photo: Rsparks3",
+   "url": "https://commons.wikimedia.org/wiki/File:Data_center_roof.jpg"
+  },
+  "license": {
+   "name": "CC0 1.0",
+   "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "share_alike": false,
+   "permission_evidence": "Licence stated on the Commons file page and read through the Commons API (LicenseShortName \"CC0\", usage terms \"Creative Commons Zero, Public Domain Dedication\"), checked 2026-12-11",
+   "restrictions": null
+  },
+  "checked_on": "2026-12-11",
+  "approved": true,
+  "edits": "Resized and converted to AVIF and WebP. The file is not cropped or altered otherwise; the page crops it with CSS around the focal point.",
+  "attribution": "Not required; credit given as a courtesy",
+  "focal": {
+   "x": 50,
+   "y": 50
+  },
+  "asset": {
+   "base": "/img/news/data-centre-roof-2025",
+   "widths": [
+    640,
+    1280
+   ],
+   "formats": [
+    "avif",
+    "webp"
+   ],
+   "width": 1920,
+   "height": 1440,
+   "sha256": "394f09ac8bf867f62b27c2d30ecda3851c525bb57b1d8e6fd268a2d0fac7eede",
+   "bytes": 602437
+  }
+ },
+ {
+  "id": "robot-arm-factory-2026",
+  "kind": "illustrative",
+  "subject": null,
+  "tags": [
+   "robotics",
+   "manufacturing",
+   "hardware",
+   "automation"
+  ],
+  "people": false,
+  "alt": "A robot arm operating a machine inside a glass-fronted automated production cell",
+  "note": null,
+  "photo_date": "2026-05-20",
+  "source": {
+   "site": "Wikimedia Commons",
+   "page_url": "https://commons.wikimedia.org/wiki/File:Robot_arm_operates_machine_in_factory_setting.jpg",
+   "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Robot_arm_operates_machine_in_factory_setting.jpg?width=1920"
+  },
+  "credit": {
+   "name": "Shixart1985",
+   "text": "Photo: Shixart1985",
+   "url": "https://commons.wikimedia.org/wiki/File:Robot_arm_operates_machine_in_factory_setting.jpg"
+  },
+  "license": {
+   "name": "CC BY 2.0",
+   "url": "https://creativecommons.org/licenses/by/2.0",
+   "share_alike": false,
+   "permission_evidence": "Licence stated on the Commons file page and read through the Commons API (LicenseShortName \"CC BY 2.0\", usage terms \"Creative Commons Attribution 2.0\"), checked 2026-12-11",
+   "restrictions": null
+  },
+  "checked_on": "2026-12-11",
+  "approved": true,
+  "edits": "Resized and converted to AVIF and WebP. The file is not cropped or altered otherwise; the page crops it with CSS around the focal point.",
+  "attribution": "Required: creator, source and licence link",
+  "focal": {
+   "x": 45,
+   "y": 50
+  },
+  "asset": {
+   "base": "/img/news/robot-arm-factory-2026",
+   "widths": [
+    640,
+    1280
+   ],
+   "formats": [
+    "avif",
+    "webp"
+   ],
+   "width": 1920,
+   "height": 1278,
+   "sha256": "69bcb460d0c46181de66928bf2e6af1bf192b1f6d637066f21fb1289cf964b97",
+   "bytes": 202977
+  }
+ },
+ {
+  "id": "microscope-gloved-hands-2021",
+  "kind": "illustrative",
+  "subject": null,
+  "tags": [
+   "lab",
+   "biotech",
+   "research",
+   "clinical"
+  ],
+  "people": false,
+  "alt": "Gloved hands adjusting a slide under a laboratory microscope",
+  "note": null,
+  "photo_date": "2021-12-11",
+  "source": {
+   "site": "Wikimedia Commons",
+   "page_url": "https://commons.wikimedia.org/wiki/File:Close-up_of_a_lab_technitian_adjusting_a_microscope_glass_slide.jpg",
+   "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Close-up_of_a_lab_technitian_adjusting_a_microscope_glass_slide.jpg?width=1920"
+  },
+  "credit": {
+   "name": "Shixart1985",
+   "text": "Photo: Shixart1985",
+   "url": "https://commons.wikimedia.org/wiki/File:Close-up_of_a_lab_technitian_adjusting_a_microscope_glass_slide.jpg"
+  },
+  "license": {
+   "name": "CC BY 2.0",
+   "url": "https://creativecommons.org/licenses/by/2.0",
+   "share_alike": false,
+   "permission_evidence": "Licence stated on the Commons file page and read through the Commons API (LicenseShortName \"CC BY 2.0\", usage terms \"Creative Commons Attribution 2.0\"), checked 2026-12-11",
+   "restrictions": null
+  },
+  "checked_on": "2026-12-11",
+  "approved": true,
+  "edits": "Resized and converted to AVIF and WebP. The file is not cropped or altered otherwise; the page crops it with CSS around the focal point.",
+  "attribution": "Required: creator, source and licence link",
+  "focal": {
+   "x": 50,
+   "y": 55
+  },
+  "asset": {
+   "base": "/img/news/microscope-gloved-hands-2021",
+   "widths": [
+    640,
+    1280
+   ],
+   "formats": [
+    "avif",
+    "webp"
+   ],
+   "width": 1920,
+   "height": 1281,
+   "sha256": "7108f8a700e03d6725c548befd193e9e0e1b966776b96e9834072a2626e0b542",
+   "bytes": 100913
+  }
+ },
+ {
+  "id": "3d-print-spool-holder-2014",
+  "kind": "illustrative",
+  "subject": null,
+  "tags": [
+   "manufacturing",
+   "hardware",
+   "prototyping"
+  ],
+  "people": false,
+  "alt": "A hand holding a blue 3D-printed part in front of the printer that made it",
+  "note": null,
+  "photo_date": "2014-10-28",
+  "source": {
+   "site": "Wikimedia Commons",
+   "page_url": "https://commons.wikimedia.org/wiki/File:3D-print_of_a_spool_holder_on_a_Printrbot_Simple_Metal_3D-printer_(15646389161).jpg",
+   "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/3D-print_of_a_spool_holder_on_a_Printrbot_Simple_Metal_3D-printer_(15646389161).jpg?width=1920"
+  },
+  "credit": {
+   "name": "Creative Tools (Halmstad, Sweden)",
+   "text": "Photo: Creative Tools (Halmstad, Sweden)",
+   "url": "https://commons.wikimedia.org/wiki/File:3D-print_of_a_spool_holder_on_a_Printrbot_Simple_Metal_3D-printer_(15646389161).jpg"
+  },
+  "license": {
+   "name": "CC BY 2.0",
+   "url": "https://creativecommons.org/licenses/by/2.0",
+   "share_alike": false,
+   "permission_evidence": "Licence stated on the Commons file page and read through the Commons API (LicenseShortName \"CC BY 2.0\", usage terms \"Creative Commons Attribution 2.0\"), checked 2026-12-11",
+   "restrictions": null
+  },
+  "checked_on": "2026-12-11",
+  "approved": true,
+  "edits": "Resized and converted to AVIF and WebP. The file is not cropped or altered otherwise; the page crops it with CSS around the focal point.",
+  "attribution": "Required: creator, source and licence link",
+  "focal": {
+   "x": 35,
+   "y": 50
+  },
+  "asset": {
+   "base": "/img/news/3d-print-spool-holder-2014",
+   "widths": [
+    640,
+    1280
+   ],
+   "formats": [
+    "avif",
+    "webp"
+   ],
+   "width": 1920,
+   "height": 1080,
+   "sha256": "0549b0789c5420aaef0c617887a019ce455c107fc4b56b54272b36461bf2c70f",
+   "bytes": 123340
+  }
+ },
+ {
+  "id": "sydney-harbour-bridge-skyline-2023",
+  "kind": "illustrative",
+  "subject": null,
+  "tags": [
+   "sydney",
+   "city"
+  ],
+  "people": false,
+  "alt": "The Sydney central business district skyline seen from beneath the Harbour Bridge on a sunny day",
+  "note": null,
+  "photo_date": "2023-03-06",
+  "source": {
+   "site": "Wikimedia Commons",
+   "page_url": "https://commons.wikimedia.org/wiki/File:Under_the_Sydney_Harbour_Bridge,_skyline_of_Sydney_CBD,_2023.jpg",
+   "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Under_the_Sydney_Harbour_Bridge%2C_skyline_of_Sydney_CBD%2C_2023.jpg?width=1920"
+  },
+  "credit": {
+   "name": "Chris Olszewski",
+   "text": "Photo: Chris Olszewski",
+   "url": "https://commons.wikimedia.org/wiki/File:Under_the_Sydney_Harbour_Bridge,_skyline_of_Sydney_CBD,_2023.jpg"
+  },
+  "license": {
+   "name": "CC BY-SA 4.0",
+   "url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "share_alike": true,
+   "permission_evidence": "Licence stated on the Commons file page and read through the Commons API (LicenseShortName \"CC BY-SA 4.0\", usage terms \"Creative Commons Attribution-Share Alike 4.0\"), checked 2026-12-11",
+   "restrictions": null
+  },
+  "checked_on": "2026-12-11",
+  "approved": true,
+  "edits": "Resized and converted to AVIF and WebP. The file is not cropped or altered otherwise; the page crops it with CSS around the focal point.",
+  "attribution": "Required: creator, source and licence link; share-alike applies to the image file itself (our resized copy is offered under the same licence)",
+  "focal": {
+   "x": 55,
+   "y": 64
+  },
+  "asset": {
+   "base": "/img/news/sydney-harbour-bridge-skyline-2023",
+   "widths": [
+    640,
+    1280
+   ],
+   "formats": [
+    "avif",
+    "webp"
+   ],
+   "width": 1920,
+   "height": 1440,
+   "sha256": "48f40d4f8a0371d1c01fd2826bc2e38342aa17dd48580c022fa9f070e029c527",
+   "bytes": 417607
+  }
+ },
+ {
+  "id": "melbourne-yarra-river-2010",
+  "kind": "illustrative",
+  "subject": null,
+  "tags": [
+   "melbourne",
+   "city"
+  ],
+  "people": false,
+  "alt": "The Melbourne skyline above the Yarra River, with a rowing crew on the water",
+  "note": null,
+  "photo_date": "2010-10-24",
+  "source": {
+   "site": "Wikimedia Commons",
+   "page_url": "https://commons.wikimedia.org/wiki/File:Melbourne_Yarra_River.jpg",
+   "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Melbourne_Yarra_River.jpg?width=1920"
+  },
+  "credit": {
+   "name": "Donaldytong",
+   "text": "Photo: Donaldytong",
+   "url": "https://commons.wikimedia.org/wiki/File:Melbourne_Yarra_River.jpg"
+  },
+  "license": {
+   "name": "CC BY-SA 3.0",
+   "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "share_alike": true,
+   "permission_evidence": "Licence stated on the Commons file page and read through the Commons API (LicenseShortName \"CC BY-SA 3.0\", usage terms \"Creative Commons Attribution-Share Alike 3.0\"), checked 2026-12-11",
+   "restrictions": null
+  },
+  "checked_on": "2026-12-11",
+  "approved": true,
+  "edits": "Resized and converted to AVIF and WebP. The file is not cropped or altered otherwise; the page crops it with CSS around the focal point.",
+  "attribution": "Required: creator, source and licence link; share-alike applies to the image file itself (our resized copy is offered under the same licence)",
+  "focal": {
+   "x": 50,
+   "y": 55
+  },
+  "asset": {
+   "base": "/img/news/melbourne-yarra-river-2010",
+   "widths": [
+    640,
+    1280
+   ],
+   "formats": [
+    "avif",
+    "webp"
+   ],
+   "width": 1920,
+   "height": 771,
+   "sha256": "4aca63b4f737d24a100b933d36cc16dfac2393b78ce4d76f6df5bb1aff081ae3",
+   "bytes": 248498
+  }
+ },
+ {
+  "id": "brisbane-skyline-night-2011",
+  "kind": "illustrative",
+  "subject": null,
+  "tags": [
+   "brisbane",
+   "city"
+  ],
+  "people": false,
+  "alt": "The Brisbane skyline lit at night, seen from a hill",
+  "note": null,
+  "photo_date": "2011-05-21",
+  "source": {
+   "site": "Wikimedia Commons",
+   "page_url": "https://commons.wikimedia.org/wiki/File:Brisbane_Skyline_At_Night.jpg",
+   "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Brisbane_Skyline_At_Night.jpg?width=1920"
+  },
+  "credit": {
+   "name": "EzykronHD",
+   "text": "Photo: EzykronHD",
+   "url": "https://commons.wikimedia.org/wiki/File:Brisbane_Skyline_At_Night.jpg"
+  },
+  "license": {
+   "name": "CC BY-SA 3.0",
+   "url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "share_alike": true,
+   "permission_evidence": "Licence stated on the Commons file page and read through the Commons API (LicenseShortName \"CC BY-SA 3.0\", usage terms \"Creative Commons Attribution-Share Alike 3.0\"), checked 2026-12-11",
+   "restrictions": null
+  },
+  "checked_on": "2026-12-11",
+  "approved": true,
+  "edits": "Resized and converted to AVIF and WebP. The file is not cropped or altered otherwise; the page crops it with CSS around the focal point.",
+  "attribution": "Required: creator, source and licence link; share-alike applies to the image file itself (our resized copy is offered under the same licence)",
+  "focal": {
+   "x": 50,
+   "y": 22
+  },
+  "asset": {
+   "base": "/img/news/brisbane-skyline-night-2011",
+   "widths": [
+    640,
+    1280
+   ],
+   "formats": [
+    "avif",
+    "webp"
+   ],
+   "width": 1920,
+   "height": 1160,
+   "sha256": "563b06d1162fc8457806fa082a21f144bdb7100a5575a76b2dda84476d11afb7",
+   "bytes": 178939
+  }
+ },
+ {
+  "id": "sounding-rocket-launch-2021",
+  "kind": "illustrative",
+  "subject": null,
+  "tags": [
+   "space",
+   "rocket",
+   "engineering"
+  ],
+  "people": false,
+  "alt": "A sounding rocket lifting off from a coastal launch site with smoke trailing behind it",
+  "note": "A NASA sounding-rocket launch from a NASA press kit; the launch site is not stated, so the image is used only as an illustration of a rocket launch.",
+  "photo_date": "2022",
+  "source": {
+   "site": "Wikimedia Commons",
+   "page_url": "https://commons.wikimedia.org/wiki/File:Australia_Sounding_Rocket_Campaign_Press_Kit_(SVS14164_-_WFF-2021-045-002).jpg",
+   "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Australia_Sounding_Rocket_Campaign_Press_Kit_(SVS14164_-_WFF-2021-045-002).jpg?width=1920"
+  },
+  "credit": {
+   "name": "NASA",
+   "text": "Photo: NASA",
+   "url": "https://commons.wikimedia.org/wiki/File:Australia_Sounding_Rocket_Campaign_Press_Kit_(SVS14164_-_WFF-2021-045-002).jpg"
+  },
+  "license": {
+   "name": "Public domain",
+   "url": null,
+   "share_alike": false,
+   "permission_evidence": "Licence stated on the Commons file page and read through the Commons API (LicenseShortName \"Public domain\", usage terms \"Public domain\"), checked 2026-12-11",
+   "restrictions": null
+  },
+  "checked_on": "2026-12-11",
+  "approved": true,
+  "edits": "Resized and converted to AVIF and WebP. The file is not cropped or altered otherwise; the page crops it with CSS around the focal point.",
+  "attribution": "Not required; credit given as a courtesy",
+  "focal": {
+   "x": 50,
+   "y": 42
+  },
+  "asset": {
+   "base": "/img/news/sounding-rocket-launch-2021",
+   "widths": [
+    640,
+    1280
+   ],
+   "formats": [
+    "avif",
+    "webp"
+   ],
+   "width": 1920,
+   "height": 1280,
+   "sha256": "7b4c31820a7dc3fc9b249bd9e7e492033b7a6b95d12e2ece54a9bfd97c6e6f5b",
+   "bytes": 130890
+  }
+ },
+ {
+  "id": "cochlear-implant-processors-1999",
+  "kind": "illustrative",
+  "subject": null,
+  "tags": [
+   "health",
+   "medtech",
+   "hearing",
+   "device",
+   "clinical"
+  ],
+  "people": false,
+  "alt": "A cochlear implant sound processor and its accessories laid out on a black surface",
+  "note": "A cochlear implant sound processor and accessories, photographed for the Wellcome Collection (a 1999 object). The maker is not stated on the file page, so it is used only as an illustration of hearing-implant technology and is never presented as a Cochlear Ltd product.",
+  "photo_date": "1999",
+  "source": {
+   "site": "Wikimedia Commons",
+   "page_url": "https://commons.wikimedia.org/wiki/File:Cochlear_ear_implant_with_accessories,_United_Kingdom,_1999_Wellcome_L0066616.jpg",
+   "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Cochlear_ear_implant_with_accessories%2C_United_Kingdom%2C_1999_Wellcome_L0066616.jpg?width=1920"
+  },
+  "credit": {
+   "name": "Wellcome Collection",
+   "text": "Photo: Wellcome Collection",
+   "url": "https://commons.wikimedia.org/wiki/File:Cochlear_ear_implant_with_accessories,_United_Kingdom,_1999_Wellcome_L0066616.jpg"
+  },
+  "license": {
+   "name": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0",
+   "share_alike": false,
+   "permission_evidence": "Licence stated on the Commons file page and read through the Commons API (LicenseShortName \"CC BY 4.0\", usage terms \"Creative Commons Attribution 4.0\"), checked 2026-12-11",
+   "restrictions": null
+  },
+  "checked_on": "2026-12-11",
+  "approved": true,
+  "edits": "Resized and converted to AVIF and WebP. The file is not cropped or altered otherwise; the page crops it with CSS around the focal point.",
+  "attribution": "Required: creator, source and licence link",
+  "focal": {
+   "x": 50,
+   "y": 50
+  },
+  "asset": {
+   "base": "/img/news/cochlear-implant-processors-1999",
+   "widths": [
+    640,
+    1280
+   ],
+   "formats": [
+    "avif",
+    "webp"
+   ],
+   "width": 1920,
+   "height": 1313,
+   "sha256": "779684b646cb76504f437b641bb2abb0d13a2e883ea74d7d8738cb6896fffa65",
+   "bytes": 79271
+  }
+ },
+ {
+  "id": "mount-majura-solar-farm-2024",
+  "kind": "illustrative",
+  "subject": null,
+  "tags": [
+   "solar",
+   "energy",
+   "renewable",
+   "act",
+   "australia"
+  ],
+  "people": false,
+  "alt": "The Mount Majura solar farm, rows of panels across a grassy slope under a blue sky near Canberra",
+  "note": null,
+  "photo_date": "2024-08-31",
+  "source": {
+   "site": "Wikimedia Commons",
+   "page_url": "https://commons.wikimedia.org/wiki/File:Mount_Majura_Solar_Farm_August_2024.jpg",
+   "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mount_Majura_Solar_Farm_August_2024.jpg?width=1920"
+  },
+  "credit": {
+   "name": "MrMosely",
+   "text": "Photo: MrMosely",
+   "url": "https://commons.wikimedia.org/wiki/File:Mount_Majura_Solar_Farm_August_2024.jpg"
+  },
+  "license": {
+   "name": "CC0 1.0",
+   "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "share_alike": false,
+   "permission_evidence": "Licence stated on the Commons file page and read through the Commons API (LicenseShortName \"CC0\", usage terms \"Creative Commons Zero, Public Domain Dedication\"), checked 2026-12-11",
+   "restrictions": null
+  },
+  "checked_on": "2026-12-11",
+  "approved": true,
+  "edits": "Resized and converted to AVIF and WebP. The file is not cropped or altered otherwise; the page crops it with CSS around the focal point.",
+  "attribution": "Not required; credit given as a courtesy",
+  "focal": {
+   "x": 50,
+   "y": 72
+  },
+  "asset": {
+   "base": "/img/news/mount-majura-solar-farm-2024",
+   "widths": [
+    640,
+    1280
+   ],
+   "formats": [
+    "avif",
+    "webp"
+   ],
+   "width": 1920,
+   "height": 1440,
+   "sha256": "3ecf97baff0fd46facae4d8a60cfd9fbcfc5cf563a19ac39d9209713ab602dd3",
+   "bytes": 412867
+  }
+ },
+ {
+  "id": "solar-panels-field-unsplash-2017",
+  "kind": "illustrative",
+  "subject": null,
+  "tags": [
+   "solar",
+   "energy",
+   "renewable"
+  ],
+  "people": false,
+  "alt": "Rows of solar panels across a green field",
+  "note": null,
+  "photo_date": "2017-10-30",
+  "source": {
+   "site": "Unsplash",
+   "page_url": "https://unsplash.com/photos/solar-panels-on-green-field-513dBrMJ_5w",
+   "download_url": "https://unsplash.com/photos/513dBrMJ_5w/download?force=true"
+  },
+  "credit": {
+   "name": "American Public Power Association",
+   "text": "Photo: American Public Power Association",
+   "url": "https://unsplash.com/photos/solar-panels-on-green-field-513dBrMJ_5w"
+  },
+  "license": {
+   "name": "Unsplash License",
+   "url": "https://unsplash.com/license",
+   "share_alike": false,
+   "permission_evidence": "Licence stated on the Unsplash photo page (https://unsplash.com/license); Free to use, including commercially; attribution not required but given; checked 2026-12-11 by hand in a browser",
+   "restrictions": "Not Unsplash+; not for use implying endorsement; photographed in Indiana, United States"
+  },
+  "checked_on": "2026-12-11",
+  "approved": true,
+  "edits": "Resized and converted to AVIF and WebP. The file is not cropped or altered otherwise; the page crops it with CSS around the focal point.",
+  "attribution": "Not required; credit given as a courtesy",
+  "focal": {
+   "x": 50,
+   "y": 50
+  },
+  "asset": {
+   "base": "/img/news/solar-panels-field-unsplash-2017",
+   "widths": [
+    640,
+    1280
+   ],
+   "formats": [
+    "avif",
+    "webp"
+   ],
+   "width": 6144,
+   "height": 4088,
+   "sha256": "f5753f3e339b88bd6daa8ea661f94413e6a63cf55b759fb9fc73499fbd8795c9",
+   "bytes": 245366
+  }
+ },
+ {
+  "id": "electronics-workbench-unsplash-2024",
+  "kind": "illustrative",
+  "subject": null,
+  "tags": [
+   "hardware",
+   "electronics",
+   "engineering",
+   "prototyping",
+   "manufacturing"
+  ],
+  "people": false,
+  "alt": "A wooden workbench covered with electronic components and circuit boards",
+  "note": null,
+  "photo_date": "2024-01-18",
+  "source": {
+   "site": "Unsplash",
+   "page_url": "https://unsplash.com/photos/a-table-topped-with-lots-of-electronics-on-top-of-a-wooden-table-LJGdVKuWmQM",
+   "download_url": "https://unsplash.com/photos/LJGdVKuWmQM/download?force=true"
+  },
+  "credit": {
+   "name": "ThisisEngineering",
+   "text": "Photo: ThisisEngineering",
+   "url": "https://unsplash.com/photos/a-table-topped-with-lots-of-electronics-on-top-of-a-wooden-table-LJGdVKuWmQM"
+  },
+  "license": {
+   "name": "Unsplash License",
+   "url": "https://unsplash.com/license",
+   "share_alike": false,
+   "permission_evidence": "Licence stated on the Unsplash photo page (https://unsplash.com/license); Free to use, including commercially; attribution not required but given; checked 2026-12-11 by hand in a browser",
+   "restrictions": "Not Unsplash+"
+  },
+  "checked_on": "2026-12-11",
+  "approved": true,
+  "edits": "Resized and converted to AVIF and WebP. The file is not cropped or altered otherwise; the page crops it with CSS around the focal point.",
+  "attribution": "Not required; credit given as a courtesy",
+  "focal": {
+   "x": 50,
+   "y": 50
+  },
+  "asset": {
+   "base": "/img/news/electronics-workbench-unsplash-2024",
+   "widths": [
+    640,
+    1280
+   ],
+   "formats": [
+    "avif",
+    "webp"
+   ],
+   "width": 8192,
+   "height": 5464,
+   "sha256": "1e7b0e1a5f74dc112c0f4d5810ff060910a2f9f03cdc164ca4549ff162e4c52c",
+   "bytes": 161345
+  }
+ },
+ {
+  "id": "drone-over-crop-field-pexels-2025",
+  "kind": "illustrative",
+  "subject": null,
+  "tags": [
+   "agtech",
+   "drone",
+   "farm",
+   "hardware"
+  ],
+  "people": false,
+  "alt": "A drone flying low over a bright green crop field",
+  "note": null,
+  "photo_date": "2025-10-06",
+  "source": {
+   "site": "Pexels",
+   "page_url": "https://www.pexels.com/photo/drone-flying-over-agricultural-field-in-rural-area-34182315/",
+   "download_url": "https://images.pexels.com/photos/34182315/pexels-photo-34182315.jpeg?cs=srgb&dl=pexels-magda-ehlers-pexels-34182315.jpg&fm=jpg"
+  },
+  "credit": {
+   "name": "Magda Ehlers",
+   "text": "Photo: Magda Ehlers",
+   "url": "https://www.pexels.com/photo/drone-flying-over-agricultural-field-in-rural-area-34182315/"
+  },
+  "license": {
+   "name": "Pexels License",
+   "url": "https://www.pexels.com/license/",
+   "share_alike": false,
+   "permission_evidence": "Licence stated on the Pexels photo page (https://www.pexels.com/license/); Free to use, including commercially; attribution not required but given; checked 2026-12-11 by hand in a browser",
+   "restrictions": "Identifiable people must not be shown in a bad light or as endorsing; none are shown"
+  },
+  "checked_on": "2026-12-11",
+  "approved": true,
+  "edits": "Resized and converted to AVIF and WebP. The file is not cropped or altered otherwise; the page crops it with CSS around the focal point.",
+  "attribution": "Not required; credit given as a courtesy",
+  "focal": {
+   "x": 56,
+   "y": 46
+  },
+  "asset": {
+   "base": "/img/news/drone-over-crop-field-pexels-2025",
+   "widths": [
+    640,
+    1280
+   ],
+   "formats": [
+    "avif",
+    "webp"
+   ],
+   "width": 6995,
+   "height": 4648,
+   "sha256": "f2261242fe955799920d734ae27b99dc96d230c854b4c6d752ddf2559b7e3b60",
+   "bytes": 204064
+  }
+ },
+ {
+  "id": "perth-skyline-swan-river-2021",
+  "kind": "illustrative",
+  "subject": null,
+  "tags": [
+   "perth",
+   "city"
+  ],
+  "people": false,
+  "alt": "The Perth skyline across the Swan River on a bright day, with scattered cloud above",
+  "note": null,
+  "photo_date": "2021-03-07",
+  "source": {
+   "site": "Wikimedia Commons",
+   "page_url": "https://commons.wikimedia.org/wiki/File:Skyline_of_Perth_seen_from_Perth_Stadium,_March_2021_01.jpg",
+   "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Skyline_of_Perth_seen_from_Perth_Stadium%2C_March_2021_01.jpg?width=1920"
+  },
+  "credit": {
+   "name": "Calistemon",
+   "text": "Photo: Calistemon",
+   "url": "https://commons.wikimedia.org/wiki/File:Skyline_of_Perth_seen_from_Perth_Stadium,_March_2021_01.jpg"
+  },
+  "license": {
+   "name": "CC BY-SA 4.0",
+   "url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "share_alike": true,
+   "permission_evidence": "Licence stated on the Commons file page and read through the Commons API (LicenseShortName \"CC BY-SA 4.0\", usage terms \"Creative Commons Attribution-Share Alike 4.0\"), checked 2026-12-11",
+   "restrictions": null
+  },
+  "checked_on": "2026-12-11",
+  "approved": true,
+  "edits": "Resized and converted to AVIF and WebP. The file is not cropped or altered otherwise; the page crops it with CSS around the focal point.",
+  "attribution": "Required: creator, source and licence link; share-alike applies to the image file itself (our resized copy is offered under the same licence)",
+  "focal": {
+   "x": 50,
+   "y": 62
+  },
+  "asset": {
+   "base": "/img/news/perth-skyline-swan-river-2021",
+   "widths": [
+    640,
+    1280
+   ],
+   "formats": [
+    "avif",
+    "webp"
+   ],
+   "width": 1920,
+   "height": 1440,
+   "sha256": "6faf4a6fecc930ff60a961de5ba1b9630fb2bfd657780151f6ff1d5155d7c6af",
+   "bytes": 205685
+  }
+ },
+ {
+  "id": "adelaide-skyline-adelaide-oval",
+  "kind": "illustrative",
+  "subject": null,
+  "tags": [
+   "adelaide",
+   "city"
+  ],
+  "people": false,
+  "alt": "The Adelaide city skyline beyond parkland and the floodlight towers of Adelaide Oval under a cloudy sky",
+  "note": "Released into the public domain by its author on English Wikipedia; its date is not stated.",
+  "photo_date": "2008",
+  "source": {
+   "site": "Wikimedia Commons",
+   "page_url": "https://commons.wikimedia.org/wiki/File:AdelaideSkylineAdelaideOval.jpg",
+   "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/AdelaideSkylineAdelaideOval.jpg?width=1920"
+  },
+  "credit": {
+   "name": "Normangerman (English Wikipedia)",
+   "text": "Photo: Normangerman (English Wikipedia)",
+   "url": "https://commons.wikimedia.org/wiki/File:AdelaideSkylineAdelaideOval.jpg"
+  },
+  "license": {
+   "name": "Public domain",
+   "url": null,
+   "share_alike": false,
+   "permission_evidence": "Licence stated on the Commons file page and read through the Commons API (LicenseShortName \"Public domain\", usage terms \"Public domain\"), checked 2026-12-11",
+   "restrictions": null
+  },
+  "checked_on": "2026-12-11",
+  "approved": true,
+  "edits": "Resized and converted to AVIF and WebP. The file is not cropped or altered otherwise; the page crops it with CSS around the focal point.",
+  "attribution": "Not required; credit given as a courtesy",
+  "focal": {
+   "x": 55,
+   "y": 55
+  },
+  "asset": {
+   "base": "/img/news/adelaide-skyline-adelaide-oval",
+   "widths": [
+    640,
+    1280
+   ],
+   "formats": [
+    "avif",
+    "webp"
+   ],
+   "width": 1920,
+   "height": 1440,
+   "sha256": "5402a23f490f85c1d07c541076ace4689ed033a744aa8e231dc1ca34065fbd6a",
+   "bytes": 255418
+  }
+ },
+ {
+  "id": "code-on-monitor-2017",
+  "kind": "illustrative",
+  "subject": null,
+  "tags": [
+   "software",
+   "data",
+   "ai",
+   "cyber",
+   "code"
+  ],
+  "people": false,
+  "alt": "Lines of colourful source code on a computer monitor, blurred at the edges",
+  "note": null,
+  "photo_date": "2017-02-14",
+  "source": {
+   "site": "Wikimedia Commons",
+   "page_url": "https://commons.wikimedia.org/wiki/File:Code_on_computer_monitor_(Unsplash).jpg",
+   "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Code_on_computer_monitor_(Unsplash).jpg?width=1920"
+  },
+  "credit": {
+   "name": "Markus Spiske",
+   "text": "Photo: Markus Spiske",
+   "url": "https://commons.wikimedia.org/wiki/File:Code_on_computer_monitor_(Unsplash).jpg"
+  },
+  "license": {
+   "name": "CC0 1.0",
+   "url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "share_alike": false,
+   "permission_evidence": "Licence stated on the Commons file page and read through the Commons API (LicenseShortName \"CC0\", usage terms \"Creative Commons Zero, Public Domain Dedication\"), checked 2026-12-11",
+   "restrictions": null
+  },
+  "checked_on": "2026-12-11",
+  "approved": true,
+  "edits": "Resized and converted to AVIF and WebP. The file is not cropped or altered otherwise; the page crops it with CSS around the focal point.",
+  "attribution": "Not required; credit given as a courtesy",
+  "focal": {
+   "x": 55,
+   "y": 50
+  },
+  "asset": {
+   "base": "/img/news/code-on-monitor-2017",
+   "widths": [
+    640,
+    1280
+   ],
+   "formats": [
+    "avif",
+    "webp"
+   ],
+   "width": 1920,
+   "height": 1280,
+   "sha256": "a21aaca28b23027a4041f1031f9a023956a2b564710a97b2c4324e6c81846f47",
+   "bytes": 314837
+  }
+ }
+]

@@ -8,7 +8,8 @@ import { relevance, topicOf } from './classify.js';
 import { companyMatcher } from './companyLinks.js';
 import { excerptOf } from './text.js';
 import { loadRegistry } from './registry.js';
-import { readArticles, writeArticles, readState, writeState, retain, byNewest, articlesText, MAX_AGE_DAYS } from './newsData.js';
+import { readArticles, writeArticles, readState, writeState, readRegister, retain, byNewest, articlesText, MAX_AGE_DAYS } from './newsData.js';
+import { assignPhotos, registerProblems } from './photos.js';
 
 export const NEWS_USER_AGENT = 'AUStartupMapBot/1.0 (+https://stillearly-au.vercel.app/; news)';
 export const FUTURE_SLACK_MS = 24 * 3600 * 1000; // a clock a day ahead is skew; further ahead is not a publication time
@@ -178,6 +179,10 @@ export async function runRefresh({ dir, fetcher = newsFetcher(), now = Date.now,
     perSource[source.id] = row;
   }
 
+  // A photograph from the approved-image register for every story that has none: chosen once and stored with the story, never re-rolled. A register with a problem is not used at all.
+  const register = await readRegister(dir);
+  const registerBad = registerProblems(register);
+  const photosGiven = registerBad.length === 0 ? assignPhotos(store.list, register, now()) : 0;
   const articles = retain(store.list, now());
   const changed = articlesText(articles) !== articlesText([...stored].sort(byNewest));
   const newStories = results.reduce((n, { source }) => n + (perSource[source.id].last_counts.new ?? 0), 0);
@@ -188,6 +193,8 @@ export async function runRefresh({ dir, fetcher = newsFetcher(), now = Date.now,
     sources_failed: due.length - ok,
     trigger,
     new_stories: newStories,
+    photos_assigned: photosGiven,
+    photo_register_problems: registerBad.length,
     stored_stories: articles.length,
   };
   const next = {
