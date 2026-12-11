@@ -62,6 +62,11 @@ const TAG_RULES = [
   ['lab', /\b(lab|labs|laboratory|clinical|diagnostic\w*|biotech|pharma\w*|therapeutic\w*|microscop\w*)\b/i],
   ['health', /\b(medtech|healthtech|medical|hearing|cochlear|patients?|disease|cancer|clinics?|clinical|hospital|surgery|surgical)\b/i],
   ['agtech', /\b(agri\w*|agtech|farm|farms|farming|crop|crops|drone|drones)\b/i],
+  // Government and policy (a political or budget word: "program" or "grant" alone could be an accelerator or a company), a week's funding roundup, and New Zealand.
+  ['gov', /\b(parliament|government|governments|minister|ministers|treasurer|budget|myefo|federal|senate|legislation|regulat\w*|policy|policies|tax reform|tax changes|labor|chalmers|albanese|canberra)\b/i],
+  ['canberra', /\bcanberra\b/i],
+  ['roundup', /\b(startups? that raised|this week|weekly wrap|funding wrap|investment wrap|funding & investment)\b/i],
+  ['newzealand', /\b(new zealand|nz|kiwi|auckland|wellington|aotearoa)\b/i], ['auckland', /\bauckland\b/i],
   ['sydney', /\bsydney\b/i], ['melbourne', /\bmelbourne\b/i], ['brisbane', /\bbrisbane\b/i], ['perth', /\bperth\b/i], ['adelaide', /\badelaide\b/i],
 ];
 // Stories a stock photograph of people must never accompany: failure, cuts, allegations and the like; and stories about named people, where a stock model could be taken for them.

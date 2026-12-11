@@ -25,10 +25,10 @@ const entry = (id, over = {}) => ({
 const story = (id, title, over = {}) => ({ id, title, publisher: 'Daily', url: `https://x.example/${id}`, key: `https://x.example/${id}`, source_id: 's', published_at: new Date(NOW - 3600000).toISOString(), topic: null, company: null, paywall: null, excerpt: null, image: null, ...over });
 
 describe('the approved-image register that ships', () => {
-  it('is sound: 12 to 20 photographs, each from a stated source under a usable licence, credited, checked, with every file present', async () => {
+  it('is sound: 12 to 30 photographs, each from a stated source under a usable licence, credited, checked, with every file present', async () => {
     expect(registerProblems(realRegister)).toEqual([]);
     expect(realRegister.length).toBeGreaterThanOrEqual(12);
-    expect(realRegister.length).toBeLessThanOrEqual(20);
+    expect(realRegister.length).toBeLessThanOrEqual(30);
     for (const r of realRegister) {
       expect(LICENCES, r.id).toContain(r.license.name);
       expect(r.credit.text, r.id).toMatch(/^Photo: /);
@@ -49,6 +49,31 @@ describe('the approved-image register that ships', () => {
     expect(subjects.length).toBeGreaterThan(0);
     for (const r of subjects) expect(directory.some((c) => c.slug === r.subject.slug && c.name === r.subject.name), r.id).toBe(true);
     for (const r of realRegister.filter((x) => x.kind === 'illustrative')) expect(r.subject, r.id).toBeNull();
+  });
+});
+
+describe('what a headline is about, for the news the page really carries', () => {
+  const tags = (t) => [...tagsOf(story('x', t))].sort();
+  it('tags government and policy stories by a political or budget word, and not an accelerator program or a grant to a company', () => {
+    expect(tags('Labor axes the Industry Growth Program in MYEFO update to save $89 million')).toContain('gov');
+    expect(tags('Chalmers axes Industry Growth Program in MYEFO update, leaving grant applicants in limbo')).toContain('gov');
+    expect(tags('Parliament inquiry into startup tax reform reports')).toContain('gov');
+    expect(tags('Startmate opens applications for its accelerator program')).not.toContain('gov');
+    expect(tags('Perth startup wins a $50,000 grant')).not.toContain('gov');
+  });
+  it('tags a weekly funding roundup, and New Zealand', () => {
+    expect(tags('Four Aussie startups that raised $14.3 million this week')).toContain('roundup');
+    expect(tags('November Funding & Investment Wrap')).toContain('roundup');
+    expect(tags('Aura Ventures closes its third fund')).not.toContain('roundup');
+    expect(tags('Icehouse Ventures tops NZ$255m for New Zealand\u2019s biggest VC fund')).toEqual(expect.arrayContaining(['newzealand']));
+  });
+  it('gives each of them a photograph from the register that fits: Canberra for policy, a skyline for a roundup, Auckland for New Zealand', () => {
+    const reg = realRegister.filter((r) => r.approved);
+    const idOf = (t) => choosePhoto(story('s', t), reg);
+    expect(idOf('Labor axes the Industry Growth Program in MYEFO update to save $89 million')).toMatch(/^parliament-house-canberra/);
+    expect(idOf('Four Aussie startups that raised $14.3 million this week')).toMatch(/skyline|yarra|harbour/);
+    expect(idOf('Icehouse Ventures tops NZ$255m for New Zealand\u2019s biggest VC fund')).toBe('auckland-skyline-2012');
+    expect(idOf('A fund closes its second round')).toBeNull();
   });
 });
 
