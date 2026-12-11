@@ -77,17 +77,16 @@
 .news-t-art picture { display: block; width: 100%; height: 100%; }
 
 /* ---------- three stories, one grid ---------- */
-.news-trio { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: var(--space-5); border-top: 2px solid var(--n-ink); }
-.news-trio-1 { grid-template-columns: minmax(0, 1fr); } .news-trio-2 { grid-template-columns: repeat(2, 1fr); }
-.news-t { position: relative; display: flex; flex-direction: column; gap: 12px; padding: var(--space-3) var(--space-3); border-left: 1px solid var(--n-rule); }
-.news-t:first-child { padding-left: 0; border-left: 0; } .news-t:last-child { padding-right: 0; }
+.news-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); align-items: stretch; margin-top: var(--space-5); padding-top: var(--space-3); border-top: 2px solid var(--n-ink); }
+.news-trio-1 { grid-template-columns: minmax(0, 1fr); } .news-trio-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* All three tiles share one outer width and one height (the tallest sets it), so a photograph story and a type tile line up exactly: the photograph story sits flush to the cell, a type tile is a panel that fills it. */
+.news-t { position: relative; display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 0; }
 .news-t-art { overflow: hidden; border-radius: 4px; background: var(--n-paper-2); }
 .news-ratio-43 { aspect-ratio: 4 / 3; } .news-ratio-169 { aspect-ratio: 16 / 9; }
 .news-t-text { display: grid; gap: 12px; }
 .news-t h3 { margin: 0; font-family: var(--font-serif); font-size: 1.9375rem; font-weight: 400; line-height: 1.08; letter-spacing: -.01em; }
-.news-t-paper { margin: var(--space-3) var(--space-3); padding: var(--space-3) !important; border: 0; border-top: 4px solid var(--n-coral); background: var(--n-paper-2); justify-content: flex-end; min-height: 280px; }
-.news-t-paper:first-child { margin-left: 0; } .news-t-paper:last-child { margin-right: 0; }
-.news-t-ink { margin: var(--space-3) 0 var(--space-3) var(--space-3); padding: var(--space-3) var(--space-3) 64px !important; border: 0; background: var(--n-ink); color: var(--n-paper); justify-content: flex-end; min-height: 300px; overflow: hidden; }
+.news-t-paper { padding: var(--space-3); border-top: 4px solid var(--n-coral); background: var(--n-paper-2); justify-content: flex-end; min-height: 280px; }
+.news-t-ink { padding: var(--space-3) var(--space-3) 64px; background: var(--n-ink); color: var(--n-paper); justify-content: flex-end; min-height: 280px; overflow: hidden; }
 .news-t-ink .news-meta, .news-t-ink .news-tag { color: rgb(250 247 240 / .85); }
 .news-t-ink h3 { font-size: 2.125rem; }
 .news-t-ink .news-company { color: var(--n-paper); }
@@ -179,10 +178,11 @@
   .news-sun-xl { width: 240px; height: 120px; }
   .news-ghost { font-size: 96px; }
   .news-trio, .news-trio-2, .news-trio-3 { grid-template-columns: minmax(0, 1fr); margin-top: var(--space-4); }
-  .news-t, .news-t:first-child, .news-t:last-child { padding: var(--space-3) 0; border-left: 0; border-bottom: 1px solid var(--n-rule); }
+  .news-trio, .news-trio-2, .news-trio-3 { gap: 0; }
+  .news-t-photo { padding: var(--space-3) 0; border-bottom: 1px solid var(--n-rule); }
   .news-t h3 { font-size: 1.75rem; }
-  .news-t-paper, .news-t-paper:first-child, .news-t-paper:last-child, .news-t-ink { margin: var(--space-3) 0 !important; min-height: 0; padding: var(--space-3) !important; }
-  .news-t-ink { padding-bottom: 64px !important; }
+  .news-t-paper, .news-t-ink { margin: var(--space-3) 0; min-height: 0; }
+  .news-t-ink { padding-bottom: 64px; }
   .news-body { margin-top: var(--space-4); }
   .news-row { grid-template-columns: 1fr 92px; gap: 6px 12px; padding: 16px 0; }
   .news-date { grid-column: 1 / -1; order: -1; }
