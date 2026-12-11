@@ -393,7 +393,8 @@
   "subject": null,
   "tags": [
    "sydney",
-   "city"
+   "city",
+   "roundup"
   ],
   "people": false,
   "alt": "The Sydney central business district skyline seen from beneath the Harbour Bridge on a sunny day",
@@ -446,7 +447,8 @@
   "subject": null,
   "tags": [
    "melbourne",
-   "city"
+   "city",
+   "roundup"
   ],
   "people": false,
   "alt": "The Melbourne skyline above the Yarra River, with a rowing crew on the water",
@@ -499,7 +501,8 @@
   "subject": null,
   "tags": [
    "brisbane",
-   "city"
+   "city",
+   "roundup"
   ],
   "people": false,
   "alt": "The Brisbane skyline lit at night, seen from a hill",
@@ -883,7 +886,8 @@
   "subject": null,
   "tags": [
    "perth",
-   "city"
+   "city",
+   "roundup"
   ],
   "people": false,
   "alt": "The Perth skyline across the Swan River on a bright day, with scattered cloud above",
@@ -936,7 +940,8 @@
   "subject": null,
   "tags": [
    "adelaide",
-   "city"
+   "city",
+   "roundup"
   ],
   "people": false,
   "alt": "The Adelaide city skyline beyond parkland and the floodlight towers of Adelaide Oval under a cloudy sky",
@@ -1037,6 +1042,171 @@
    "height": 1280,
    "sha256": "a21aaca28b23027a4041f1031f9a023956a2b564710a97b2c4324e6c81846f47",
    "bytes": 314837
+  }
+ },
+ {
+  "id": "parliament-house-canberra-dusk-2017",
+  "kind": "illustrative",
+  "subject": null,
+  "tags": [
+   "gov",
+   "canberra",
+   "policy",
+   "act"
+  ],
+  "people": false,
+  "alt": "Parliament House in Canberra at dusk, lit up with its flagpole above and reflected in the water in front",
+  "note": null,
+  "photo_date": "2017-04-07",
+  "source": {
+   "site": "Wikimedia Commons",
+   "page_url": "https://commons.wikimedia.org/wiki/File:Parliament_House_at_dusk,_Canberra_ACT.jpg",
+   "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Parliament_House_at_dusk%2C_Canberra_ACT.jpg?width=1920"
+  },
+  "credit": {
+   "name": "Thennicke",
+   "text": "Photo: Thennicke",
+   "url": "https://commons.wikimedia.org/wiki/File:Parliament_House_at_dusk,_Canberra_ACT.jpg"
+  },
+  "license": {
+   "name": "CC BY-SA 4.0",
+   "url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "share_alike": true,
+   "permission_evidence": "Licence stated on the Commons file page and read through the Commons API (LicenseShortName \"CC BY-SA 4.0\", usage terms \"Creative Commons Attribution-Share Alike 4.0\"), checked 2026-12-11",
+   "restrictions": null
+  },
+  "checked_on": "2026-12-11",
+  "approved": true,
+  "edits": "Resized and converted to AVIF and WebP. The file is not cropped or altered otherwise; the page crops it with CSS around the focal point.",
+  "attribution": "Required: creator, source and licence link; share-alike applies to the image file itself (our resized copy is offered under the same licence)",
+  "focal": {
+   "x": 50,
+   "y": 40
+  },
+  "asset": {
+   "base": "/img/news/parliament-house-canberra-dusk-2017",
+   "widths": [
+    640,
+    1280
+   ],
+   "formats": [
+    "avif",
+    "webp"
+   ],
+   "width": 1920,
+   "height": 1280,
+   "sha256": "b1ec2b959c2f5e2a4bfb478837878081e07e14666c73f858e4dbf5f4f9e5c184",
+   "bytes": 113735
+  }
+ },
+ {
+  "id": "parliament-house-canberra-2019",
+  "kind": "illustrative",
+  "subject": null,
+  "tags": [
+   "gov",
+   "canberra",
+   "policy",
+   "act"
+  ],
+  "people": false,
+  "alt": "Parliament House in Canberra seen across its lawn on a day of broken cloud, with the flagpole rising above the grassed roof",
+  "note": null,
+  "photo_date": "2019",
+  "source": {
+   "site": "Wikimedia Commons",
+   "page_url": "https://commons.wikimedia.org/wiki/File:Canberra_(AU),_Parliament_House_--_2019_--_1745.jpg",
+   "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Canberra_(AU)%2C_Parliament_House_--_2019_--_1745.jpg?width=1920"
+  },
+  "credit": {
+   "name": "Dietmar Rabich",
+   "text": "Photo: Dietmar Rabich",
+   "url": "https://commons.wikimedia.org/wiki/File:Canberra_(AU),_Parliament_House_--_2019_--_1745.jpg"
+  },
+  "license": {
+   "name": "CC BY-SA 4.0",
+   "url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "share_alike": true,
+   "permission_evidence": "Licence stated on the Commons file page and read through the Commons API (LicenseShortName \"CC BY-SA 4.0\", usage terms \"Creative Commons Attribution-Share Alike 4.0\"), checked 2026-12-11",
+   "restrictions": null
+  },
+  "checked_on": "2026-12-11",
+  "approved": true,
+  "edits": "Resized and converted to AVIF and WebP. The file is not cropped or altered otherwise; the page crops it with CSS around the focal point.",
+  "attribution": "Required: creator, source and licence link; share-alike applies to the image file itself (our resized copy is offered under the same licence)",
+  "focal": {
+   "x": 50,
+   "y": 45
+  },
+  "asset": {
+   "base": "/img/news/parliament-house-canberra-2019",
+   "widths": [
+    640,
+    1280
+   ],
+   "formats": [
+    "avif",
+    "webp"
+   ],
+   "width": 1920,
+   "height": 1280,
+   "sha256": "7c024d88a370806f30ab05093e6c3111be26fc94c8e31409efff4646a15d9818",
+   "bytes": 387248
+  }
+ },
+ {
+  "id": "auckland-skyline-2012",
+  "kind": "illustrative",
+  "subject": null,
+  "tags": [
+   "auckland",
+   "newzealand",
+   "city",
+   "roundup"
+  ],
+  "people": false,
+  "alt": "The Auckland skyline across the harbour on a clear day, with the Sky Tower rising above the city",
+  "note": null,
+  "photo_date": "2012-05-05",
+  "source": {
+   "site": "Wikimedia Commons",
+   "page_url": "https://commons.wikimedia.org/wiki/File:Skyline_of_Auckland_2012_flickr.jpg",
+   "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Skyline_of_Auckland_2012_flickr.jpg?width=1920"
+  },
+  "credit": {
+   "name": "Simon_sees",
+   "text": "Photo: Simon_sees",
+   "url": "https://commons.wikimedia.org/wiki/File:Skyline_of_Auckland_2012_flickr.jpg"
+  },
+  "license": {
+   "name": "CC BY 2.0",
+   "url": "https://creativecommons.org/licenses/by/2.0",
+   "share_alike": false,
+   "permission_evidence": "Licence stated on the Commons file page and read through the Commons API (LicenseShortName \"CC BY 2.0\", usage terms \"Creative Commons Attribution 2.0\"), checked 2026-12-11",
+   "restrictions": null
+  },
+  "checked_on": "2026-12-11",
+  "approved": true,
+  "edits": "Resized and converted to AVIF and WebP. The file is not cropped or altered otherwise; the page crops it with CSS around the focal point.",
+  "attribution": "Required: creator, source and licence link",
+  "focal": {
+   "x": 55,
+   "y": 45
+  },
+  "asset": {
+   "base": "/img/news/auckland-skyline-2012",
+   "widths": [
+    640,
+    1280
+   ],
+   "formats": [
+    "avif",
+    "webp"
+   ],
+   "width": 1920,
+   "height": 1280,
+   "sha256": "6b6ca9adf1d33b282b039abb7475e40f87c3531e16d365724d628950bca8c76e",
+   "bytes": 269773
   }
  }
 ]
