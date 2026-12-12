@@ -117,18 +117,6 @@
     "seen_on": [
       {
         "firm": "airtree",
-        "url": "https://au.linkedin.com/jobs/view/data-it-support-analyst-at-firmable-4489407272?position=2&pageNum=0&refId=NImiTt2L4sLmPAWo%2FpdsMw%3D%3D&trackingId=W9UfUFOzzO%2BpvSNkH1HZAg%3D%3D",
-        "title": "Data & IT Support Analyst",
-        "at": "2026-12-08T21:18:53.055Z"
-      },
-      {
-        "firm": "airtree",
-        "url": "https://au.linkedin.com/jobs/view/account-executive-at-firmable-4489408232?position=4&pageNum=0&refId=VCUeaZgVlAFDgBgvVX08HA%3D%3D&trackingId=1r2FHvmEyGSLxFO%2BOkcs4A%3D%3D",
-        "title": "Account Executive",
-        "at": "2026-12-10T00:00:34.300Z"
-      },
-      {
-        "firm": "airtree",
         "url": "https://au.linkedin.com/jobs/view/sales-development-representative-at-firmable-4462735306?position=5&pageNum=0&refId=VCUeaZgVlAFDgBgvVX08HA%3D%3D&trackingId=YpAQsvOOsu1pwYW%2F3pEaVg%3D%3D",
         "title": "Sales Development Representative",
         "at": "2026-12-10T00:00:34.300Z"
@@ -144,10 +132,22 @@
         "url": "https://au.linkedin.com/jobs/view/data-it-support-analyst-at-firmable-4489407272?position=2&pageNum=0&refId=hGQSOcrmtihlBRfBPBFcHA%3D%3D&trackingId=MN9OY8tzrVIvvTf71%2BBqcQ%3D%3D",
         "title": "Data & IT Support Analyst",
         "at": "2026-12-11T02:33:07.917Z"
+      },
+      {
+        "firm": "airtree",
+        "url": "https://au.linkedin.com/jobs/view/account-executive-at-firmable-4489408232?position=5&pageNum=0&refId=L5dhy2LN2K%2FfjW%2BwY1OkDg%3D%3D&trackingId=r7XMR0VDDhCE5cjlqz%2B1WA%3D%3D",
+        "title": "Account Executive",
+        "at": "2026-12-12T02:24:09.368Z"
+      },
+      {
+        "firm": "airtree",
+        "url": "https://au.linkedin.com/jobs/view/data-it-support-analyst-at-firmable-4489407272?position=2&pageNum=0&refId=L5dhy2LN2K%2FfjW%2BwY1OkDg%3D%3D&trackingId=Ri8tfGoQ8TeIvTq87hkSsQ%3D%3D",
+        "title": "Data & IT Support Analyst",
+        "at": "2026-12-12T02:24:09.368Z"
       }
     ],
     "first_seen_at": "2026-11-20T14:29:52.306Z",
-    "last_seen_at": "2026-12-11T02:33:07.917Z",
+    "last_seen_at": "2026-12-12T02:24:09.368Z",
     "note": "Named by a venture firm's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   },
   {
@@ -3350,7 +3350,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-12-05T02:58:26.306Z",
+    "last_seen_at": "2026-12-12T02:29:02.012Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://commencer.com.au",
@@ -3370,7 +3370,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/commencer-capital-2",
-      "read_at": "2026-12-05T02:56:23.168Z"
+      "read_at": "2026-12-12T02:27:12.085Z"
     }
   },
   {
@@ -3616,7 +3616,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-12-05T02:58:26.306Z",
+    "last_seen_at": "2026-12-12T02:29:02.012Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://marshall.com.au",
@@ -3625,7 +3625,7 @@
       "locations": [
         "Sydney, NSW, Australia"
       ],
-      "employees": 24,
+      "employees": 26,
       "founded": "1995",
       "stage": "other",
       "org_type": "private",
@@ -3637,7 +3637,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/marshall-investments-pty-ltd-2",
-      "read_at": "2026-12-05T02:56:40.612Z"
+      "read_at": "2026-12-12T02:27:21.816Z"
     }
   },
   {
@@ -4041,18 +4041,18 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-12-05T02:58:26.306Z",
+    "last_seen_at": "2026-12-12T02:29:02.012Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://m8.ventures",
       "domain": "m8.ventures",
-      "description": "M8 Ventures is a small, fast, pre-seed specialist venture fund focusing on the earliest stages of investment in the next generation of successful global tech companies from Australia and New Zealand. The firm was founded in 2018 and is based in Sydney, New South Wales, Australia.",
+      "description": "M8 Ventures is a small, fast, pre-seed specialist angel syndicate and venture fund manager focusing on the earliest stages of investment in the next generation of successful global tech companies from Australia and New Zealand. The firm was founded in 2018 and is based in Melbourne, Victoria, Austra",
       "locations": [
         "Sydney NSW, Australia",
         "Sydney, NSW, Australia"
       ],
       "employees": 5,
-      "founded": "2018",
+      "founded": "2022",
       "stage": "other",
       "org_type": "private",
       "industries": [
@@ -4063,7 +4063,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/m8-ventures-2",
-      "read_at": "2026-12-05T02:56:42.605Z"
+      "read_at": "2026-12-12T02:27:31.686Z"
     }
   },
   {
@@ -4398,7 +4398,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-12-05T02:58:26.306Z",
+    "last_seen_at": "2026-12-12T02:29:02.012Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://bailador.com.au",
@@ -4420,7 +4420,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/bailador-technology-investments-2",
-      "read_at": "2026-12-05T02:57:02.722Z"
+      "read_at": "2026-12-12T02:27:51.698Z"
     }
   },
   {

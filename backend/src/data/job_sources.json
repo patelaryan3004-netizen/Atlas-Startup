@@ -439,6 +439,11 @@
         "firm": "square-peg",
         "url": "https://jobs.lever.co/cxnpl/72e3647c-cddf-41f3-bdcb-a19967eac78b",
         "title": "Manager, Lending Operations"
+      },
+      {
+        "firm": "square-peg",
+        "url": "https://jobs.lever.co/cxnpl/50014368-3372-402c-b5fd-5f99d9fba1cf",
+        "title": "Senior AI Engineer"
       }
     ],
     "checked_at": "2026-12-05T02:58:28.838Z"
@@ -1267,14 +1272,9 @@
     "board_url": "https://apply.workable.com/zoomo/",
     "status": "review",
     "basis": "Named by AirTree Ventures's job board (Data & Analytics Engineer links to workable board \"zoomo\"). Not yet confirmed from Zoomo's own careers page, so it is never read.",
-    "note": "2026-12-04: The employer's own feed (16 listed) does not list the job the venture board showed (\"Software Engineer (Full Stack)\"): it may have closed.",
+    "note": "2026-12-12: The employer's own feed (15 listed) does not list the job the venture board showed (\"Head of Operations\"): it may have closed.",
     "added_at": "2026-11-19T14:16:59.595Z",
     "sighted": [
-      {
-        "firm": "airtree",
-        "url": "https://apply.workable.com/zoomo/j/BFF599FA1F",
-        "title": "Bicycle Mechanic"
-      },
       {
         "firm": "airtree",
         "url": "https://apply.workable.com/zoomo/j/C949D7D37A",
@@ -1294,8 +1294,13 @@
         "firm": "airtree",
         "url": "https://apply.workable.com/zoomo/j/51BFA4EE67",
         "title": "Growth Marketing Specialist"
+      },
+      {
+        "firm": "airtree",
+        "url": "https://apply.workable.com/zoomo/j/588E460A4D",
+        "title": "Finance Operations Associate"
       }
     ],
-    "checked_at": "2026-12-04T10:44:29.236Z"
+    "checked_at": "2026-12-12T02:29:03.490Z"
   }
 ]
