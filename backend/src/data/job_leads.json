@@ -117,18 +117,6 @@
     "seen_on": [
       {
         "firm": "airtree",
-        "url": "https://au.linkedin.com/jobs/view/sales-development-representative-at-firmable-4462735306?position=5&pageNum=0&refId=VCUeaZgVlAFDgBgvVX08HA%3D%3D&trackingId=YpAQsvOOsu1pwYW%2F3pEaVg%3D%3D",
-        "title": "Sales Development Representative",
-        "at": "2026-12-10T00:00:34.300Z"
-      },
-      {
-        "firm": "airtree",
-        "url": "https://au.linkedin.com/jobs/view/account-executive-at-firmable-4489408232?position=5&pageNum=0&refId=hGQSOcrmtihlBRfBPBFcHA%3D%3D&trackingId=a0EHn9SdKpDPlqPaDajkBQ%3D%3D",
-        "title": "Account Executive",
-        "at": "2026-12-11T02:33:07.917Z"
-      },
-      {
-        "firm": "airtree",
         "url": "https://au.linkedin.com/jobs/view/data-it-support-analyst-at-firmable-4489407272?position=2&pageNum=0&refId=hGQSOcrmtihlBRfBPBFcHA%3D%3D&trackingId=MN9OY8tzrVIvvTf71%2BBqcQ%3D%3D",
         "title": "Data & IT Support Analyst",
         "at": "2026-12-11T02:33:07.917Z"
@@ -144,10 +132,22 @@
         "url": "https://au.linkedin.com/jobs/view/data-it-support-analyst-at-firmable-4489407272?position=2&pageNum=0&refId=L5dhy2LN2K%2FfjW%2BwY1OkDg%3D%3D&trackingId=Ri8tfGoQ8TeIvTq87hkSsQ%3D%3D",
         "title": "Data & IT Support Analyst",
         "at": "2026-12-12T02:24:09.368Z"
+      },
+      {
+        "firm": "airtree",
+        "url": "https://au.linkedin.com/jobs/view/account-executive-at-firmable-4489408232?position=5&pageNum=0&refId=CPFiM5QgZjccpuypbTvifQ%3D%3D&trackingId=AEUT%2FAyfgbfPQkw3Zgv5Gw%3D%3D",
+        "title": "Account Executive",
+        "at": "2026-12-13T01:06:52.218Z"
+      },
+      {
+        "firm": "airtree",
+        "url": "https://au.linkedin.com/jobs/view/data-it-support-analyst-at-firmable-4489407272?position=2&pageNum=0&refId=CPFiM5QgZjccpuypbTvifQ%3D%3D&trackingId=Hcd5qdoswktF0ZB0hmlGcw%3D%3D",
+        "title": "Data & IT Support Analyst",
+        "at": "2026-12-13T01:06:52.218Z"
       }
     ],
     "first_seen_at": "2026-11-20T14:29:52.306Z",
-    "last_seen_at": "2026-12-12T02:24:09.368Z",
+    "last_seen_at": "2026-12-13T01:06:52.218Z",
     "note": "Named by a venture firm's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   },
   {
@@ -5925,7 +5925,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-11-20T16:30:02.331Z",
+    "last_seen_at": "2026-12-13T01:12:36.695Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://galileo.ventures",
@@ -5934,7 +5934,7 @@
       "locations": [
         "Sydney, NSW, Australia"
       ],
-      "employees": 11,
+      "employees": 10,
       "founded": "2020",
       "stage": "other",
       "org_type": "private",
@@ -5943,7 +5943,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/galileo-ventures-2",
-      "read_at": "2026-11-20T16:23:13.696Z"
+      "read_at": "2026-12-13T01:11:56.289Z"
     }
   },
   {
@@ -7043,37 +7043,37 @@
     "seen_on": [
       {
         "firm": "innovation-bay",
-        "url": "https://recruitment.macquarie.com/en_US/careers/JobDetail?jobId=25191",
-        "title": "AI and Automation Analyst - Market Risk",
-        "at": "2026-12-04T10:44:27.801Z"
+        "url": "https://recruitment.macquarie.com/en_US/careers/JobDetail?jobId=25530",
+        "title": "DevSecOps Engineer",
+        "at": "2026-12-13T01:12:36.695Z"
       },
       {
         "firm": "innovation-bay",
-        "url": "https://recruitment.macquarie.com/en_US/careers/JobDetail?jobId=25139",
-        "title": "Software Engineer - Reliability Services",
-        "at": "2026-12-04T10:44:27.801Z"
+        "url": "https://recruitment.macquarie.com/en_US/careers/JobDetail?jobId=24442",
+        "title": "Lead Software Engineer",
+        "at": "2026-12-13T01:12:36.695Z"
       },
       {
         "firm": "innovation-bay",
-        "url": "https://recruitment.macquarie.com/en_US/careers/JobDetail?jobId=24051",
-        "title": "Investment Analyst - Operational Due Diligence",
-        "at": "2026-12-04T10:44:27.801Z"
+        "url": "https://recruitment.macquarie.com/en_US/careers/JobDetail?jobId=25527",
+        "title": "Software Engineer - Regulatory Reporting",
+        "at": "2026-12-13T01:12:36.695Z"
       },
       {
         "firm": "innovation-bay",
-        "url": "https://recruitment.macquarie.com/en_US/careers/JobDetail?jobId=25255",
-        "title": "Group Finance Divisional Data Office Lead",
-        "at": "2026-12-10T00:05:37.064Z"
+        "url": "https://recruitment.macquarie.com/en_US/careers/JobDetail?jobId=25534",
+        "title": "Senior Security Engineer",
+        "at": "2026-12-13T01:12:36.695Z"
       },
       {
         "firm": "innovation-bay",
-        "url": "https://recruitment.macquarie.com/en_US/careers/JobDetail?jobId=25349",
-        "title": "Tech Assist - Voice/ Live Chat",
-        "at": "2026-12-10T00:05:37.064Z"
+        "url": "https://recruitment.macquarie.com/en_US/careers/JobDetail?jobId=25383",
+        "title": "Compliance Manager - Regulatory Risk",
+        "at": "2026-12-13T01:12:36.695Z"
       }
     ],
     "first_seen_at": "2026-11-23T21:22:53.598Z",
-    "last_seen_at": "2026-12-10T00:05:37.064Z",
+    "last_seen_at": "2026-12-13T01:12:36.695Z",
     "note": "Named by Innovation Bay's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   },
   {
@@ -7231,12 +7231,6 @@
     "seen_on": [
       {
         "firm": "innovation-bay",
-        "url": "https://endeavourgroupcareers.com.au/job/liquor-team-member-bws-cobram-drive-in-cobram-vic-3644-jid-15128",
-        "title": "Liquor Team Member - BWS Cobram Drive",
-        "at": "2026-12-07T22:53:41.414Z"
-      },
-      {
-        "firm": "innovation-bay",
         "url": "https://endeavourgroupcareers.com.au/job/head-chef-green-house-tavern-in-coffs-harbour-nsw-2450-jid-15135",
         "title": "Head Chef - Green House Tavern",
         "at": "2026-12-07T22:53:41.414Z"
@@ -7258,10 +7252,16 @@
         "url": "https://endeavourgroupcareers.com.au/job/liquor-team-member-bws-morwell-drive-in-morwell-vic-3840-jid-15134",
         "title": "Liquor Team Member - BWS Morwell Drive",
         "at": "2026-12-07T22:53:41.414Z"
+      },
+      {
+        "firm": "innovation-bay",
+        "url": "https://endeavourgroupcareers.com.au/job/head-of-local-area-marketing-hotels-in-richmond-vic-3121-jid-15198",
+        "title": "Head of Local Area Marketing - Hotels",
+        "at": "2026-12-13T01:12:36.695Z"
       }
     ],
     "first_seen_at": "2026-11-28T17:35:20.751Z",
-    "last_seen_at": "2026-12-07T22:53:41.414Z",
+    "last_seen_at": "2026-12-13T01:12:36.695Z",
     "note": "Named by Innovation Bay's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   },
   {
@@ -7389,10 +7389,16 @@
         "url": "https://au.linkedin.com/jobs/view/investment-manager-planetary-challenges-at-main-sequence-4497597594",
         "title": "Investment Manager, Planetary Challenges",
         "at": "2026-12-06T17:56:17.794Z"
+      },
+      {
+        "firm": "innovation-bay",
+        "url": "https://au.linkedin.com/jobs/view/investment-manager-planetary-challenges-at-main-sequence-4498232553",
+        "title": "Investment Manager, Planetary Challenges",
+        "at": "2026-12-13T01:12:36.695Z"
       }
     ],
     "first_seen_at": "2026-12-06T17:56:17.794Z",
-    "last_seen_at": "2026-12-06T17:56:17.794Z",
+    "last_seen_at": "2026-12-13T01:12:36.695Z",
     "note": "Named by Innovation Bay's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   },
   {
@@ -7497,5 +7503,62 @@
     "first_seen_at": "2026-12-11T02:33:37.720Z",
     "last_seen_at": "2026-12-11T02:33:37.720Z",
     "note": "Named by a venture firm's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
+  },
+  {
+    "id": "lead-plex-systems-inc",
+    "kind": "unknown_company",
+    "name": "Plex Systems, Inc.",
+    "status": "needs_review",
+    "seen_on": [
+      {
+        "firm": "accel",
+        "url": "https://rockwellautomation.wd1.myworkdayjobs.com/External_Rockwell_Automation/job/Perth-Western-Australia-Australia/Engineer-in-Training---Field-Service--Perth--WA-_R26-8796-2",
+        "title": "Engineer in Training - Field Service (Perth, WA)",
+        "at": "2026-12-13T01:07:57.013Z"
+      },
+      {
+        "firm": "accel",
+        "url": "https://rockwellautomation.wd1.myworkdayjobs.com/External_Rockwell_Automation/job/Hawthorn-Victoria-Australia/Engineer-in-Training_R26-8802",
+        "title": "Engineer in Training(EIT) - proposals",
+        "at": "2026-12-13T01:07:57.013Z"
+      }
+    ],
+    "first_seen_at": "2026-12-13T01:07:57.013Z",
+    "last_seen_at": "2026-12-13T01:07:57.013Z",
+    "note": "Named by a venture firm's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
+  },
+  {
+    "id": "lead-general-inference",
+    "kind": "unknown_company",
+    "name": "General Inference",
+    "status": "needs_review",
+    "seen_on": [
+      {
+        "firm": "blackbird-portfolio",
+        "url": "https://www.blackbird.vc/portfolio/general-inference",
+        "title": "General Inference | Blackbird portfolio",
+        "at": "2026-12-13T01:12:48.261Z"
+      }
+    ],
+    "first_seen_at": "2026-12-13T01:12:48.261Z",
+    "last_seen_at": "2026-12-13T01:12:48.261Z",
+    "note": "Named by Blackbird's official portfolio page; the directory does not hold it. The page does not say where it is: whether it is Australian and a startup is judged from its own website when it is queued (jobsync leads --promote).",
+    "profile": {
+      "website": "https://generalinference.xyz/",
+      "domain": "generalinference.xyz",
+      "description": "General Inference is building AI you control. Its technology links the computers you and your teams already own into one AI supercomputer, giving you control over where your AI runs, what stays private and what you spend.",
+      "locations": [],
+      "employees": null,
+      "founded": null,
+      "stage": null,
+      "org_type": null,
+      "industries": [],
+      "active_jobs": null,
+      "source_url": "https://www.blackbird.vc/portfolio/general-inference",
+      "read_at": "2026-12-13T01:12:48.261Z",
+      "origin": "portfolio",
+      "australian": "unknown",
+      "startup": "yes"
+    }
   }
 ]
