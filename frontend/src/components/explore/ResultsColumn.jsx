@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useState, useMemo, useRef } from 'react';
 import { useStartupResults } from '../../hooks/useStartupResults.js';
 import { EmptyState, CompanyRow } from '../brand/parts.jsx';
 import { StartupRow, VcRow, startupSub, vcSub } from './rows.jsx';
@@ -40,7 +40,8 @@ export default function ResultsColumn({
   const inArea = Boolean(area && areaRows);
   const withInvestors = (entity === 'all' || entity === 'vcs') && !inArea;
   const startupsOn = entity !== 'vcs';
-  const [{ items: found, count: foundCount, status: foundStatus }, ] = useStartupResults(filters, startupsOn && !inArea); // (in an area the rows are the pins the map already has: nothing more is asked)
+  const [sort, setSort] = useState('name'); // (the map page's list only: the others have no menu for it and stay by name)
+  const [{ items: found, count: foundCount, status: foundStatus }, ] = useStartupResults(filters, startupsOn && !inArea, sort); // (in an area the rows are the pins the map already has: nothing more is asked)
   const items = inArea ? areaRows : found;
   const count = inArea ? areaRows.length : foundCount;
   const status = inArea ? 'ready' : foundStatus;
@@ -93,6 +94,8 @@ export default function ResultsColumn({
           <AtlasHead
             {...atlas}
             entity={entity}
+            sort={sort}
+            onSort={setSort}
             count={status === 'loading' && rows.length === 0 ? 'Counting…' : organisations}
           >
             {inArea && <button type="button" className="xc-area-chip" onClick={onClearArea}>Clear the area <CloseIcon size={14} /></button>}
@@ -160,6 +163,7 @@ export default function ResultsColumn({
               <StartupRow
                 key={row.key}
                 startup={row.startup}
+                withStage={Boolean(atlasPanel)}
                 selected={isOpen(row)}
                 onPick={onPick}
                 saved={isTracked?.(row.startup.name)}
