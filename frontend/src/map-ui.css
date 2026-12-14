@@ -10,8 +10,8 @@
   --m-chip:#efefed;
   --m-line:#e6e6e3;
   --m-tick:#3b82f6; /* the verified tick, and nothing else */
-  --m-water:#e4e8ea;
-  --m-land:#fbfaf8;
+  --m-water:#cfe6f0; /* the opening view: a soft blue sea and a warm cream land, the street map's own kind of colours */
+  --m-land:#fbf4e2;
   --m-shadow:0 1px 2px rgb(0 0 0 / .06),0 4px 12px rgb(0 0 0 / .06);
   --m-r:14px;
   --m-ease:.18s ease-out;
@@ -69,9 +69,9 @@
 .xp-atlas.xp-mono .xm #map.leaflet-container{background:var(--m-water);}
 .xp-atlas.xp-mono .xm #map.leaflet-container::before{background:var(--m-surface);}
 .xp-atlas.xp-mono .atlas-land{fill:var(--m-land);}
-.xp-mono .atlas-hatch-line{stroke:rgb(10 10 10 / .05);}
-.xp-atlas.xp-mono .atlas-coast{stroke:#a9a9a5;}
-.xp-atlas.xp-mono .atlas-border{stroke:rgb(10 10 10 / .18);}
+.xp-mono .atlas-hatch-line{stroke:rgb(150 120 60 / .06);}
+.xp-atlas.xp-mono .atlas-coast{stroke:#8fb6a4;}
+.xp-atlas.xp-mono .atlas-border{stroke:rgb(120 96 50 / .28);}
 .xp-atlas.xp-mono .atlas-grid{stroke:rgb(10 10 10 / .08);}
 .xp-atlas.xp-mono :is(.atlas-glow-1,.atlas-glow-2){stroke:rgb(255 255 255 / .28);}
 .xp-atlas.xp-mono :is(.atlas-glow-3,.atlas-glow-4){stroke:rgb(255 255 255 / .5);}

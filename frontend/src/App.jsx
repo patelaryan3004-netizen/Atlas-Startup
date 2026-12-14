@@ -1040,7 +1040,7 @@ export default function App() {
             {atlasWide && (
               <Lazy><ListToggle open={listOpen} onToggle={toggleResults} filtersOpen={filtersOpen} filterCount={onCount} onToggleFilters={() => setFiltersOpen((open) => !open)} filtersRef={filtersButton} /></Lazy>
             )}
-            {atlasWide && areaOffer && !area && <button type="button" className="xr-area" onClick={() => { setArea(areaOffer); setAreaOffer(null); }}>Search this area</button>}
+            {listOpen && (mapView?.zoom ?? Infinity) > ATLAS_ZOOM && areaOffer && !area && <button type="button" className="xr-area" onClick={() => { setArea(areaOffer); setAreaOffer(null); }}>Search this area</button>}
             {isMapPage && viewMode === 'map' && (
               <Lazy><AtlasOverlay filters={filters} onFilterChange={applyFilters} cities={mapCityOptions} national={national} pinned={shown === 'vcs' ? undefined : markers.length} /></Lazy>
             )}
