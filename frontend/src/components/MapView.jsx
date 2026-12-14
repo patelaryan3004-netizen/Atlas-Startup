@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef } from 'react';
 import L from 'leaflet';
+import '../mapboxLogo.css';
 import 'leaflet/dist/leaflet.css'; // with the map's own file, not the page's: only the map needs it (it used to be a stylesheet every page waited for)
 import { fetchStartup } from '../api.js';
 import { logoUrl, isRealLogo } from '../logo.js';
@@ -334,7 +335,7 @@ function keepClear(popup, element) {
 // The map's tiles: one light background. With a Mapbox token the style is Mapbox's light-v11; without one the OpenStreetMap tiles are used, turned down by
 // the .map-quiet-light class (mapTiles.js, styles.css).
 const mapboxToken = import.meta.env.VITE_MAPBOX_TOKEN;
-const mapboxUrl = `https://api.mapbox.com/styles/v1/mapbox/light-v11/tiles/{z}/{x}/{y}?access_token=${mapboxToken}`;
+const mapboxUrl = `https://api.mapbox.com/styles/v1/mapbox/light-v11/tiles/{z}/{x}/{y}{r}?access_token=${mapboxToken}`;
 
 // markers: one compact array per company whose place is a point, an exact office or a suburb (see fetchMarkers). Only
 // what is in view is ever turned into elements: pins and clusters are worked out for the window and zoom, and drawn or
@@ -577,7 +578,7 @@ export default function MapView({
     else if (atlas) map.fitBounds(NATIONAL_BOUNDS, { ...nationalPadding(narrow), animate: false });
     let tiles;
     if (mapboxToken) {
-      tiles = L.tileLayer(mapboxUrl, { attribution: '&copy; Mapbox &copy; OpenStreetMap', tileSize: 512, zoomOffset: -1, maxZoom: 18, noWrap: true });
+      tiles = L.tileLayer(mapboxUrl, { attribution: '&copy; <a href="https://www.mapbox.com/about/maps/">Mapbox</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> <a href="https://apps.mapbox.com/feedback/">Improve this map</a>', tileSize: 512, zoomOffset: -1, maxZoom: 18, noWrap: true });
     } else {
       // No Mapbox token: the OpenStreetMap tiles of mapTiles.js, made quiet by a class.
       mapElRef.current.classList.add(quietClass());
@@ -587,6 +588,18 @@ export default function MapView({
     if (!atlas) tiles.addTo(map); // (the atlas asks for the street map only once the visitor is near enough to want it: syncMode below)
     const zoomControl = L.control.zoom({ position: 'bottomright' }).addTo(map);
     L.control.attribution({ position: 'bottomright', prefix: false }).addTo(map); // takes the tile layer's credit
+    if (mapboxToken) {
+      const logo = L.control({ position: 'bottomleft' });
+      logo.onAdd = () => {
+        const link = L.DomUtil.create('a', 'mapbox-logo');
+        link.href = 'https://www.mapbox.com/';
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.setAttribute('aria-label', 'Mapbox');
+        return link;
+      };
+      logo.addTo(map);
+    }
     let teardownAtlas = () => {};
     if (atlas) {
       map.attributionControl.addAttribution('Coastline: Natural Earth');

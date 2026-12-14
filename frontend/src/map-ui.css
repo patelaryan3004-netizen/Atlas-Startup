@@ -151,8 +151,8 @@
 @media (max-width:1099px){ .xp-mono .ms-stats{display:none;} }
 
 /* ---------- the street map, turned down to warm grey ---------- */
-/* The tiles are pictures, so this is a filter over all of them: the water keeps a trace of its blue and the roads of their colour, and nothing is restyled by kind. */
-.xp-atlas.xp-mono .xm #map .leaflet-tile-pane{filter:saturate(.18) sepia(.06) contrast(.9) brightness(1.03);}
+/* The free tiles only (Mapbox's light style is grey already). The tiles are pictures, so this is a filter over all of them: the water keeps a trace of its blue and the roads of their colour, and nothing is restyled by kind. */
+.xp-atlas.xp-mono .xm #map.map-quiet-light .leaflet-tile-pane{filter:saturate(.18) sepia(.06) contrast(.9) brightness(1.03);}
 
 /* ---------- the pins: a company's logo in a circle with a white ring ---------- */
 .xp-mono #map .pin-tile .pin-face{width:40px;height:40px;border-radius:50%;border:2px solid var(--m-white);box-shadow:var(--m-shadow),0 0 0 1px rgb(10 10 10 / .08);transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow var(--m-ease);}
