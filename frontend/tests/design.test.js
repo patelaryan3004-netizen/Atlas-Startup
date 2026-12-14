@@ -43,6 +43,9 @@ describe('the map page\'s monochrome look (map-ui.css)', () => {
     }
     expect(code('App.jsx')).toContain("isMapPage && 'xp-mappage xp-atlas xp-mono'");
   });
+  it('puts no pseudo-element inside :is(), which a browser answers by dropping the rule', () => {
+    for (const [selector] of rulesOf(sheet)) expect(/:(is|where)\([^)]*::/.test(selector), selector).toBe(false);
+  });
   it('has the brief\'s tokens, with muted text that can be read on its greys', () => {
     for (const [name, value] of Object.entries({ '--m-ink': '#0a0a0a', '--m-surface': '#f4f4f2', '--m-mute': '#6b6b6b', '--m-chip': '#efefed', '--m-line': '#e6e6e3', '--m-tick': '#3b82f6' })) expect(token(sheet, name), name).toBe(value);
     for (const ground of ['#ffffff', '#f4f4f2', '#efefed']) expect(contrast('#6b6b6b', ground), ground).toBeGreaterThanOrEqual(4.5);
