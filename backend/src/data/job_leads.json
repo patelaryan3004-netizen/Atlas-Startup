@@ -117,18 +117,6 @@
     "seen_on": [
       {
         "firm": "airtree",
-        "url": "https://au.linkedin.com/jobs/view/data-it-support-analyst-at-firmable-4489407272?position=2&pageNum=0&refId=hGQSOcrmtihlBRfBPBFcHA%3D%3D&trackingId=MN9OY8tzrVIvvTf71%2BBqcQ%3D%3D",
-        "title": "Data & IT Support Analyst",
-        "at": "2026-12-11T02:33:07.917Z"
-      },
-      {
-        "firm": "airtree",
-        "url": "https://au.linkedin.com/jobs/view/account-executive-at-firmable-4489408232?position=5&pageNum=0&refId=L5dhy2LN2K%2FfjW%2BwY1OkDg%3D%3D&trackingId=r7XMR0VDDhCE5cjlqz%2B1WA%3D%3D",
-        "title": "Account Executive",
-        "at": "2026-12-12T02:24:09.368Z"
-      },
-      {
-        "firm": "airtree",
         "url": "https://au.linkedin.com/jobs/view/data-it-support-analyst-at-firmable-4489407272?position=2&pageNum=0&refId=L5dhy2LN2K%2FfjW%2BwY1OkDg%3D%3D&trackingId=Ri8tfGoQ8TeIvTq87hkSsQ%3D%3D",
         "title": "Data & IT Support Analyst",
         "at": "2026-12-12T02:24:09.368Z"
@@ -144,10 +132,22 @@
         "url": "https://au.linkedin.com/jobs/view/data-it-support-analyst-at-firmable-4489407272?position=2&pageNum=0&refId=CPFiM5QgZjccpuypbTvifQ%3D%3D&trackingId=Hcd5qdoswktF0ZB0hmlGcw%3D%3D",
         "title": "Data & IT Support Analyst",
         "at": "2026-12-13T01:06:52.218Z"
+      },
+      {
+        "firm": "airtree",
+        "url": "https://au.linkedin.com/jobs/view/account-executive-at-firmable-4489408232?position=5&pageNum=0&refId=RXczVAECANGtGWZDq32abA%3D%3D&trackingId=2eXkmZH7BVQIKKyYVjjPPw%3D%3D",
+        "title": "Account Executive",
+        "at": "2026-12-14T00:47:37.777Z"
+      },
+      {
+        "firm": "airtree",
+        "url": "https://au.linkedin.com/jobs/view/data-it-support-analyst-at-firmable-4489407272?position=2&pageNum=0&refId=RXczVAECANGtGWZDq32abA%3D%3D&trackingId=i0sh3J443MqNQNbndPAvsw%3D%3D",
+        "title": "Data & IT Support Analyst",
+        "at": "2026-12-14T00:47:37.777Z"
       }
     ],
     "first_seen_at": "2026-11-20T14:29:52.306Z",
-    "last_seen_at": "2026-12-13T01:06:52.218Z",
+    "last_seen_at": "2026-12-14T00:47:37.777Z",
     "note": "Named by a venture firm's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   },
   {
@@ -2295,7 +2295,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-11-20T16:30:02.331Z",
+    "last_seen_at": "2026-12-14T00:53:32.772Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://giantleap.com.au",
@@ -2306,7 +2306,7 @@
         "Melbourne VIC, Australia",
         "Melbourne, VIC, Australia"
       ],
-      "employees": 18,
+      "employees": 21,
       "founded": "2016",
       "stage": "other",
       "org_type": "private",
@@ -2318,7 +2318,7 @@
       ],
       "active_jobs": 1,
       "source_url": "https://jobs.innovationbay.com/companies/giant-leap-fund-2",
-      "read_at": "2026-11-20T15:50:03.762Z"
+      "read_at": "2026-12-14T00:49:50.856Z"
     }
   },
   {
@@ -2844,7 +2844,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-11-20T16:30:02.331Z",
+    "last_seen_at": "2026-12-14T00:53:32.772Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://virescent.vc",
@@ -2854,7 +2854,7 @@
         "Melbourne, VIC, Australia",
         "Sydney, NSW, Australia"
       ],
-      "employees": 13,
+      "employees": 12,
       "founded": "2022",
       "stage": "other",
       "org_type": "private",
@@ -2864,7 +2864,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/virescent-ventures-2",
-      "read_at": "2026-11-20T15:59:16.706Z"
+      "read_at": "2026-12-14T00:50:50.986Z"
     }
   },
   {
@@ -3428,12 +3428,12 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-11-20T16:30:02.331Z",
+    "last_seen_at": "2026-12-14T00:53:32.772Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://macdochventures.com",
       "domain": "macdochventures.com",
-      "description": "Our mission is to support Australia & New Zealand’s late seed stage founders. Since 2011, we have partnered with extraordinary founders building companies using technology to build a better future. We are looking for late seed stage founders who have a product and paying customers in businesses acro",
+      "description": "Our mission is to support Australia & New Zealand’s late seed stage founders. Since 2011, we have partnered with extraordinary founders building companies using technology to build a better future. We are looking for late seed stage founders who have a product and paying customers, in businesses acr",
       "locations": [
         "Woollahra NSW 2025, Australia",
         "Sydney NSW, Australia",
@@ -3449,7 +3449,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/macdoch-ventures-2",
-      "read_at": "2026-11-20T16:03:44.897Z"
+      "read_at": "2026-12-14T00:51:30.997Z"
     }
   },
   {
@@ -3737,7 +3737,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-11-20T16:30:02.331Z",
+    "last_seen_at": "2026-12-14T00:53:32.772Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://skipcapital.com",
@@ -3746,7 +3746,7 @@
       "locations": [
         "Sydney, NSW, Australia"
       ],
-      "employees": 21,
+      "employees": 20,
       "founded": "2018",
       "stage": "other",
       "org_type": "private",
@@ -3759,7 +3759,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/skip-capital-2",
-      "read_at": "2026-11-20T16:06:38.908Z"
+      "read_at": "2026-12-14T00:51:40.972Z"
     }
   },
   {
@@ -5082,7 +5082,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-11-20T16:30:02.331Z",
+    "last_seen_at": "2026-12-14T00:53:32.772Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://ttgroup.co",
@@ -5102,7 +5102,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/terrace-tower-group-2",
-      "read_at": "2026-11-20T16:16:47.231Z"
+      "read_at": "2026-12-14T00:52:21.054Z"
     }
   },
   {
@@ -7043,37 +7043,37 @@
     "seen_on": [
       {
         "firm": "innovation-bay",
-        "url": "https://recruitment.macquarie.com/en_US/careers/JobDetail?jobId=25530",
-        "title": "DevSecOps Engineer",
-        "at": "2026-12-13T01:12:36.695Z"
-      },
-      {
-        "firm": "innovation-bay",
         "url": "https://recruitment.macquarie.com/en_US/careers/JobDetail?jobId=24442",
         "title": "Lead Software Engineer",
-        "at": "2026-12-13T01:12:36.695Z"
-      },
-      {
-        "firm": "innovation-bay",
-        "url": "https://recruitment.macquarie.com/en_US/careers/JobDetail?jobId=25527",
-        "title": "Software Engineer - Regulatory Reporting",
-        "at": "2026-12-13T01:12:36.695Z"
+        "at": "2026-12-14T00:53:32.772Z"
       },
       {
         "firm": "innovation-bay",
         "url": "https://recruitment.macquarie.com/en_US/careers/JobDetail?jobId=25534",
         "title": "Senior Security Engineer",
-        "at": "2026-12-13T01:12:36.695Z"
+        "at": "2026-12-14T00:53:32.772Z"
+      },
+      {
+        "firm": "innovation-bay",
+        "url": "https://recruitment.macquarie.com/en_US/careers/JobDetail?jobId=25530",
+        "title": "DevSecOps Engineer",
+        "at": "2026-12-14T00:53:32.772Z"
+      },
+      {
+        "firm": "innovation-bay",
+        "url": "https://recruitment.macquarie.com/en_US/careers/JobDetail?jobId=25527",
+        "title": "Software Engineer - Regulatory Reporting",
+        "at": "2026-12-14T00:53:32.772Z"
       },
       {
         "firm": "innovation-bay",
         "url": "https://recruitment.macquarie.com/en_US/careers/JobDetail?jobId=25383",
         "title": "Compliance Manager - Regulatory Risk",
-        "at": "2026-12-13T01:12:36.695Z"
+        "at": "2026-12-14T00:53:32.772Z"
       }
     ],
     "first_seen_at": "2026-11-23T21:22:53.598Z",
-    "last_seen_at": "2026-12-13T01:12:36.695Z",
+    "last_seen_at": "2026-12-14T00:53:32.772Z",
     "note": "Named by Innovation Bay's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   },
   {
@@ -7398,7 +7398,7 @@
       }
     ],
     "first_seen_at": "2026-12-06T17:56:17.794Z",
-    "last_seen_at": "2026-12-13T01:12:36.695Z",
+    "last_seen_at": "2026-12-14T00:53:32.772Z",
     "note": "Named by Innovation Bay's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   },
   {
