@@ -1,0 +1,228 @@
+/* The map page's monochrome look. Everything is scoped to `.xp-atlas.xp-mono`, the classes only /map's root carries: the atlas's own sheet (atlas.css) is shared
+   with the hiring desk and the gallery, which keep it. Colour comes from the companies' logos only; the chrome is ink, white and warm greys. The serif italic is
+   for company names (and the logo mark), nothing else. */
+
+.xp-atlas.xp-mono{
+  --m-ink:#0a0a0a;
+  --m-white:#ffffff;
+  --m-surface:#f4f4f2;
+  --m-mute:#6b6b6b;
+  --m-chip:#efefed;
+  --m-line:#e6e6e3;
+  --m-tick:#3b82f6; /* the verified tick, and nothing else */
+  --m-water:#e4e8ea;
+  --m-land:#fbfaf8;
+  --m-shadow:0 1px 2px rgb(0 0 0 / .06),0 4px 12px rgb(0 0 0 / .06);
+  --m-r:14px;
+  --m-ease:.18s ease-out;
+
+  /* the atlas's names, pointed at the monochrome ones */
+  --at-navy:var(--m-ink); --at-sea:var(--m-water); --at-ivory:var(--m-white); --at-paper:var(--m-white); --at-land:var(--m-land);
+  --at-ink:var(--m-ink); --at-mute:var(--m-mute); --at-line:var(--m-line); --at-gold:var(--m-ink); --at-gold-hi:var(--m-ink); --at-gold-ink:var(--m-ink);
+
+  /* and the site's (the shared buttons, rows and checks inside the page). --focus is set again: it was resolved at :root with the site's green. */
+  --bg:var(--m-white); --bg-subtle:var(--m-surface); --text:var(--m-ink); --text-2:var(--m-mute); --border:var(--m-line);
+  --green:var(--m-ink); --green-hover:#2a2a2a; --green-rgb:10 10 10; --green-tint:rgb(10 10 10 / .06); --ink-rgb:10 10 10; --butter:var(--m-chip);
+  --focus:2px solid var(--m-ink); --shadow-float:var(--m-shadow);
+  background:var(--m-surface);
+}
+
+/* ---------- company names: the one place for the serif ---------- */
+.xp-mono :is(.crow-name,.pv-name > span:first-child,.xp-name){font-family:var(--font-serif);font-style:italic;font-weight:400;letter-spacing:0;}
+.xp-mono .crow-name{font-size:1.1875rem;line-height:1.15;}
+.xp-mono .pv-name > span:first-child{font-size:1.375rem;line-height:1.1;}
+.xp-mono :is(.at-title,.at-title em){font-family:var(--font-sans);font-style:normal;}
+.xp-mono .at-title{font-size:1.25rem;font-weight:600;letter-spacing:-.01em;}
+
+/* ---------- the header ---------- */
+.xp-atlas.xp-mono .sh{background:var(--m-surface);border-bottom:0;}
+.xp-atlas.xp-mono :is(.sh-brand,.sh-wordmark){color:var(--m-ink);}
+.xp-atlas.xp-mono .sh-nav{border-color:transparent;background:var(--m-white);box-shadow:var(--m-shadow);}
+.xp-atlas.xp-mono .sh-link{color:var(--m-mute);}
+.xp-atlas.xp-mono .sh-link + .sh-link::before{background:var(--m-line);}
+.xp-atlas.xp-mono :is(.sh-link:hover,.sh-link[aria-current="page"]){color:var(--m-ink);}
+.xp-atlas.xp-mono .sh-link[aria-current="page"]::after{background:var(--m-ink);}
+.xp-atlas.xp-mono .sh-count{background:var(--m-chip);color:var(--m-ink);}
+/* the primary button: the one dark thing in the chrome */
+.xp-atlas.xp-mono .sh-add{border-color:var(--m-ink);background:var(--m-ink);color:var(--m-white);}
+.xp-atlas.xp-mono .sh-add:hover{background:#2a2a2a;border-color:#2a2a2a;}
+.xp-atlas.xp-mono :is(.sh-more,.sh-signin,.am-btn){border-color:transparent;background:var(--m-white);color:var(--m-ink);box-shadow:var(--m-shadow);}
+.xp-atlas.xp-mono :is(.sh-more,.sh-signin,.am-btn):hover{background:var(--m-chip);border-color:transparent;color:var(--m-ink);}
+.xp-atlas.xp-mono .sh-signin svg{color:var(--m-mute);}
+.xp-atlas.xp-mono :is(.sh-brand,.sh-add,.sh-link,.sh-more,.sh-signin,.am-btn):focus-visible{outline-color:var(--m-ink);}
+
+/* ---------- the directory panel ---------- */
+.xp-atlas.xp-mono .xw{background:var(--m-white);border-color:transparent;}
+.xp-mono .at-search{border-color:transparent;border-radius:999px;background:var(--m-surface);height:44px;padding:0 14px;}
+.xp-mono .at-search:focus-within{border-color:var(--m-ink);box-shadow:0 0 0 3px rgb(10 10 10 / .12);}
+.xp-mono .at-select select,.xp-mono .xc-atlas .xt-menu > .xt-btn,.xp-mono .at-tools > .xt-btn{border-color:transparent;border-radius:999px;background:var(--m-chip);}
+.xp-mono .at-select select:hover,.xp-mono .xc-atlas .xt-menu > .xt-btn:hover,.xp-mono .at-tools > .xt-btn:hover{border-color:transparent;background:var(--m-line);}
+.xp-mono .at-list{border-radius:999px;border-color:transparent;background:var(--m-chip);color:var(--m-ink);}
+.xp-mono .at-list:hover{background:var(--m-line);}
+.xp-mono .xc-atlas .crow:hover{background:var(--m-surface);}
+.xp-mono .xc-atlas .crow[aria-current="true"]{background:var(--m-chip);border-color:transparent;}
+.xp-mono .xc-atlas .bm:hover{background:var(--m-chip);}
+.xp-mono .xc-atlas .xt-clear:hover{background:var(--m-chip);}
+
+/* ---------- the illustrated country, in greys ---------- */
+.xp-atlas.xp-mono .xm{background:var(--m-water);}
+.xp-atlas.xp-mono .xm #map.leaflet-container{background:var(--m-water);}
+.xp-atlas.xp-mono .xm #map.leaflet-container::before{background:var(--m-surface);}
+.xp-atlas.xp-mono .atlas-land{fill:var(--m-land);}
+.xp-mono .atlas-hatch-line{stroke:rgb(10 10 10 / .05);}
+.xp-atlas.xp-mono .atlas-coast{stroke:#a9a9a5;}
+.xp-atlas.xp-mono .atlas-border{stroke:rgb(10 10 10 / .18);}
+.xp-atlas.xp-mono .atlas-grid{stroke:rgb(10 10 10 / .08);}
+.xp-atlas.xp-mono :is(.atlas-glow-1,.atlas-glow-2){stroke:rgb(255 255 255 / .28);}
+.xp-atlas.xp-mono :is(.atlas-glow-3,.atlas-glow-4){stroke:rgb(255 255 255 / .5);}
+.xp-mono .atlas-state{color:rgb(10 10 10 / .45);font-family:var(--font-sans);}
+.xp-mono .atlas-sea{color:rgb(10 10 10 / .4);font:500 .6875rem/1 var(--font-sans);letter-spacing:.3em;text-transform:uppercase;}
+.xp-mono .atlas-tick{color:rgb(10 10 10 / .4);}
+.xp-mono .atlas-anchor{background:var(--m-ink);border-color:var(--m-white);box-shadow:0 0 0 4px rgb(10 10 10 / .08);}
+.xp-mono .atlas-chip{border-color:transparent;border-radius:999px;background:var(--m-white);color:var(--m-ink);box-shadow:var(--m-shadow);transition:transform var(--m-ease),background-color var(--m-ease);}
+.xp-mono .atlas-chip:hover{background:var(--m-surface);box-shadow:var(--m-shadow);}
+.xp-mono :is(.atlas-badge[data-lead]::before,.atlas-badge[data-lead]::after){background:rgb(10 10 10 / .35);}
+
+/* ---------- over the map ---------- */
+.xp-mono .at-over-card{background:var(--m-white);box-shadow:var(--m-shadow);border-radius:var(--m-r);}
+.xp-mono .at-over-kicker{color:var(--m-mute);font-family:var(--font-sans);letter-spacing:.14em;}
+.xp-mono .at-over .xt-locbtn{color:var(--m-ink);}
+.xp-mono .at-over .xt-here{font:600 clamp(1.5rem,2.2vw,2rem)/1.1 var(--font-sans);letter-spacing:-.02em;}
+.xp-mono .at-over .xt-chev{color:var(--m-mute);margin-top:2px;}
+.xp-mono .at-over-line{color:var(--m-mute);}
+.xp-mono .at-compass-disc{fill:var(--m-white);}
+.xp-mono :is(.at-compass-needle,.at-compass-n){fill:var(--m-ink);}
+.xp-mono .at-compass-tail{stroke:rgb(10 10 10 / .35);}
+.xp-mono .xr.xr-atlas{border-color:transparent;background:var(--m-white);color:var(--m-ink);box-shadow:var(--m-shadow);}
+.xp-mono .xr.xr-atlas:hover{background:var(--m-surface);border-color:transparent;}
+.xp-atlas.xp-mono .leaflet-control-zoom{border-color:transparent;background:var(--m-white);box-shadow:var(--m-shadow);}
+.xp-atlas.xp-mono .leaflet-control-zoom a{background:var(--m-white);}
+.xp-atlas.xp-mono .leaflet-control-zoom a:hover{background:var(--m-surface);}
+.xp-atlas.xp-mono .leaflet-control-zoom a + a,.xp-atlas.xp-mono .leaflet-control-zoom a.atlas-fit{border-top-color:var(--m-line);}
+.xp-atlas.xp-mono .leaflet-control-attribution{background:rgb(255 255 255 / .85);color:var(--m-mute);}
+.xp-atlas.xp-mono .leaflet-control-attribution a{color:var(--m-mute);}
+.xp-atlas.xp-mono .xr-area{background:var(--m-white);border-color:transparent;color:var(--m-ink);box-shadow:var(--m-shadow);}
+
+/* ---------- the pins ---------- */
+.xp-atlas.xp-mono .pin-dot{background:var(--m-ink);border-color:var(--m-white);}
+.xp-atlas.xp-mono .pin-dot-vc{background:var(--m-white);border-color:var(--m-ink);}
+
+@media (max-width:899px){
+  .xp-atlas.xp-mono .mt{background:var(--m-white);border-bottom-color:var(--m-line);}
+  .xp-atlas.xp-mono .xs{background:var(--m-white);}
+  .xp-atlas.xp-mono .xm #map.leaflet-container{background:var(--m-water);}
+  .xp-mono .at-over .xt-here{font-size:1.375rem;}
+}
+@media (prefers-reduced-motion:reduce){ .xp-mono .atlas-chip{transition:none;} }
+
+/* ---------- the shell ---------- */
+.xp-mono :is(.sh-mark,.sh-icon){display:none;}
+.xp-mono .ms-stats{display:flex;gap:8px;margin:0;padding:0;list-style:none;}
+.xp-mono .ms-stats li{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;background:var(--m-white);box-shadow:var(--m-shadow);color:var(--m-mute);font-size:var(--t-small);white-space:nowrap;}
+.xp-mono .ms-stats b{padding:1px 7px;border-radius:999px;background:var(--m-chip);color:var(--m-ink);font-size:.75rem;font-weight:600;font-variant-numeric:tabular-nums;}
+.xp-mono .ms-toggle{position:absolute;z-index:525;top:12px;left:12px;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px 0 14px;border:0;border-radius:999px;background:var(--m-white);box-shadow:var(--m-shadow);color:var(--m-ink);font:500 var(--t-small)/1 var(--font);cursor:pointer;transition:background-color var(--m-ease);}
+.xp-mono .ms-toggle:hover{background:var(--m-surface);}
+.xp-mono .ms-toggle:focus-visible{outline:var(--focus);outline-offset:2px;}
+
+/* A wide screen: the top bar, the rail of places down the left edge, and the map in its rounded box with a 12px gutter. */
+@media (min-width:900px){
+  .xp-atlas.xp-mono{--m-gutter:12px;--m-rail:64px;--m-bar:72px;}
+  .xp-mono .sh{height:var(--m-bar);gap:var(--space-2);padding:0 var(--m-gutter) 0 calc(var(--m-gutter) + 12px);}
+  .xp-mono .sh-brand{gap:10px;}
+  .xp-mono .sh-mark{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding-bottom:4px;border-radius:50%;background:var(--m-ink);color:var(--m-white);font:italic 400 1.75rem/1 var(--font-serif);}
+  .xp-mono .sh-wordmark{font-size:1.625rem;}
+  .xp-mono .wordmark-dot{color:var(--m-ink);}
+  .xp-mono .sh-end{margin-left:auto;gap:10px;}
+  .xp-atlas.xp-mono .sh-nav{position:fixed;top:var(--m-bar);bottom:var(--m-gutter);left:var(--m-gutter);z-index:1;display:flex;flex-direction:column;justify-content:flex-start;gap:12px;width:var(--m-rail);height:auto;margin:0;padding:8px 0 0;border:0;border-radius:0;background:none;box-shadow:none;}
+  .xp-mono .sh-link{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;height:auto;padding:0;font-size:.6875rem;line-height:1.2;text-align:center;}
+  .xp-mono .sh-link + .sh-link::before,.xp-mono .sh-link[aria-current="page"]::after{content:none;}
+  .xp-mono .sh-icon{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;transition:background-color var(--m-ease),box-shadow var(--m-ease);}
+  .xp-mono .sh-link:hover .sh-icon{background:var(--m-chip);}
+  .xp-mono .sh-link[aria-current="page"] .sh-icon{background:var(--m-white);box-shadow:var(--m-shadow);}
+  .xp-atlas.xp-mono .xw{width:auto;max-width:none;margin:0 var(--m-gutter) var(--m-gutter) calc(var(--m-gutter) * 2 + var(--m-rail));height:calc(100vh - var(--m-bar) - var(--m-gutter));height:calc(100dvh - var(--m-bar) - var(--m-gutter));min-height:560px;border:0;border-radius:16px;overflow:hidden;box-shadow:var(--m-shadow);scroll-margin-top:var(--m-bar);}
+  .xp-mono .xm{border-radius:0;}
+  .xp-atlas.xp-mono .xb{grid-template-columns:minmax(0,1fr);}
+  .xp-atlas.xp-mono .xb[data-results="open"]{grid-template-columns:clamp(320px,26vw,380px) minmax(0,1fr);}
+  .xp-mono .at-over{top:64px;left:16px;}
+  .xp-mono .at-over-card{left:12px;}
+}
+/* between a phone and a wide desktop there is no room for the counts */
+@media (max-width:1099px){ .xp-mono .ms-stats{display:none;} }
+
+/* ---------- the street map, turned down to warm grey ---------- */
+/* The tiles are pictures, so this is a filter over all of them: the water keeps a trace of its blue and the roads of their colour, and nothing is restyled by kind. */
+.xp-atlas.xp-mono .xm #map .leaflet-tile-pane{filter:saturate(.18) sepia(.06) contrast(.9) brightness(1.03);}
+
+/* ---------- the pins: a company's logo in a circle with a white ring ---------- */
+.xp-mono #map .pin-tile .pin-face{width:40px;height:40px;border-radius:50%;border:2px solid var(--m-white);box-shadow:var(--m-shadow),0 0 0 1px rgb(10 10 10 / .08);transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow var(--m-ease);}
+.xp-mono #map .pin-tile .pin-logo{padding:3px;}
+.xp-mono #map .pin-tile.pin-selected .pin-face{transform:scale(1.22);border-color:var(--m-white);box-shadow:0 0 0 2px var(--m-ink),0 8px 20px -4px rgb(10 10 10 / .35);}
+.xp-mono #map .pin-tile.pin-approx .pin-face{outline:1.5px dashed rgb(10 10 10 / .55);outline-offset:2px;}
+.xp-mono #map .pin-hiring-dot{background:var(--m-ink);}
+.xp-mono #map .pin-label{border-radius:999px;box-shadow:var(--m-shadow);}
+@media (prefers-reduced-motion:reduce){ .xp-mono #map .pin-tile .pin-face{transition:none;} }
+
+/* ---------- search: the pill in the top bar and the palette ---------- */
+.xp-mono .ms-search{display:none;}
+.xp-mono .msp{position:fixed;inset:0;z-index:900;display:flex;justify-content:center;align-items:flex-start;padding:12vh 16px 16px;background:rgb(10 10 10 / .28);}
+.xp-mono .msp-box{display:flex;flex-direction:column;width:min(560px,100%);max-height:min(520px,70vh);border-radius:var(--m-r);background:var(--m-white);box-shadow:0 24px 64px -16px rgb(0 0 0 / .35);overflow:hidden;}
+.xp-mono .msp-field{display:flex;align-items:center;gap:10px;flex:none;height:56px;padding:0 12px 0 18px;border-bottom:1px solid var(--m-line);color:var(--m-mute);}
+.xp-mono .msp-field input{flex:1;min-width:0;height:100%;border:0;background:none;color:var(--m-ink);font:inherit;font-size:var(--t-body);outline:none;}
+.xp-mono .msp-close{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--m-mute);cursor:pointer;}
+.xp-mono .msp-close:hover{background:var(--m-chip);color:var(--m-ink);}
+.xp-mono .msp-close:focus-visible{outline:var(--focus);}
+.xp-mono .msp-list{margin:0;padding:6px;list-style:none;overflow-y:auto;}
+.xp-mono .msp-list:empty{display:none;}
+.xp-mono .msp-group{padding:10px 12px 4px;color:var(--m-mute);font-size:.75rem;font-weight:600;}
+.xp-mono .msp-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;min-height:44px;padding:11px 12px;border-radius:10px;color:var(--m-ink);cursor:pointer;}
+.xp-mono .msp-row[aria-selected="true"]{background:var(--m-chip);}
+.xp-mono .msp-row small{color:var(--m-mute);}
+.xp-mono .msp-company > span{font:italic 400 1.1875rem/1.15 var(--font-serif);}
+.xp-mono .msp-none{margin:0;padding:16px 18px;color:var(--m-mute);}
+@media (min-width:900px){
+  .xp-mono .sh-end{flex:1;justify-content:flex-end;}
+  .xp-mono .ms-search{display:flex;align-items:center;gap:10px;flex:0 1 380px;min-width:0;height:44px;margin:0 auto 0 8px;padding:0 8px 0 16px;border:0;border-radius:999px;background:var(--m-white);box-shadow:var(--m-shadow);color:var(--m-mute);font:400 var(--t-small)/1 var(--font);text-align:left;cursor:text;}
+  .xp-mono .ms-search-text{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .xp-mono .ms-search kbd{flex:none;padding:5px 9px;border-radius:999px;background:var(--m-chip);color:var(--m-mute);font:500 .75rem/1 var(--mono);}
+  .xp-mono .ms-search:focus-visible{outline:var(--focus);outline-offset:2px;}
+}
+
+/* ---------- the company card: down the right of the map on a wide screen ---------- */
+.xp-mono .pv{border-color:transparent;border-radius:var(--m-r);box-shadow:var(--m-shadow),0 16px 40px -20px rgb(0 0 0 / .3);}
+.xp-mono .pv-chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none;}
+.xp-mono .pv-chips li{padding:5px 11px;border-radius:999px;background:var(--m-chip);font-size:.75rem;font-weight:600;}
+.xp-mono .pv-site{display:inline-block;margin-top:12px;color:var(--m-ink);font-size:var(--t-small);text-underline-offset:3px;overflow-wrap:anywhere;}
+.xp-mono .pv-founders{margin-top:14px;padding-top:12px;border-top:1px solid var(--m-line);}
+.xp-mono .pv-founders h3{margin:0 0 4px;color:var(--m-mute);font-size:.75rem;font-weight:600;}
+.xp-mono .pv-founders ul{margin:0;padding:0;list-style:none;}
+.xp-mono .pv-founders li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:34px;font-size:var(--t-small);}
+.xp-mono .pv-founders a{flex:none;color:var(--m-mute);font-size:.75rem;}
+.xp-mono .pv-cta{justify-content:center;width:100%;margin-top:14px;border-radius:999px;background:var(--m-ink);color:var(--m-white);}
+.xp-mono .pv-cta:hover{background:#2a2a2a;color:var(--m-white);text-decoration:none;}
+.xp-mono :is(.pv-site,.pv-founders a):focus-visible{outline:var(--focus);outline-offset:2px;}
+@media (min-width:900px){
+  /* the map places the card beside its pin (MapView); here it has one place instead */
+  .xp-mono .pin-preview{left:auto;right:12px;top:12px;width:360px;max-height:calc(100% - 210px);overflow-y:auto;transform:none !important;border-radius:var(--m-r);}
+}
+
+/* ---------- the list beside the map: how it is ordered ---------- */
+.xp-mono .at-tools{flex-wrap:wrap;}
+.xp-mono .at-sort select{height:38px;border-color:transparent;border-radius:999px;background:var(--m-chip);}
+
+/* ---------- the filters, with the list away ---------- */
+.xp-mono .ms-filters{position:absolute;z-index:525;left:16px;bottom:16px;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--m-white);box-shadow:var(--m-shadow);color:var(--m-ink);font:500 var(--t-small)/1 var(--font);cursor:pointer;}
+.xp-mono .ms-filters:hover{background:var(--m-surface);}
+.xp-mono .ms-filters:focus-visible{outline:var(--focus);outline-offset:2px;}
+.xp-mono .ms-filters b{padding:2px 8px;border-radius:999px;background:var(--m-chip);font-size:.75rem;font-weight:600;}
+.xp-mono .xm:has(.ms-filters) .xr.xr-atlas{left:16px;bottom:72px;}
+
+/* ---------- a phone: search is a round button in the top bar, and the palette is the whole screen ---------- */
+@media (max-width:899px){
+  .xp-mono .ms-search{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--m-white);box-shadow:var(--m-shadow);color:var(--m-ink);cursor:pointer;}
+  .xp-mono .ms-search :is(.ms-search-text,kbd){display:none;}
+  .xp-mono .msp{padding:0;background:var(--m-white);}
+  .xp-mono .msp-box{width:100%;height:100%;max-height:none;border-radius:0;box-shadow:none;}
+}
+
+/* the palette is inside the header, whose layer is under the phone's bottom tabs: while it is open the header goes over them */
+.xp-mono .sh:has(.msp){z-index:1300;}

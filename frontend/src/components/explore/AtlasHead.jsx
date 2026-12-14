@@ -10,11 +10,13 @@ import { splitValues } from '../MultiSelect.jsx';
 // filter, the sector the display sector (the twelve the map and Discover share), the type the layer the map shows (All, Startups, Companies, Investors, Spaces), "View list" is Discover's
 // list of exactly this map. Nothing here is a second set of filters.
 
+// How the startups in the list can be ordered: the columns the server sorts by.
+const SORTS = [['name', 'Sort: name'], ['industry', 'Sort: sector'], ['stage', 'Sort: stage'], ['location', 'Sort: city'], ['verified', 'Sort: recently verified']];
 const TYPE_LABEL = { all: 'All types', startups: 'Startups', companies: 'Companies', vcs: 'Investors', spaces: 'Spaces' };
 
 export default function AtlasHead({
   filters, onFilterChange, sectors = [], cities = [], entity, onEntityChange, filtersOpen, onToggleFilters, filtersRef, filterCount = 0, listHref, onList,
-  count, children,
+  count, sort = 'name', onSort, children,
 }) {
   const search = useRef(null);
   // "/" jumps to the search, as the box says, unless the visitor is already typing somewhere.
@@ -87,6 +89,15 @@ export default function AtlasHead({
           <SlidersIcon size={18} />
           <span className="xt-btn-text"><span className="xt-btn-word">More filters</span>{filterCount ? <span className="xt-badge">{filterCount}</span> : null}</span>
         </button>
+        {onSort && entity !== 'vcs' && (
+          <label className="at-select at-sort">
+            <span className="at-sr">Sort the list</span>
+            <select aria-label="Sort the list" value={sort} onChange={(event) => onSort(event.target.value)}>
+              {SORTS.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+            </select>
+            <ChevronDown size={16} className="at-select-chev" />
+          </label>
+        )}
         <p className="at-count" role="status" aria-live="polite">{count}</p>
       </div>
       {children}

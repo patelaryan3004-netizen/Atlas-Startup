@@ -650,7 +650,11 @@ export default function MapView({
     instLayerRef.current = instLayer;
     draw();
     reportView();
+    // The map's box changes size without the window doing so (the list beside it is put away or brought back): Leaflet only watches the window.
+    const resized = typeof ResizeObserver === 'function' ? new ResizeObserver(() => map.invalidateSize()) : null;
+    resized?.observe(mapElRef.current);
     return () => {
+      resized?.disconnect();
       cancelAnimationFrame(frameRef.current); teardownAtlas(); map.remove();
       mapRef.current = null; layerRef.current = null; areaLayerRef.current = null; instLayerRef.current = null; tilesRef.current = null;
       shownRef.current = new Map(); labelsRef.current = new Map(); clustersRef.current = new Map();

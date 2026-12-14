@@ -38,6 +38,7 @@ import { ListSkeleton, MapPlaceholder, GalleryWait } from './components/Skeleton
 import { peek } from './peek.js';
 import './explore.css';
 import './atlas.css';
+import './map-ui.css'; // the map page's monochrome look, over the atlas's
 import './gallery.css';
 
 // Fetched when first wanted, not with the page: the pages (the map and its library, the list, the jobs board, the investors, the
@@ -61,6 +62,9 @@ const MemberProfile = lazyView(() => import('./components/network/MemberProfile.
 const ProfileEditor = lazyView(() => import('./components/network/ProfileEditor.jsx'));
 const ModerationPage = lazyView(() => import('./components/network/ModerationPage.jsx'));
 const InvestorsView = lazyView(() => import('./components/investors/InvestorsView.jsx'));
+const MapStats = lazyView(() => import('./components/explore/MapStats.jsx')); // the map page's own pieces: not part of the app's first load
+const MapSearch = lazyView(() => import('./components/explore/MapSearch.jsx'));
+const ListToggle = lazyView(() => import('./components/explore/ListToggle.jsx'));
 const NewsPage = lazyView(() => import('./components/NewsPage.jsx'));
 const PeopleView = lazyView(() => import('./components/people/PeopleView.jsx'));
 const StartupDetailPanel = lazyView(() => import('./components/StartupDetailPanel.jsx'));
@@ -668,6 +672,8 @@ export default function App() {
     const tuple = markers.find((m) => m[0] === company.slug);
     if (tuple) selectPin(pinPayload(tuple)); else openStartup({ slug: company.slug, name: company.name, city: company.city ?? '', sector: company.sector ?? '', website: company.website || '', verified: true });
   };
+  // What picking a row of the top bar's search does: a company is gone to (its pin, else its page), a city, sector, investor or accelerator filters the map.
+  const pickFromPalette = (kind, value) => { if (kind === 'company') pickFromColumn(value); else applyFilters(kind === 'search' ? { search: value } : { search: '', [kind]: value }); };
   const openFromPreview = () => { const pin = preview; setPreview(null); openStartup(pin); };
   const reportRoleClosed = (name) => { setEditingMessage(roleClosedMessage(name)); setEditingCompany(name); };
   const previewPanel = (variant) => (preview.kind === 'vc' ? (
@@ -851,19 +857,24 @@ export default function App() {
   const atlasWide = isMapPage && wideMap;
   // National: no city is picked and the map has not been zoomed in (the badge over the map says "National overview" then, and the city's figure once one is picked).
   const national = splitValues(filters.city).length === 0 && (mapView?.zoom ?? 0) <= ATLAS_ZOOM;
+  // The map page's list sits beside the map until it is put away, and stays put away until it is asked for again (this browser).
+  const listOpen = atlasWide && resultsOpen;
   const filterCount = Object.entries(filters).filter(([key, value]) => value && !['search', 'city', 'sector', 'onMap'].includes(key)).length; // (the stage is under "More filters" now, so it counts there)
+  const onCount = Object.entries(filters).filter(([key, value]) => value && !['search', 'onMap'].includes(key)).length; // every filter in use: what the pill says with the list away
   const previewCard = wideMap && preview ? (
     <Lazy><PreviewCard
       key={preview.id ?? preview.slug}
       pin={preview}
+      full={isMapPage}
       onOpen={() => (preview.kind === 'vc' ? (clearPin(), openInvestors({ kind: 'investor', slug: preview.slug })) : openFromPreview())}
       onClose={clearPin}
     /></Lazy>
   ) : null;
 
   return (
-    <div id="app" className={['xp', isMapPage && 'xp-mappage xp-atlas', galleryPage && 'xp-gallery', activeList && 'has-list-banner', filtersOpen && 'panel-open', atlasWide && 'results-on'].filter(Boolean).join(' ')}>
-      <SiteHeader active={isMapPage ? 'map' : 'discover'} go={go} counts={counts} onAdd={chrome.onAdd} addLabel="Add company" menu={menuProps} />
+    <div id="app" className={['xp', isMapPage && 'xp-mappage xp-atlas xp-mono', galleryPage && 'xp-gallery', activeList && 'has-list-banner', filtersOpen && 'panel-open', atlasWide && 'results-on'].filter(Boolean).join(' ')}>
+      <SiteHeader active={isMapPage ? 'map' : 'discover'} go={go} counts={counts} onAdd={chrome.onAdd} addLabel="Add company" menu={menuProps} rail={isMapPage} mark={isMapPage}
+        extra={isMapPage && <Lazy><MapSearch onPick={pickFromPalette} /><MapStats companies={summary?.count} investors={vcOn ? vcRows.length : 0} entity={shown} /></Lazy>} />
       {!isMapPage && <SectionTabs label="Discover" tabs={DISCOVER_TABS} active="startups" go={tabs} className="st-page" />}
 
       {!isMapPage && !galleryPage && <ExploreHero filters={filters} onApplyFilters={applyFilters} entity={shown} />}
@@ -950,8 +961,8 @@ export default function App() {
           />
         )}
 
-        <div className="xb" data-view={viewMode} data-results={atlasWide ? 'open' : undefined}>
-          {wideMap && (
+        <div className="xb" data-view={viewMode} data-results={listOpen ? 'open' : undefined}>
+          {wideMap && (!isMapPage || listOpen) && (
             <ResultsColumn
               variant={isMapPage ? 'atlas' : 'explore'}
               atlas={isMapPage ? {
@@ -1026,6 +1037,9 @@ export default function App() {
             </Lazy>
 
             {viewMode === 'map' && !desktop && chips && <div className="chips-float">{chips}</div>}
+            {atlasWide && (
+              <Lazy><ListToggle open={listOpen} onToggle={toggleResults} filtersOpen={filtersOpen} filterCount={onCount} onToggleFilters={() => setFiltersOpen((open) => !open)} filtersRef={filtersButton} /></Lazy>
+            )}
             {atlasWide && areaOffer && !area && <button type="button" className="xr-area" onClick={() => { setArea(areaOffer); setAreaOffer(null); }}>Search this area</button>}
             {isMapPage && viewMode === 'map' && (
               <Lazy><AtlasOverlay filters={filters} onFilterChange={applyFilters} cities={mapCityOptions} national={national} pinned={shown === 'vcs' ? undefined : markers.length} /></Lazy>
@@ -1065,7 +1079,7 @@ export default function App() {
             onReset={() => setFilters(EMPTY_FILTERS)}
             meta={meta}
             sectorOptions={sectorOptions}
-            inBar={isMapPage ? ['city', 'sector'] : []}
+            inBar={isMapPage && !(atlasWide && !listOpen) ? ['city', 'sector'] : []}
             resultCount={resultCount}
             summary={summary}
             open={filtersOpen}

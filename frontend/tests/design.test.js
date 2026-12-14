@@ -34,6 +34,21 @@ const rulesOf = (text) => [...withoutComments(text).matchAll(/([^{}]+)\{([^{}]*)
 const rule = (text, selector) => rulesOf(text).find(([s]) => s === selector)?.[1];
 const sizeOf = (body) => /(?<![-\w])font-size:\s*([^;}]+)/.exec(body)?.[1].trim();
 
+describe('the map page\'s monochrome look (map-ui.css)', () => {
+  const sheet = css('map-ui.css');
+  it('styles only under .xp-mono, the class only /map carries', () => {
+    for (const [selector] of rulesOf(sheet)) {
+      if (selector.startsWith('@')) continue;
+      expect(selector.startsWith('.xp-mono') || selector.startsWith('.xp-atlas.xp-mono'), selector).toBe(true);
+    }
+    expect(code('App.jsx')).toContain("isMapPage && 'xp-mappage xp-atlas xp-mono'");
+  });
+  it('has the brief\'s tokens, with muted text that can be read on its greys', () => {
+    for (const [name, value] of Object.entries({ '--m-ink': '#0a0a0a', '--m-surface': '#f4f4f2', '--m-mute': '#6b6b6b', '--m-chip': '#efefed', '--m-line': '#e6e6e3', '--m-tick': '#3b82f6' })) expect(token(sheet, name), name).toBe(value);
+    for (const ground of ['#ffffff', '#f4f4f2', '#efefed']) expect(contrast('#6b6b6b', ground), ground).toBeGreaterThanOrEqual(4.5);
+  });
+});
+
 describe('the tokens', () => {
   it('names the ten colours of the brand at :root, with the values the brand gives', () => {
     const colours = {
