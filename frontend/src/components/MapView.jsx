@@ -332,10 +332,10 @@ function keepClear(popup, element) {
   return again;
 }
 
-// The map's tiles: one light background. With a Mapbox token the style is Mapbox's light-v11; without one the OpenStreetMap tiles are used, turned down by
+// The map's tiles: one light background. With a Mapbox token the style is Mapbox's streets-v12, in ordinary-density tiles (the sharp ones are three times the weight, and a phone would always ask for them); without one the OpenStreetMap tiles are used, turned down by
 // the .map-quiet-light class (mapTiles.js, styles.css).
 const mapboxToken = import.meta.env.VITE_MAPBOX_TOKEN;
-const mapboxUrl = `https://api.mapbox.com/styles/v1/mapbox/light-v11/tiles/{z}/{x}/{y}{r}?access_token=${mapboxToken}`;
+const mapboxUrl = `https://api.mapbox.com/styles/v1/mapbox/streets-v12/tiles/{z}/{x}/{y}?access_token=${mapboxToken}`;
 
 // markers: one compact array per company whose place is a point, an exact office or a suburb (see fetchMarkers). Only
 // what is in view is ever turned into elements: pins and clusters are worked out for the window and zoom, and drawn or
