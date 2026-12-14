@@ -81,7 +81,8 @@
 .xp-mono .atlas-anchor{background:var(--m-ink);border-color:var(--m-white);box-shadow:0 0 0 4px rgb(10 10 10 / .08);}
 .xp-mono .atlas-chip{border-color:transparent;border-radius:999px;background:var(--m-white);color:var(--m-ink);box-shadow:var(--m-shadow);transition:transform var(--m-ease),background-color var(--m-ease);}
 .xp-mono .atlas-chip:hover{background:var(--m-surface);box-shadow:var(--m-shadow);}
-.xp-mono :is(.atlas-badge[data-lead]::before,.atlas-badge[data-lead]::after){background:rgb(10 10 10 / .35);}
+/* (two selectors, not :is(): a pseudo-element inside :is() makes a browser drop the whole rule) */
+.xp-mono .atlas-badge[data-lead]::before,.xp-mono .atlas-badge[data-lead]::after{background:rgb(10 10 10 / .35);}
 
 /* ---------- over the map ---------- */
 .xp-mono .at-over-card{background:var(--m-white);box-shadow:var(--m-shadow);border-radius:var(--m-r);}
