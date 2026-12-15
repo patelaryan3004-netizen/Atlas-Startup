@@ -52,8 +52,14 @@ export function createApp({
   const respondCommunity = createResponder(communityCatalog, cache);
   const app = express();
 
+  app.disable('x-powered-by'); // no banner naming the framework
   app.use(cors());
-  app.use(express.json());
+  // What a browser is told about every answer: it is data, never a page (no sniffing it as something else, no framing, no referrer sent on from it).
+  app.use((req, res, next) => {
+    res.set({ 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'no-referrer' });
+    next();
+  });
+  app.use(express.json({ limit: '100kb' }));
   if (process.env.RENDER) app.set('trust proxy', 1); // behind Render's one proxy: the address a visitor comes from, for the limits on sign-ups and sign-ins
 
   app.get('/api/health', (req, res) => res.json({ ok: true }));

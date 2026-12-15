@@ -68,7 +68,7 @@ describe('the old address', () => {
   it('leaves the own rewrites and headers of the pages as they were: /map, /investors and the rest still have an address', () => {
     const sources = config.rewrites.map((r) => r.source);
     for (const page of ['/map', '/investors', '/about', '/lists', '/jobs', '/news', '/startup/:path*', '/investors/:path*']) expect(sources, page).toContain(page);
-    expect(config.headers.map((h) => h.source)).toEqual(['/assets/(.*)', '/img/(.*)', '/data/(.*)']);
+    expect(config.headers.map((h) => h.source)).toEqual(['/(.*)', '/assets/(.*)', '/img/(.*)', '/data/(.*)']); // (the first sets the security headers: securityHeaders.test.js)
   });
 
   it('opens the app at both addresses of the Community: /home and its alias /community (src/appRoute.js), so a typed or reloaded link is not a 404', () => {

@@ -7,6 +7,7 @@ import {
   INVESTOR_SORTS, INVESTOR_FACETS, ENTRY_KINDS, SCOPES, readInvestorFilters, selectInvestors, sortInvestors, investorFacets, investorMeta, investorPins, entryOf, entryTotal,
 } from '../catalog/investors.js';
 import { requireAdminKey } from '../middleware/requireAdminKey.js';
+import { postLimit, clip, queueFull } from '../middleware/limits.js';
 import { offsetParams, offsetInfo, cursorParams, cursorPage } from '../http/paging.js';
 
 const MAX_LIMIT = 100;
@@ -52,14 +53,15 @@ function stageCorrection({ correctionsFile, readCorrections, notFound, profileOf
     try {
       const profile = await profileOf(req);
       if (!profile) return res.status(404).json({ error: notFound });
-      const { message, source_url: sourceUrl = '', email = '' } = req.body || {};
+      const { message, source_url: sourceUrl, email } = req.body || {};
       if (typeof message !== 'string' || !message.trim()) return res.status(400).json({ error: 'message is required: say what is wrong' });
       if (message.length > MAX_MESSAGE) return res.status(400).json({ error: `message is longer than ${MAX_MESSAGE} characters` });
-      if (sourceUrl && !/^https?:\/\/\S+$/.test(String(sourceUrl).trim())) return res.status(400).json({ error: 'source_url must be an http(s) address' });
+      if (sourceUrl && (typeof sourceUrl !== 'string' || sourceUrl.length > 300 || !/^https?:\/\/\S+$/.test(sourceUrl.trim()))) return res.status(400).json({ error: 'source_url must be an http(s) address' });
       const rows = await readCorrections();
+      if (queueFull(rows)) return res.status(503).json({ error: 'The list of corrections is full for now. Try again later.' });
       const row = {
         id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-        investor: keyOf(profile), investor_name: profile.name, message: message.trim(), source_url: String(sourceUrl).trim(), email: String(email).trim(),
+        investor: keyOf(profile), investor_name: profile.name, message: message.trim(), source_url: clip(sourceUrl, 300), email: clip(email, 254),
         status: 'pending', submittedAt: new Date().toISOString(),
       };
       rows.push(row);
@@ -114,7 +116,7 @@ export function createInvestorsRouter({ respond, catalog, correctionsFile = CORR
     } catch (err) { next(err); }
   });
 
-  router.post('/:slug/corrections', stageCorrection({
+  router.post('/:slug/corrections', postLimit('corrections', { max: 20 }), stageCorrection({
     correctionsFile, readCorrections, notFound: 'Investor not found', profileOf: async (req) => (await catalog.snapshot()).profiles.get(req.params.slug), keyOf: (p) => p.slug,
   }));
 
@@ -133,7 +135,7 @@ export function createInvestorPeopleRouter({ respond, catalog, correctionsFile =
   const router = Router();
   // POST /api/investor-people/:slug/corrections   a suggested correction (or a request to remove them) for a published person, staged like an investor's
   if (catalog) {
-    router.post('/:slug/corrections', stageCorrection({
+    router.post('/:slug/corrections', postLimit('person-corrections', { max: 20 }), stageCorrection({
       correctionsFile, readCorrections: correctionsReader(correctionsFile), notFound: 'Person not found', profileOf: async (req) => (await catalog.snapshot()).personProfiles.get(req.params.slug), keyOf: (p) => `people/${p.slug}`,
     }));
   }

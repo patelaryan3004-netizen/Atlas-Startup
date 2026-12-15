@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { requireAdminKey } from '../middleware/requireAdminKey.js';
 import { cursorParams, cursorPage } from '../http/paging.js';
+import { postLimit, clip, queueFull } from '../middleware/limits.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_PATH = path.join(__dirname, '..', 'data', 'editSuggestions.json');
@@ -31,20 +32,21 @@ router.get('/', requireAdminKey, async (req, res, next) => {
 
 // POST /api/edits — company + what's wrong are required. Reviewed manually
 // before anything in startups.json changes — never auto-applied.
-router.post('/', async (req, res, next) => {
+router.post('/', postLimit('edits', { max: 20 }), async (req, res, next) => {
   try {
-    const { company, message, email = '' } = req.body || {};
+    const { company, message, email } = req.body || {};
 
-    if (!company || !company.trim() || !message || !message.trim()) {
+    if (!clip(company, 120) || !clip(message, 1000)) {
       return res.status(400).json({ error: 'company and message are required' });
     }
 
     const edits = await loadEdits();
+    if (queueFull(edits)) return res.status(503).json({ error: 'The list of suggestions is full for now. Try again later.' });
     const edit = {
       id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-      company: company.trim(),
-      message: message.trim(),
-      email: email.trim(),
+      company: clip(company, 120),
+      message: clip(message, 1000),
+      email: clip(email, 254),
       status: 'pending',
       submittedAt: new Date().toISOString(),
     };

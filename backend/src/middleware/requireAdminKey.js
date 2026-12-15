@@ -1,11 +1,29 @@
-// Gates read access to a pending-submissions queue behind a shared secret.
-// Fails closed: if ADMIN_KEY isn't configured on the server, every request
-// is rejected rather than left open.
+// Gates read access to the review queues behind a shared secret.
+// Fails closed: if ADMIN_KEY isn't configured on the server, every request is rejected rather than left open.
+// The key is compared in constant time (how long a wrong guess takes says nothing about how close it was), and a connection that sends
+// ten wrong keys in ten minutes is refused for the rest of that time, like the moderators' routes (network/router.js).
+import { timingSafeEqual } from 'node:crypto';
+import { createLimiter } from '../network/auth.js';
+
+const wrongKeys = createLimiter({ max: 10, windowMs: 600000 });
+
+const sameKey = (a, b) => {
+  const x = Buffer.from(String(a));
+  const y = Buffer.from(String(b));
+  return x.length === y.length && timingSafeEqual(x, y);
+};
+
+// For tests: forget every wrong key.
+export const resetAdminKeyLimit = () => wrongKeys.clearAll();
+
 export function requireAdminKey(req, res, next) {
   const configured = process.env.ADMIN_KEY;
-  const provided = req.get('x-admin-key');
-  if (!configured || provided !== configured) {
+  if (!configured) return res.status(401).json({ error: 'Unauthorized' });
+  if (wrongKeys.used(req.ip) >= 10) return res.status(429).json({ error: 'Too many wrong keys. Wait ten minutes.' });
+  if (!sameKey(req.get('x-admin-key') ?? '', configured)) {
+    try { wrongKeys.hit(req.ip); } catch (err) { /* over the allowance now: the next request is refused above */ }
     return res.status(401).json({ error: 'Unauthorized' });
   }
-  next();
+  wrongKeys.clear(req.ip);
+  return next();
 }
