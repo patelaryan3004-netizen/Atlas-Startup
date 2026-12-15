@@ -18232,5 +18232,14 @@
     "publisher": "archistar.ai",
     "retrieved_at": "2026-12-04T10:44:32.225Z",
     "note": "The company's Workable job board, which its careers page links to, read through the board's public feed. Linked from https://www.archistar.ai/careers/."
+  },
+  {
+    "id": "avolution-bamboohr-jobs",
+    "kind": "company_website",
+    "url": "https://avolution.bamboohr.com/careers",
+    "title": "BambooHR job board",
+    "publisher": "avolutionsoftware.com",
+    "retrieved_at": "2026-12-15T06:36:51.675Z",
+    "note": "The company's BambooHR job board, which its careers page links to, read through the board's public feed. Linked from https://www.avolutionsoftware.com/about/careers/."
   }
 ]

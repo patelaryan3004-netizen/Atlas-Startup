@@ -209,6 +209,17 @@
     "added_at": "2026-11-13T02:27:35.633Z"
   },
   {
+    "id": "avolution-bamboohr-jobs",
+    "company_id": "avolution",
+    "provider": "bamboohr",
+    "token": "avolution",
+    "board_url": "https://avolution.bamboohr.com/careers",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"avolution-bamboohr-jobs\", read 2026-12-15).",
+    "note": "",
+    "added_at": "2026-12-15T06:36:51.675Z"
+  },
+  {
     "id": "bellroy-greenhouse-jobs",
     "company_id": "bellroy",
     "provider": "greenhouse",

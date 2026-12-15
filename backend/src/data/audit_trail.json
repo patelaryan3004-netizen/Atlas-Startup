@@ -88283,5 +88283,20 @@
     "summary": "jobsync: 101 board(s) read whole, 2 listed nothing and is held for a second read; 1 role(s) new, 6 hidden; 7 venture board(s) checked; 31 network company page(s) read, 3 hiring company(ies) to look at; 51 company website(s) looked at, 0 new job board(s) found",
     "reason": null,
     "changes": []
+  },
+  {
+    "id": "aud-20261215063941694-1",
+    "at": "2026-12-15T06:39:41.694Z",
+    "actor": "github-actions",
+    "role": "system",
+    "via": "worker",
+    "action": "scheduler.run",
+    "target": {
+      "type": "job_run",
+      "id": "jr-20261215063122901-jobsync"
+    },
+    "summary": "jobsync: 103 board(s) read whole; 12 role(s) new, 1 listed again, 15 hidden, 6 archived; 7 venture board(s) checked; 26 network company page(s) read, 2 hiring company(ies) to look at; 56 company website(s) looked at, 1 new job board(s) found",
+    "reason": null,
+    "changes": []
   }
 ]
