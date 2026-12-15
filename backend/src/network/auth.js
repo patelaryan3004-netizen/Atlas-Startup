@@ -59,12 +59,15 @@ export function createLimiter({ max, windowMs, now = Date.now }) {
     // How many attempts `key` has used in the window, without counting one.
     used(key) { const t = now(); return (seen.get(key) ?? []).filter((at) => t - at < windowMs).length; },
     clear(key) { seen.delete(key); },
+    clearAll() { seen.clear(); },
   };
 }
 
 export function createAuth({ store, now = Date.now, limits = {} }) {
   const signups = createLimiter({ max: limits.signups ?? 6, windowMs: 3600000, now });
   const attempts = createLimiter({ max: limits.logins ?? 8, windowMs: 900000, now });
+  // One account guessed at from many connections: each connection has its own allowance above, so an account has one more, shared by all of them (generous, so a person is not locked out by a few slips).
+  const perAccount = createLimiter({ max: limits.accountLogins ?? 40, windowMs: 900000, now });
 
   const sessionFor = async (token) => {
     if (typeof token !== 'string' || !token.startsWith(SESSION_PREFIX) || token.length > 200) return null;
@@ -118,10 +121,12 @@ export function createAuth({ store, now = Date.now, limits = {} }) {
       const address = normaliseEmail(email);
       const key = `${address}|${ip}`;
       attempts.hit(key, 'Too many sign-in attempts. Wait a few minutes and try again.');
+      perAccount.hit(address, 'Too many sign-in attempts for this account. Wait a few minutes and try again.');
       const member = store.read().members.find((m) => m.email === address);
       const ok = member ? await verifyPassword(String(password ?? ''), member.password_hash) : (await verifyPassword(String(password ?? ''), await decoyHash()), false);
       if (!ok) throw Object.assign(bad('That email and password do not match.'), { status: 401, code: 'bad_credentials' });
       attempts.clear(key);
+      perAccount.clear(address);
       return store.change(async (draft) => ({ token: await startSession(draft, draft.members.find((m) => m.id === member.id)), member }));
     },
 

@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { requireAdminKey } from '../middleware/requireAdminKey.js';
 import { cursorParams, cursorPage } from '../http/paging.js';
+import { postLimit, clip, queueFull } from '../middleware/limits.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_PATH = path.join(__dirname, '..', 'data', 'submissions.json');
@@ -35,26 +36,27 @@ const shortText = (value) => (typeof value === 'string' ? value.trim().slice(0, 
 const CLAIMS = new Set(['yes', 'no']);
 
 // POST /api/submissions — company name + one-line description required
-router.post('/', async (req, res, next) => {
+router.post('/', postLimit('submissions', { max: 10 }), async (req, res, next) => {
   try {
-    const { name, description, website = '', stage = '', email = '', hiringUrl = '', city, role, claim } = req.body || {};
+    const { name, description, website, stage, email, hiringUrl, city, role, claim } = req.body || {};
 
-    if (!name || !name.trim() || !description || !description.trim()) {
+    if (!clip(name, 120) || !clip(description, 600)) {
       return res.status(400).json({ error: 'name and description are required' });
     }
 
     const submissions = await loadSubmissions();
+    if (queueFull(submissions)) return res.status(503).json({ error: 'The list of suggestions is full for now. Try again later.' });
     const submission = {
       id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-      name: name.trim(),
-      description: description.trim(),
-      website: website.trim(),
+      name: clip(name, 120),
+      description: clip(description, 600),
+      website: clip(website, 300),
       city: shortText(city),
       role: shortText(role),
       claim: CLAIMS.has(shortText(claim).toLowerCase()) ? shortText(claim).toLowerCase() : '',
-      stage: stage.trim(),
-      email: email.trim(),
-      hiringUrl: hiringUrl.trim(),
+      stage: clip(stage, 60),
+      email: clip(email, 254),
+      hiringUrl: clip(hiringUrl, 300),
       status: 'pending',
       submittedAt: new Date().toISOString(),
     };

@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { requireAdminKey } from '../middleware/requireAdminKey.js';
 import { cursorParams, cursorPage } from '../http/paging.js';
+import { postLimit, clip, queueFull } from '../middleware/limits.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_PATH = path.join(__dirname, '..', 'data', 'feedback.json');
@@ -37,26 +38,27 @@ router.get('/', requireAdminKey, async (req, res, next) => {
 
 // POST /api/feedback — type + message are required. Site-wide feedback,
 // distinct from /api/edits (which is scoped to one company's listing).
-router.post('/', async (req, res, next) => {
+router.post('/', postLimit('feedback', { max: 20 }), async (req, res, next) => {
   try {
-    const { type, message, email = '' } = req.body || {};
+    const { type, message, email } = req.body || {};
 
     if (!TYPES.includes(type)) {
       return res.status(400).json({ error: `type must be one of: ${TYPES.join(', ')}` });
     }
     if (type === 'subscribe') {
-      const address = typeof email === 'string' ? email.trim() : '';
+      const address = clip(email, 254);
       if (!address || address.length > 254 || !EMAIL.test(address)) return res.status(400).json({ error: 'a valid email is required' });
-    } else if (!message || !message.trim()) {
+    } else if (!clip(message, 200)) {
       return res.status(400).json({ error: 'message is required' });
     }
 
     const items = await loadFeedback();
+    if (queueFull(items)) return res.status(503).json({ error: 'The list is full for now. Try again later.' });
     const item = {
       id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
       type,
-      message: typeof message === 'string' && message.trim() ? message.trim().slice(0, 200) : SUBSCRIBE_NOTE,
-      email: String(email).trim(),
+      message: clip(message, 200) || SUBSCRIBE_NOTE,
+      email: clip(email, 254),
       status: 'pending',
       submittedAt: new Date().toISOString(),
     };
