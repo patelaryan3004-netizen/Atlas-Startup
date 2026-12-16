@@ -103,10 +103,22 @@
         "url": "https://boards.greenhouse.io/sonderaustralia/jobs/8971893002",
         "title": "P&C Manager",
         "at": "2026-12-05T02:52:30.136Z"
+      },
+      {
+        "firm": "blackbird",
+        "url": "https://boards.greenhouse.io/sonderaustralia/jobs/8583312002",
+        "title": "Registered Psychologist",
+        "at": "2026-12-16T04:16:50.791Z"
+      },
+      {
+        "firm": "blackbird",
+        "url": "https://boards.greenhouse.io/sonderaustralia/jobs/8986176002",
+        "title": "Legal Counsel / Senior Legal Counsel",
+        "at": "2026-12-16T04:16:50.791Z"
       }
     ],
     "first_seen_at": "2026-11-20T14:29:44.476Z",
-    "last_seen_at": "2026-12-05T02:52:30.136Z",
+    "last_seen_at": "2026-12-16T04:16:50.791Z",
     "note": "Named by a venture firm's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   },
   {
@@ -2625,7 +2637,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-12-02T06:55:20.634Z",
+    "last_seen_at": "2026-12-16T04:22:49.596Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://cardiniaventures.com",
@@ -2646,7 +2658,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/cardinia-ventures-2",
-      "read_at": "2026-12-02T06:53:23.911Z"
+      "read_at": "2026-12-16T04:20:49.188Z"
     }
   },
   {
@@ -3504,17 +3516,17 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-12-02T06:55:20.634Z",
+    "last_seen_at": "2026-12-16T04:22:49.596Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://archangel.vc",
       "domain": "archangel.vc",
-      "description": "Archangel is an early stage venture capital fund investing in Australian startups. We work with great technology founders and investors to build game changing companies together. Our considerable experience and expertise in Round 1 investing allows us to be supportive high value partners and create ",
+      "description": "Archangel Ventures is an Australian pre-seed and seed venture capital firm and one of the country's most active first-cheque investors. We back founders mainly in Australia with first cheques of A$250k to A$750k, and we lead rounds. Over 70 companies have been backed since 2020, with more than 5 exi",
       "locations": [
         "Melbourne VIC, Australia",
         "Melbourne, VIC, Australia"
       ],
-      "employees": 20,
+      "employees": 25,
       "founded": "2020",
       "stage": "pre_seed",
       "org_type": "private",
@@ -3524,7 +3536,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/archangel-ventures-2",
-      "read_at": "2026-12-02T06:53:49.313Z"
+      "read_at": "2026-12-16T04:21:19.290Z"
     }
   },
   {
@@ -3541,7 +3553,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-12-02T06:55:20.634Z",
+    "last_seen_at": "2026-12-16T04:22:49.596Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://savcfund.com",
@@ -3560,7 +3572,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/south-australian-venture-capital-fund",
-      "read_at": "2026-12-02T06:53:59.231Z"
+      "read_at": "2026-12-16T04:21:29.169Z"
     }
   },
   {
@@ -3965,7 +3977,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-12-02T06:55:20.634Z",
+    "last_seen_at": "2026-12-16T04:22:49.596Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://77partners.vc",
@@ -3986,7 +3998,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/77-partners-2",
-      "read_at": "2026-12-02T06:54:09.797Z"
+      "read_at": "2026-12-16T04:21:39.190Z"
     }
   },
   {
@@ -7049,12 +7061,6 @@
     "seen_on": [
       {
         "firm": "innovation-bay",
-        "url": "https://recruitment.macquarie.com/en_US/careers/JobDetail?jobId=24442",
-        "title": "Lead Software Engineer",
-        "at": "2026-12-14T00:53:32.772Z"
-      },
-      {
-        "firm": "innovation-bay",
         "url": "https://recruitment.macquarie.com/en_US/careers/JobDetail?jobId=25534",
         "title": "Senior Security Engineer",
         "at": "2026-12-14T00:53:32.772Z"
@@ -7076,10 +7082,16 @@
         "url": "https://recruitment.macquarie.com/en_US/careers/JobDetail?jobId=25383",
         "title": "Compliance Manager - Regulatory Risk",
         "at": "2026-12-14T00:53:32.772Z"
+      },
+      {
+        "firm": "innovation-bay",
+        "url": "https://recruitment.macquarie.com/en_US/careers/JobDetail?jobId=25269",
+        "title": "Digital Product Manager",
+        "at": "2026-12-16T04:22:49.596Z"
       }
     ],
     "first_seen_at": "2026-11-23T21:22:53.598Z",
-    "last_seen_at": "2026-12-14T00:53:32.772Z",
+    "last_seen_at": "2026-12-16T04:22:49.596Z",
     "note": "Named by Innovation Bay's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   },
   {
@@ -7572,5 +7584,28 @@
       "australian": "unknown",
       "startup": "yes"
     }
+  },
+  {
+    "id": "lead-arinex",
+    "kind": "unknown_company",
+    "name": "Arinex",
+    "status": "needs_review",
+    "seen_on": [
+      {
+        "firm": "airtree",
+        "url": "https://employmenthero.com/jobs/position/arinex-project-manager-conferences-wf8ku/?attribution_source=careerpage-share",
+        "title": "Project Manager - Conferences",
+        "at": "2026-12-16T04:17:16.399Z"
+      },
+      {
+        "firm": "airtree",
+        "url": "https://employmenthero.com/jobs/position/arinex-project-coordinator-conferences-9bwd5/?attribution_source=careerpage-share",
+        "title": "Project Coordinator - Conferences",
+        "at": "2026-12-16T04:17:16.399Z"
+      }
+    ],
+    "first_seen_at": "2026-12-16T04:17:16.399Z",
+    "last_seen_at": "2026-12-16T04:17:16.399Z",
+    "note": "Named by a venture firm's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   }
 ]
