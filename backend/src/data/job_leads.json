@@ -2931,7 +2931,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-11-25T19:15:11.783Z",
+    "last_seen_at": "2026-12-16T19:29:21.401Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://secondquarter.vc",
@@ -2943,7 +2943,7 @@
         "Sydney, NSW, Australia",
         "Australia"
       ],
-      "employees": 10,
+      "employees": 12,
       "founded": "2019",
       "stage": "other",
       "org_type": "private",
@@ -2952,7 +2952,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/secondquarter-ventures-2",
-      "read_at": "2026-11-25T19:13:52.254Z"
+      "read_at": "2026-12-16T19:28:01.196Z"
     }
   },
   {
@@ -3405,7 +3405,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-12-06T17:56:17.794Z",
+    "last_seen_at": "2026-12-16T19:29:21.401Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://sidestage.vc",
@@ -3414,16 +3414,16 @@
       "locations": [
         "Sydney, NSW, Australia"
       ],
-      "employees": 8,
+      "employees": 11,
       "founded": "2023",
       "stage": "other",
       "org_type": "private",
       "industries": [
         "Venture Capital and Private Equity Principals"
       ],
-      "active_jobs": 0,
+      "active_jobs": 1,
       "source_url": "https://jobs.innovationbay.com/companies/side-stage-ventures-2",
-      "read_at": "2026-11-25T19:14:01.530Z"
+      "read_at": "2026-12-16T19:28:11.081Z"
     }
   },
   {
@@ -7061,37 +7061,37 @@
     "seen_on": [
       {
         "firm": "innovation-bay",
-        "url": "https://recruitment.macquarie.com/en_US/careers/JobDetail?jobId=25534",
-        "title": "Senior Security Engineer",
-        "at": "2026-12-14T00:53:32.772Z"
-      },
-      {
-        "firm": "innovation-bay",
-        "url": "https://recruitment.macquarie.com/en_US/careers/JobDetail?jobId=25530",
-        "title": "DevSecOps Engineer",
-        "at": "2026-12-14T00:53:32.772Z"
-      },
-      {
-        "firm": "innovation-bay",
-        "url": "https://recruitment.macquarie.com/en_US/careers/JobDetail?jobId=25527",
-        "title": "Software Engineer - Regulatory Reporting",
-        "at": "2026-12-14T00:53:32.772Z"
-      },
-      {
-        "firm": "innovation-bay",
-        "url": "https://recruitment.macquarie.com/en_US/careers/JobDetail?jobId=25383",
-        "title": "Compliance Manager - Regulatory Risk",
-        "at": "2026-12-14T00:53:32.772Z"
-      },
-      {
-        "firm": "innovation-bay",
         "url": "https://recruitment.macquarie.com/en_US/careers/JobDetail?jobId=25269",
         "title": "Digital Product Manager",
         "at": "2026-12-16T04:22:49.596Z"
+      },
+      {
+        "firm": "innovation-bay",
+        "url": "https://recruitment.macquarie.com/en_US/careers/JobDetail?jobId=25593",
+        "title": "Platform Engineer - Software Delivery Platform",
+        "at": "2026-12-16T19:29:21.401Z"
+      },
+      {
+        "firm": "innovation-bay",
+        "url": "https://recruitment.macquarie.com/en_US/careers/JobDetail?jobId=24952",
+        "title": "Engineering Manager",
+        "at": "2026-12-16T19:29:21.401Z"
+      },
+      {
+        "firm": "innovation-bay",
+        "url": "https://recruitment.macquarie.com/en_US/careers/JobDetail?jobId=25538",
+        "title": "Senior Digital Delivery Manager",
+        "at": "2026-12-16T19:29:21.401Z"
+      },
+      {
+        "firm": "innovation-bay",
+        "url": "https://recruitment.macquarie.com/en_US/careers/JobDetail?jobId=25484",
+        "title": "Group Treasury Change Lead",
+        "at": "2026-12-16T19:29:21.401Z"
       }
     ],
     "first_seen_at": "2026-11-23T21:22:53.598Z",
-    "last_seen_at": "2026-12-16T04:22:49.596Z",
+    "last_seen_at": "2026-12-16T19:29:21.401Z",
     "note": "Named by Innovation Bay's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   },
   {
@@ -7605,7 +7605,64 @@
       }
     ],
     "first_seen_at": "2026-12-16T04:17:16.399Z",
-    "last_seen_at": "2026-12-16T04:17:16.399Z",
+    "last_seen_at": "2026-12-16T19:24:57.494Z",
     "note": "Named by a venture firm's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
+  },
+  {
+    "id": "lead-propeller",
+    "kind": "unknown_company",
+    "name": "Propeller",
+    "status": "needs_review",
+    "seen_on": [
+      {
+        "firm": "blackbird",
+        "url": "https://apply.workable.com/propeller/j/E8B7E2E2E8",
+        "title": "Senior Software Engineering Manager",
+        "at": "2026-12-16T19:24:51.029Z"
+      },
+      {
+        "firm": "blackbird",
+        "url": "https://apply.workable.com/propeller/j/FA48E99B2B",
+        "title": "Finance Manager",
+        "at": "2026-12-16T19:24:51.029Z"
+      }
+    ],
+    "first_seen_at": "2026-12-16T19:24:51.029Z",
+    "last_seen_at": "2026-12-16T19:24:51.029Z",
+    "note": "Named by a venture firm's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
+  },
+  {
+    "id": "lead-crowdstrike",
+    "kind": "unknown_company",
+    "name": "CrowdStrike",
+    "status": "needs_review",
+    "seen_on": [
+      {
+        "firm": "accel",
+        "url": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers/job/Australia---Remote-NW/Incident-Response-Senior-Consultant_R31187",
+        "title": "Incident Response Senior Consultant",
+        "at": "2026-12-16T19:25:29.892Z"
+      }
+    ],
+    "first_seen_at": "2026-12-16T19:25:29.892Z",
+    "last_seen_at": "2026-12-16T19:25:29.892Z",
+    "note": "Named by a venture firm's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
+  },
+  {
+    "id": "lead-mirvac",
+    "kind": "unknown_company",
+    "name": "Mirvac",
+    "status": "needs_review",
+    "seen_on": [
+      {
+        "firm": "innovation-bay",
+        "url": "https://mirvac.csod.com/ux/ats/careersite/1/home/requisition/5130?c=mirvac",
+        "title": "Sales Consultant",
+        "at": "2026-12-16T19:29:21.401Z"
+      }
+    ],
+    "first_seen_at": "2026-12-16T19:29:21.401Z",
+    "last_seen_at": "2026-12-16T19:29:21.401Z",
+    "note": "Named by Innovation Bay's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   }
 ]

@@ -18241,5 +18241,14 @@
     "publisher": "avolutionsoftware.com",
     "retrieved_at": "2026-12-15T06:36:51.675Z",
     "note": "The company's BambooHR job board, which its careers page links to, read through the board's public feed. Linked from https://www.avolutionsoftware.com/about/careers/."
+  },
+  {
+    "id": "abyss-solutions-bamboohr-jobs",
+    "kind": "aggregator",
+    "url": "https://abyss.bamboohr.com/careers",
+    "title": "bamboohr job board (confirmed through the employer's feed)",
+    "publisher": "airtree",
+    "retrieved_at": "2026-12-16T19:29:23.525Z",
+    "note": "Named by airtree's job board; the employer's own bamboohr feed lists the same job (\"Sales & Revenue Operations Analyst\")."
   }
 ]

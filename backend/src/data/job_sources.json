@@ -22,6 +22,17 @@
     "added_at": "2026-11-24T20:11:24.859Z"
   },
   {
+    "id": "abyss-solutions-bamboohr-jobs",
+    "company_id": "abyss-solutions",
+    "provider": "bamboohr",
+    "token": "abyss",
+    "board_url": "https://abyss.bamboohr.com/careers",
+    "status": "approved",
+    "basis": "Confirmed through the employer on 2026-12-16: airtree's job board showed \"Sales & Revenue Operations Analyst\", the company's own bamboohr feed lists that same job, and the board's name \"abyss\" is the company's name.",
+    "note": "",
+    "added_at": "2026-12-16T19:29:23.525Z"
+  },
+  {
     "id": "activepipe-rippling-jobs",
     "company_id": "activepipe",
     "provider": "rippling",
@@ -590,6 +601,25 @@
     "basis": "Confirmed from the company's own careers page, read in a browser (its jobs are the ones this board lists); see scripts/jobsync-confirmed.json.",
     "note": "",
     "added_at": "2026-11-19T16:49:21.347Z"
+  },
+  {
+    "id": "go1-greenhouse-review",
+    "company_id": "go1",
+    "provider": "greenhouse",
+    "token": "go1eu",
+    "board_url": "https://boards.greenhouse.io/go1eu",
+    "status": "review",
+    "basis": "Named by AirTree Ventures's job board (HR Generalist (Fluent French and English) links to greenhouse board \"go1eu\"). Not yet confirmed from Go1's own careers page or through its own feed, so it is not read.",
+    "note": "2026-12-16: The employer's own feed (1 listed) does not list the job the venture board showed (\"HR Generalist (Fluent French and English)\"): it may have closed.",
+    "added_at": "2026-12-16T19:24:57.494Z",
+    "sighted": [
+      {
+        "firm": "airtree",
+        "url": "https://boards.greenhouse.io/go1eu/jobs/4762916005",
+        "title": "HR Generalist (Fluent French and English)"
+      }
+    ],
+    "checked_at": "2026-12-16T19:29:24.212Z"
   },
   {
     "id": "grow-inc-ashby-jobs",
