@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { HttpError } from '../catalog/respond.js';
@@ -7,7 +7,8 @@ import {
   INVESTOR_SORTS, INVESTOR_FACETS, ENTRY_KINDS, SCOPES, readInvestorFilters, selectInvestors, sortInvestors, investorFacets, investorMeta, investorPins, entryOf, entryTotal,
 } from '../catalog/investors.js';
 import { requireAdminKey } from '../middleware/requireAdminKey.js';
-import { postLimit, clip, queueFull } from '../middleware/limits.js';
+import { postLimit, clip } from '../middleware/limits.js';
+import { appendRow, FULL } from '../http/queueFile.js';
 import { offsetParams, offsetInfo, cursorParams, cursorPage } from '../http/paging.js';
 
 const MAX_LIMIT = 100;
@@ -57,15 +58,12 @@ function stageCorrection({ correctionsFile, readCorrections, notFound, profileOf
       if (typeof message !== 'string' || !message.trim()) return res.status(400).json({ error: 'message is required: say what is wrong' });
       if (message.length > MAX_MESSAGE) return res.status(400).json({ error: `message is longer than ${MAX_MESSAGE} characters` });
       if (sourceUrl && (typeof sourceUrl !== 'string' || sourceUrl.length > 300 || !/^https?:\/\/\S+$/.test(sourceUrl.trim()))) return res.status(400).json({ error: 'source_url must be an http(s) address' });
-      const rows = await readCorrections();
-      if (queueFull(rows)) return res.status(503).json({ error: 'The list of corrections is full for now. Try again later.' });
       const row = {
         id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
         investor: keyOf(profile), investor_name: profile.name, message: message.trim(), source_url: clip(sourceUrl, 300), email: clip(email, 254),
         status: 'pending', submittedAt: new Date().toISOString(),
       };
-      rows.push(row);
-      await writeFile(correctionsFile, `${JSON.stringify(rows, null, 2)}\n`, 'utf-8');
+      if ((await appendRow(correctionsFile, row)) === FULL) return res.status(503).json({ error: 'The list of corrections is full for now. Try again later.' });
       res.status(201).json({ id: row.id, status: row.status });
     } catch (err) { next(err); }
   };

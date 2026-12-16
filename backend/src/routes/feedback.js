@@ -1,10 +1,11 @@
 import { Router } from 'express';
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { requireAdminKey } from '../middleware/requireAdminKey.js';
 import { cursorParams, cursorPage } from '../http/paging.js';
-import { postLimit, clip, queueFull } from '../middleware/limits.js';
+import { postLimit, clip } from '../middleware/limits.js';
+import { appendRow, FULL } from '../http/queueFile.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_PATH = path.join(__dirname, '..', 'data', 'feedback.json');
@@ -52,8 +53,6 @@ router.post('/', postLimit('feedback', { max: 20 }), async (req, res, next) => {
       return res.status(400).json({ error: 'message is required' });
     }
 
-    const items = await loadFeedback();
-    if (queueFull(items)) return res.status(503).json({ error: 'The list is full for now. Try again later.' });
     const item = {
       id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
       type,
@@ -62,8 +61,7 @@ router.post('/', postLimit('feedback', { max: 20 }), async (req, res, next) => {
       status: 'pending',
       submittedAt: new Date().toISOString(),
     };
-    items.push(item);
-    await writeFile(DATA_PATH, JSON.stringify(items, null, 2) + '\n', 'utf-8');
+    if ((await appendRow(DATA_PATH, item)) === FULL) return res.status(503).json({ error: 'The list is full for now. Try again later.' });
 
     res.status(201).json(item);
   } catch (err) {

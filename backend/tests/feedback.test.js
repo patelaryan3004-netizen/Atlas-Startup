@@ -145,3 +145,16 @@ describe('GET /api/feedback pages by cursor', () => {
     expect((await request(app).get(`/api/feedback?limit=5`)).status).toBe(401); // paging does not open the queue
   });
 });
+
+describe('what a stranger can send to the feedback form', () => {
+  it('answers 400 to a message that is not text, and cuts the email to a length', async () => {
+    expect((await request(app).post('/api/feedback').send({ type: 'bug', message: { x: 1 } })).status).toBe(400);
+    const res = await request(app).post('/api/feedback').send({ type: 'bug', message: 'x', email: 'e'.repeat(1000) });
+    expect(res.body.email.length).toBe(254);
+  });
+  it('takes twenty an hour from one connection', async () => {
+    const codes = [];
+    for (let i = 0; i < 22; i += 1) codes.push((await request(app).post('/api/feedback').send({ type: 'bug', message: `m${i}` })).status);
+    expect(codes).toEqual([...new Array(20).fill(201), 429, 429]);
+  });
+});
