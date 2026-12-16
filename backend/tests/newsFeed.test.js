@@ -88,7 +88,7 @@ describe('GET /api/news and /api/news/feed', () => {
     const dir = await tempData(sources, articles);
     dirs.push(dir);
     const a = express();
-    a.use('/api/news', createNewsRouter({ dir }));
+    a.use('/api/news', createNewsRouter({ dir, now: () => NOW })); // (the stories are dated from NOW, so the page's windows must run from it too)
     a.use((err, req, res, next) => (err instanceof HttpError ? res.status(err.status).json({ error: err.message }) : next(err))); // eslint-disable-line no-unused-vars
     return a;
   };

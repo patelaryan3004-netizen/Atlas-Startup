@@ -155,3 +155,35 @@ describe('GET /api/submissions pages by cursor', () => {
     expect((await request(app).get(`/api/submissions?limit=5`)).status).toBe(401); // paging does not open the queue
   });
 });
+
+describe('what a stranger can send to the submit form', () => {
+  it('is answered with 400, not a crash, when a required field is not text; other fields that are not text are left empty', async () => {
+    expect((await request(app).post('/api/submissions').send({ name: { a: 1 }, description: ['x'] })).status).toBe(400);
+    const ok = await request(app).post('/api/submissions').send({ name: 'Acme', description: 'Anvils', website: { x: 1 }, email: 7, stage: [] });
+    expect(ok.status).toBe(201);
+    expect(ok.body).toMatchObject({ website: '', email: '', stage: '' });
+  });
+  it('is cut to a length', async () => {
+    const res = await request(app).post('/api/submissions').send({ name: 'n'.repeat(500), description: 'd'.repeat(5000), website: 'w'.repeat(5000) });
+    expect([res.body.name.length, res.body.description.length, res.body.website.length]).toEqual([120, 600, 300]);
+  });
+  it('is taken ten times an hour from one connection', async () => {
+    const codes = [];
+    for (let i = 0; i < 12; i += 1) codes.push((await request(app).post('/api/submissions').send({ name: `Co ${i}`, description: 'x' })).status);
+    expect(codes).toEqual([...new Array(10).fill(201), 429, 429]);
+  });
+});
+
+describe('the key of the review queue', () => {
+  it('locks a connection out after ten wrong keys, even for the right one', async () => {
+    for (let i = 0; i < 10; i += 1) expect((await request(app).get('/api/submissions').set('x-admin-key', `wrong-${i}`)).status).toBe(401);
+    const locked = await request(app).get('/api/submissions').set('x-admin-key', ADMIN_KEY);
+    expect(locked.status).toBe(429);
+  });
+  it('is cleared by the right key, so slips before it do not add up', async () => {
+    for (let i = 0; i < 9; i += 1) await request(app).get('/api/submissions').set('x-admin-key', 'wrong');
+    expect((await request(app).get('/api/submissions').set('x-admin-key', ADMIN_KEY)).status).toBe(200);
+    for (let i = 0; i < 9; i += 1) await request(app).get('/api/submissions').set('x-admin-key', 'wrong');
+    expect((await request(app).get('/api/submissions').set('x-admin-key', ADMIN_KEY)).status).toBe(200);
+  });
+});

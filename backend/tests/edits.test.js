@@ -118,3 +118,17 @@ describe('GET /api/edits pages by cursor', () => {
     expect((await request(app).get(`/api/edits?limit=5`)).status).toBe(401); // paging does not open the queue
   });
 });
+
+describe('what a stranger can send to the edit form, and how it is saved', () => {
+  it('answers 400 to values that are not text, and cuts text to a length', async () => {
+    expect((await request(app).post('/api/edits').send({ company: 5, message: {} })).status).toBe(400);
+    const edit = await request(app).post('/api/edits').send({ company: 'c', message: 'm'.repeat(5000), email: 'e'.repeat(1000) });
+    expect([edit.body.message.length, edit.body.email.length]).toEqual([1000, 254]);
+  });
+  it('keeps every one of the posts that arrive at the same moment', async () => {
+    const posts = await Promise.all(Array.from({ length: 8 }, (_, i) => request(app).post('/api/edits').send({ company: `Co ${i}`, message: `Fix ${i}` })));
+    expect(posts.map((p) => p.status)).toEqual(new Array(8).fill(201));
+    const rows = JSON.parse(await readFile(DATA_PATH, 'utf-8'));
+    expect(rows.map((r) => r.company).sort()).toEqual(Array.from({ length: 8 }, (_, i) => `Co ${i}`).sort());
+  });
+});

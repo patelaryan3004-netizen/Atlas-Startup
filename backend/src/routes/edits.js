@@ -1,10 +1,11 @@
 import { Router } from 'express';
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { requireAdminKey } from '../middleware/requireAdminKey.js';
 import { cursorParams, cursorPage } from '../http/paging.js';
-import { postLimit, clip, queueFull } from '../middleware/limits.js';
+import { postLimit, clip } from '../middleware/limits.js';
+import { appendRow, FULL } from '../http/queueFile.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_PATH = path.join(__dirname, '..', 'data', 'editSuggestions.json');
@@ -40,8 +41,6 @@ router.post('/', postLimit('edits', { max: 20 }), async (req, res, next) => {
       return res.status(400).json({ error: 'company and message are required' });
     }
 
-    const edits = await loadEdits();
-    if (queueFull(edits)) return res.status(503).json({ error: 'The list of suggestions is full for now. Try again later.' });
     const edit = {
       id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
       company: clip(company, 120),
@@ -50,8 +49,7 @@ router.post('/', postLimit('edits', { max: 20 }), async (req, res, next) => {
       status: 'pending',
       submittedAt: new Date().toISOString(),
     };
-    edits.push(edit);
-    await writeFile(DATA_PATH, JSON.stringify(edits, null, 2) + '\n', 'utf-8');
+    if ((await appendRow(DATA_PATH, edit)) === FULL) return res.status(503).json({ error: 'The list of suggestions is full for now. Try again later.' });
 
     res.status(201).json(edit);
   } catch (err) {

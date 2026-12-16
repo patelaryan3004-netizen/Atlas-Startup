@@ -12,6 +12,7 @@
 import path from 'node:path';
 import { readFile, writeFile, mkdir, unlink, readdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+import { addPolicy } from './csp.mjs';
 
 process.env.NODE_ENV = 'production'; // React's production build for the server render too
 const { createServer } = await import('vite');
@@ -69,7 +70,7 @@ try {
   const put = async (file, text) => {
     const target = path.join(dist, file);
     await mkdir(path.dirname(target), { recursive: true });
-    await writeFile(target, text, 'utf8');
+    await writeFile(target, file.endsWith('.html') ? addPolicy(text, { apiBase: process.env.VITE_API_BASE }) : text, 'utf8'); // (every page names what it may load: scripts/csp.mjs)
     return target;
   };
 
