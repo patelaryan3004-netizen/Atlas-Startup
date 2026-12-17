@@ -359,12 +359,6 @@
     "seen_on": [
       {
         "firm": "innovation-bay",
-        "url": "https://jobs.ashbyhq.com/airtasker/07c5ff93-0d23-42ba-a0c3-c0c02923e399",
-        "title": "Senior Data Analyst",
-        "at": "2026-11-27T18:59:23.454Z"
-      },
-      {
-        "firm": "innovation-bay",
         "url": "https://www.airtasker.com/us/careers/job/?jobid=8dbc31ee-7885-4f89-afd7-f8b871dfa8e1",
         "title": "Data Platform Engineer",
         "at": "2026-12-10T00:05:37.064Z"
@@ -386,10 +380,16 @@
         "url": "https://www.airtasker.com/us/careers/job/?jobid=07c5ff93-0d23-42ba-a0c3-c0c02923e399",
         "title": "Senior Data Analyst",
         "at": "2026-12-10T00:05:37.064Z"
+      },
+      {
+        "firm": "innovation-bay",
+        "url": "https://jobs.ashbyhq.com/airtasker/e946249c-c982-4061-9c13-91ac88cfceab",
+        "title": "Performance Marketing Manager (12 month contract)",
+        "at": "2026-12-17T15:52:23.910Z"
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-12-10T00:05:37.064Z",
+    "last_seen_at": "2026-12-17T15:52:23.910Z",
     "note": "Named by Innovation Bay's job board company list with an Australian place; the directory does not hold it. Approve it to add it, or reject it.",
     "profile": {
       "website": "http://oneflare.com.au",
@@ -7154,7 +7154,7 @@
       }
     ],
     "first_seen_at": "2026-11-26T19:04:18.304Z",
-    "last_seen_at": "2026-11-26T19:04:18.304Z",
+    "last_seen_at": "2026-12-17T15:52:23.910Z",
     "note": "Named by Innovation Bay's job board company list with an Australian place; the directory does not hold it. Approve it to add it, or reject it.",
     "profile": {
       "website": "http://bodyguideapp.com",
@@ -7174,7 +7174,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/bodyguide",
-      "read_at": "2026-11-26T19:00:17.471Z"
+      "read_at": "2026-12-17T15:48:23.616Z"
     }
   },
   {
@@ -7664,5 +7664,39 @@
     "first_seen_at": "2026-12-16T19:29:21.401Z",
     "last_seen_at": "2026-12-16T19:29:21.401Z",
     "note": "Named by Innovation Bay's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
+  },
+  {
+    "id": "lead-cyble",
+    "kind": "unknown_company",
+    "name": "Cyble",
+    "status": "needs_review",
+    "seen_on": [
+      {
+        "firm": "blackbird",
+        "url": "https://au.linkedin.com/jobs/view/cto-svp-of-engineering-at-cyble-4501229474",
+        "title": "CTO / SVP of Engineering",
+        "at": "2026-12-17T15:46:13.003Z"
+      }
+    ],
+    "first_seen_at": "2026-12-17T15:46:13.003Z",
+    "last_seen_at": "2026-12-17T15:46:13.003Z",
+    "note": "Named by a venture firm's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
+  },
+  {
+    "id": "lead-inquisitive",
+    "kind": "unknown_company",
+    "name": "Inquisitive",
+    "status": "needs_review",
+    "seen_on": [
+      {
+        "firm": "airtree",
+        "url": "https://au.linkedin.com/jobs/view/security-grc-manager-governance-risk-and-compliance-at-inquisitive-4500954234",
+        "title": "Security GRC Manager (Governance, Risk and Compliance)",
+        "at": "2026-12-17T15:46:19.759Z"
+      }
+    ],
+    "first_seen_at": "2026-12-17T15:46:19.759Z",
+    "last_seen_at": "2026-12-17T15:46:19.759Z",
+    "note": "Named by a venture firm's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   }
 ]
