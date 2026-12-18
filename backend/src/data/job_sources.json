@@ -1267,7 +1267,7 @@
     "board_url": "https://boards.greenhouse.io/whogivesacrap",
     "status": "review",
     "basis": "Named by AirTree Ventures's job board (Payroll Coordinator (Freelance/Part-time) links to greenhouse board \"whogivesacrap\"). Not yet confirmed from Who Gives a Crap's own careers page or through its own feed, so it is not read.",
-    "note": "2026-12-11: The employer's own feed (13 listed) does not list the job the venture board showed (\"Payroll Coordinator (Freelance/Part-time)\"): it may have closed.",
+    "note": "2026-12-18: The employer's own feed (11 listed) does not list the job the venture board showed (\"Payroll Coordinator (Freelance/Part-time)\"): it may have closed.",
     "added_at": "2026-12-03T11:25:22.762Z",
     "sighted": [
       {
@@ -1281,7 +1281,7 @@
         "title": "Director of Lifecycle Marketing (Fixed Term Contract)"
       }
     ],
-    "checked_at": "2026-12-11T02:39:11.489Z"
+    "checked_at": "2026-12-18T15:47:42.989Z"
   },
   {
     "id": "willow-rippling-jobs",
@@ -1293,6 +1293,17 @@
     "basis": "The company's own careers page links to this board (sources.json \"willow-rippling-jobs\", read 2026-11-19).",
     "note": "",
     "added_at": "2026-11-19T16:13:15.167Z"
+  },
+  {
+    "id": "xero-ashby-jobs",
+    "company_id": "xero",
+    "provider": "ashby",
+    "token": "xero",
+    "board_url": "https://jobs.ashbyhq.com/xero",
+    "status": "approved",
+    "basis": "Confirmed through the employer on 2026-12-18: accel's job board showed \"Head of Integrated Marketing\", the company's own ashby feed lists that same job, and the board's name \"xero\" is the company's name.",
+    "note": "",
+    "added_at": "2026-12-18T15:47:43.867Z"
   },
   {
     "id": "zeller-lever-jobs",

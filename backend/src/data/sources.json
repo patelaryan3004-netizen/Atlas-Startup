@@ -18250,5 +18250,14 @@
     "publisher": "airtree",
     "retrieved_at": "2026-12-16T19:29:23.525Z",
     "note": "Named by airtree's job board; the employer's own bamboohr feed lists the same job (\"Sales & Revenue Operations Analyst\")."
+  },
+  {
+    "id": "xero-ashby-jobs",
+    "kind": "aggregator",
+    "url": "https://jobs.ashbyhq.com/xero",
+    "title": "ashby job board (confirmed through the employer's feed)",
+    "publisher": "accel",
+    "retrieved_at": "2026-12-18T15:47:43.867Z",
+    "note": "Named by accel's job board; the employer's own ashby feed lists the same job (\"Head of Integrated Marketing\")."
   }
 ]

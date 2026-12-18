@@ -2598,7 +2598,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-11-27T18:59:23.454Z",
+    "last_seen_at": "2026-12-18T15:47:40.973Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://intervalley.vc",
@@ -2620,7 +2620,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/intervalley-ventures",
-      "read_at": "2026-11-27T18:56:42.611Z"
+      "read_at": "2026-12-18T15:45:00.507Z"
     }
   },
   {
@@ -5213,7 +5213,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-11-27T18:59:23.454Z",
+    "last_seen_at": "2026-12-18T15:47:40.973Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://blacknova.vc",
@@ -5222,7 +5222,7 @@
       "locations": [
         "Sydney, NSW, Australia"
       ],
-      "employees": 34,
+      "employees": 33,
       "founded": "2020",
       "stage": "other",
       "org_type": "private",
@@ -5231,7 +5231,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/black-nova-venture-capital-2",
-      "read_at": "2026-11-27T18:58:32.910Z"
+      "read_at": "2026-12-18T15:46:50.668Z"
     }
   },
   {
@@ -7350,10 +7350,28 @@
         "url": "https://apply.mottmac.com/job/Adelaide-Digital-Adoption-Manager-APNA-SA/1379251357/",
         "title": "Digital Adoption Manager APNA",
         "at": "2026-12-05T02:58:26.306Z"
+      },
+      {
+        "firm": "innovation-bay",
+        "url": "https://apply.mottmac.com/job/Melbourne-Digital-Engineering-Consultant-VIC/1371282557/",
+        "title": "Digital Engineering Consultant",
+        "at": "2026-12-18T15:47:40.973Z"
+      },
+      {
+        "firm": "innovation-bay",
+        "url": "https://apply.mottmac.com/job/Brisbane-Client-Director-Water-QLD-QLD/1380515857/",
+        "title": "Client Director Water QLD",
+        "at": "2026-12-18T15:47:40.973Z"
+      },
+      {
+        "firm": "innovation-bay",
+        "url": "https://apply.mottmac.com/job/Adelaide-Digital-Delivery-Lead-SA/1380515057/",
+        "title": "Digital Delivery Lead",
+        "at": "2026-12-18T15:47:40.973Z"
       }
     ],
     "first_seen_at": "2026-12-05T02:58:26.306Z",
-    "last_seen_at": "2026-12-05T02:58:26.306Z",
+    "last_seen_at": "2026-12-18T15:47:40.973Z",
     "note": "Named by Innovation Bay's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   },
   {
@@ -7697,6 +7715,46 @@
     ],
     "first_seen_at": "2026-12-17T15:46:19.759Z",
     "last_seen_at": "2026-12-17T15:46:19.759Z",
+    "note": "Named by a venture firm's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
+  },
+  {
+    "id": "lead-aquila",
+    "kind": "unknown_company",
+    "name": "Aquila",
+    "status": "needs_review",
+    "seen_on": [
+      {
+        "firm": "blackbird",
+        "url": "https://aquila.au.teamtailor.com/jobs/3266-bizops-associate",
+        "title": "BizOps AssociateHelp build Aquila’s operations function, solving the challenges behind wireless power - from export compliance and field demos to smarter testin",
+        "at": "2026-12-18T15:42:59.778Z"
+      }
+    ],
+    "first_seen_at": "2026-12-18T15:42:59.778Z",
+    "last_seen_at": "2026-12-18T15:42:59.778Z",
+    "note": "Named by a venture firm's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
+  },
+  {
+    "id": "lead-eonlabs-ai",
+    "kind": "unknown_company",
+    "name": "EonLabs.AI",
+    "status": "needs_review",
+    "seen_on": [
+      {
+        "firm": "antler",
+        "url": "https://jobs.lever.co/envato-2/bc6702e2-23f0-46ac-a10d-bdc77afc2197",
+        "title": "Creator Marketing Lead",
+        "at": "2026-12-18T15:43:25.403Z"
+      },
+      {
+        "firm": "antler",
+        "url": "https://jobs.lever.co/envato-2/d0ca3677-a1cd-42cd-a6f8-829450e4f22f",
+        "title": "Content Creator",
+        "at": "2026-12-18T15:43:25.403Z"
+      }
+    ],
+    "first_seen_at": "2026-12-18T15:43:25.403Z",
+    "last_seen_at": "2026-12-18T15:43:25.403Z",
     "note": "Named by a venture firm's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   }
 ]
