@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "last_run_at": "2026-12-19T14:56:51.526Z",
-  "last_success_at": "2026-12-19T14:56:56.357Z",
-  "last_scheduled_success_at": "2026-12-19T14:56:56.357Z",
+  "last_run_at": "2026-12-19T23:49:33.301Z",
+  "last_success_at": "2026-12-19T23:49:38.447Z",
+  "last_scheduled_success_at": "2026-12-19T23:49:38.447Z",
   "last_run": {
-    "at": "2026-12-19T14:56:51.526Z",
+    "at": "2026-12-19T23:49:33.301Z",
     "sources_read": 10,
     "sources_ok": 10,
     "sources_failed": 0,
@@ -16,12 +16,12 @@
   },
   "sources": {
     "startup-daily": {
-      "last_checked_at": "2026-12-19T14:56:55.593Z",
+      "last_checked_at": "2026-12-19T23:49:37.683Z",
       "attempts": 1,
       "last_status": "not_modified",
       "last_error": null,
       "consecutive_failures": 0,
-      "last_success_at": "2026-12-19T14:56:55.593Z",
+      "last_success_at": "2026-12-19T23:49:37.683Z",
       "etag": null,
       "last_modified": "Fri, 18 Dec 2026 04:28:50 GMT",
       "newest_item_at": "2026-12-18T04:27:13.000Z",
@@ -33,12 +33,12 @@
       }
     },
     "smartcompany-startupsmart": {
-      "last_checked_at": "2026-12-19T14:56:55.593Z",
+      "last_checked_at": "2026-12-19T23:49:37.683Z",
       "attempts": 1,
       "last_status": "not_modified",
       "last_error": null,
       "consecutive_failures": 0,
-      "last_success_at": "2026-12-19T14:56:55.593Z",
+      "last_success_at": "2026-12-19T23:49:37.683Z",
       "etag": "W/\"5ce1d4abfc5a657fb0874978b75c8a2b\"",
       "last_modified": "Fri, 18 Dec 2026 04:47:49 GMT",
       "newest_item_at": "2026-12-18T00:46:30.000Z",
@@ -50,12 +50,12 @@
       }
     },
     "smartcompany": {
-      "last_checked_at": "2026-12-19T14:56:55.593Z",
+      "last_checked_at": "2026-12-19T23:49:37.683Z",
       "attempts": 1,
       "last_status": "not_modified",
       "last_error": null,
       "consecutive_failures": 0,
-      "last_success_at": "2026-12-19T14:56:55.593Z",
+      "last_success_at": "2026-12-19T23:49:37.683Z",
       "etag": "W/\"5ce1d4abfc5a657fb0874978b75c8a2b\"",
       "last_modified": "Fri, 18 Dec 2026 04:47:49 GMT",
       "newest_item_at": "2026-12-18T04:47:41.000Z",
@@ -83,12 +83,12 @@
       }
     },
     "business-news-australia": {
-      "last_checked_at": "2026-12-19T14:56:55.593Z",
+      "last_checked_at": "2026-12-19T23:49:37.683Z",
       "attempts": 1,
       "last_status": "ok",
       "last_error": null,
       "consecutive_failures": 0,
-      "last_success_at": "2026-12-19T14:56:55.593Z",
+      "last_success_at": "2026-12-19T23:49:37.683Z",
       "etag": null,
       "last_modified": null,
       "newest_item_at": "2026-12-18T06:05:00.000Z",
@@ -102,12 +102,12 @@
       }
     },
     "startup-news-wa": {
-      "last_checked_at": "2026-12-19T14:56:56.341Z",
+      "last_checked_at": "2026-12-19T23:49:38.435Z",
       "attempts": 1,
       "last_status": "not_modified",
       "last_error": null,
       "consecutive_failures": 0,
-      "last_success_at": "2026-12-19T14:56:56.341Z",
+      "last_success_at": "2026-12-19T23:49:38.435Z",
       "etag": "\"44ba3e634064858b676e1225e0c4f52c\"",
       "last_modified": "Wed, 04 Nov 2026 01:31:04 GMT",
       "newest_item_at": "2026-11-04T01:31:00.000Z",
@@ -119,31 +119,29 @@
       }
     },
     "capital-brief": {
-      "last_checked_at": "2026-12-19T14:56:56.341Z",
-      "attempts": 1,
-      "last_status": "ok",
-      "last_error": null,
-      "consecutive_failures": 0,
-      "last_success_at": "2026-12-19T14:56:56.341Z",
-      "etag": "W/\"b571fc00244e99353d4d9d914f569f09\"",
-      "last_modified": null,
-      "newest_item_at": "2026-12-18T22:19:15.000Z",
-      "last_counts": {
-        "items": 19,
-        "accepted": 1,
-        "new": 0,
-        "rejected": {
-          "irrelevant": 18
-        }
-      }
-    },
-    "innovation-bay": {
-      "last_checked_at": "2026-12-19T14:56:56.345Z",
+      "last_checked_at": "2026-12-19T23:49:38.435Z",
       "attempts": 1,
       "last_status": "not_modified",
       "last_error": null,
       "consecutive_failures": 0,
-      "last_success_at": "2026-12-19T14:56:56.345Z",
+      "last_success_at": "2026-12-19T23:49:38.435Z",
+      "etag": "\"b571fc00244e99353d4d9d914f569f09\"",
+      "last_modified": null,
+      "newest_item_at": "2026-12-18T22:19:15.000Z",
+      "last_counts": {
+        "items": 0,
+        "accepted": 0,
+        "new": 0,
+        "rejected": {}
+      }
+    },
+    "innovation-bay": {
+      "last_checked_at": "2026-12-19T23:49:38.435Z",
+      "attempts": 1,
+      "last_status": "not_modified",
+      "last_error": null,
+      "consecutive_failures": 0,
+      "last_success_at": "2026-12-19T23:49:38.435Z",
       "etag": "\"3d51d42308613ad74e526c9dd6d03df4\"",
       "last_modified": "Tue, 15 Dec 2026 22:33:38 GMT",
       "newest_item_at": "2026-12-09T04:46:55.000Z",
@@ -155,12 +153,12 @@
       }
     },
     "antler-insights": {
-      "last_checked_at": "2026-12-19T14:56:56.345Z",
+      "last_checked_at": "2026-12-19T23:49:38.435Z",
       "attempts": 1,
       "last_status": "not_modified",
       "last_error": null,
       "consecutive_failures": 0,
-      "last_success_at": "2026-12-19T14:56:56.345Z",
+      "last_success_at": "2026-12-19T23:49:38.435Z",
       "etag": "\"172161852561a3c47ec913af9971909f\"",
       "last_modified": null,
       "newest_item_at": "2026-12-17T09:00:00.000Z",
@@ -172,12 +170,12 @@
       }
     },
     "black-nova": {
-      "last_checked_at": "2026-12-19T14:56:56.345Z",
+      "last_checked_at": "2026-12-19T23:49:38.435Z",
       "attempts": 1,
       "last_status": "not_modified",
       "last_error": null,
       "consecutive_failures": 0,
-      "last_success_at": "2026-12-19T14:56:56.345Z",
+      "last_success_at": "2026-12-19T23:49:38.435Z",
       "etag": "\"880deeb66bdc2da709131fca048ce296\"",
       "last_modified": "Fri, 26 Jun 2026 06:17:24 GMT",
       "newest_item_at": "2020-08-18T04:55:32.000Z",
@@ -189,12 +187,12 @@
       }
     },
     "tech-council-of-australia": {
-      "last_checked_at": "2026-12-19T14:56:56.345Z",
+      "last_checked_at": "2026-12-19T23:49:38.435Z",
       "attempts": 1,
       "last_status": "not_modified",
       "last_error": null,
       "consecutive_failures": 0,
-      "last_success_at": "2026-12-19T14:56:56.345Z",
+      "last_success_at": "2026-12-19T23:49:38.435Z",
       "etag": "\"726db77bafba37de38ca66bc2556f78b\"",
       "last_modified": "Fri, 18 Dec 2026 05:58:13 GMT",
       "newest_item_at": "2026-11-18T02:12:59.000Z",
