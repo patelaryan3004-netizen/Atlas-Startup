@@ -287,11 +287,6 @@
     "sighted": [
       {
         "firm": "square-peg",
-        "url": "https://boards.greenhouse.io/bugcrowd/jobs/8439479",
-        "title": "Technical Solutions Engineer"
-      },
-      {
-        "firm": "square-peg",
         "url": "https://boards.greenhouse.io/bugcrowd/jobs/8444074",
         "title": "Director, Business Systems"
       },
@@ -299,6 +294,21 @@
         "firm": "square-peg",
         "url": "https://boards.greenhouse.io/bugcrowd/jobs/8444175",
         "title": "Technical Delivery Manager"
+      },
+      {
+        "firm": "square-peg",
+        "url": "https://boards.greenhouse.io/bugcrowd/jobs/8225985",
+        "title": "Staff Software Engineer"
+      },
+      {
+        "firm": "square-peg",
+        "url": "https://boards.greenhouse.io/bugcrowd/jobs/8226006",
+        "title": "Software Engineer III"
+      },
+      {
+        "firm": "square-peg",
+        "url": "https://boards.greenhouse.io/bugcrowd/jobs/8210245",
+        "title": "Software Engineer III"
       }
     ],
     "checked_at": "2026-12-13T01:13:26.031Z"
@@ -1324,7 +1334,7 @@
     "board_url": "https://apply.workable.com/zoomo/",
     "status": "review",
     "basis": "Named by AirTree Ventures's job board (Data & Analytics Engineer links to workable board \"zoomo\"). Not yet confirmed from Zoomo's own careers page, so it is never read.",
-    "note": "2026-12-12: The employer's own feed (15 listed) does not list the job the venture board showed (\"Head of Operations\"): it may have closed.",
+    "note": "2026-12-19: The employer's own feed (12 listed) does not list the job the venture board showed (\"Head of Operations\"): it may have closed.",
     "added_at": "2026-11-19T14:16:59.595Z",
     "sighted": [
       {
@@ -1353,6 +1363,6 @@
         "title": "Finance Operations Associate"
       }
     ],
-    "checked_at": "2026-12-12T02:29:03.490Z"
+    "checked_at": "2026-12-19T15:02:39.967Z"
   }
 ]

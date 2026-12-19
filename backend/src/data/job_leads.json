@@ -478,7 +478,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-12-05T18:00:09.128Z",
+    "last_seen_at": "2026-12-19T15:02:13.494Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://tractorventures.com",
@@ -488,7 +488,7 @@
         "Carlton North VIC 3054, Australia",
         "Melbourne, VIC, Australia"
       ],
-      "employees": 33,
+      "employees": 31,
       "founded": "2020",
       "stage": "pre_seed",
       "org_type": "private",
@@ -499,7 +499,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/tractor-ventures",
-      "read_at": "2026-12-05T17:55:58.540Z"
+      "read_at": "2026-12-19T14:58:12.725Z"
     }
   },
   {
@@ -3214,7 +3214,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-12-05T18:00:09.128Z",
+    "last_seen_at": "2026-12-19T15:02:13.494Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://startsmallventures.com",
@@ -3233,7 +3233,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/start-small-ventures-2",
-      "read_at": "2026-12-05T17:58:38.945Z"
+      "read_at": "2026-12-19T15:00:42.944Z"
     }
   },
   {
@@ -3829,7 +3829,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-12-05T18:00:09.128Z",
+    "last_seen_at": "2026-12-19T15:02:13.494Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://alberts.co",
@@ -3849,7 +3849,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/alberts-2-3f90ddef-c374-43a9-a2fb-951a2a95350f",
-      "read_at": "2026-12-05T17:58:49.072Z"
+      "read_at": "2026-12-19T15:00:53.440Z"
     }
   },
   {
@@ -3904,7 +3904,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-12-05T18:00:09.128Z",
+    "last_seen_at": "2026-12-19T15:02:13.494Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://shearwater.co",
@@ -3915,7 +3915,7 @@
         "New South Wales, Australia",
         "Australia"
       ],
-      "employees": 10,
+      "employees": 8,
       "founded": "2018",
       "stage": "other",
       "org_type": "private",
@@ -3925,7 +3925,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/shearwater-capital-2",
-      "read_at": "2026-12-05T17:58:58.723Z"
+      "read_at": "2026-12-19T15:01:03.023Z"
     }
   },
   {
@@ -5407,7 +5407,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-12-05T18:00:09.128Z",
+    "last_seen_at": "2026-12-19T15:02:13.494Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://skalata.vc",
@@ -5427,7 +5427,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/skalata-2-a6ed323a-73e7-4ed8-a572-5c031a777df6",
-      "read_at": "2026-12-05T17:59:08.756Z"
+      "read_at": "2026-12-19T15:01:12.976Z"
     }
   },
   {
@@ -5829,17 +5829,17 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-12-05T18:00:09.128Z",
+    "last_seen_at": "2026-12-19T15:02:13.494Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://fundwa.com.au",
       "domain": "fundwa.com.au",
-      "description": "We invest in Western Australian innovators with bold ideas and global ambitions. We initially invest up to $1M AUD starting at Seed up to Series-A in Western Australian companies in any industry sector.",
+      "description": "We invest in Western Australian innovators with bold ideas and global ambitions. We initially invest up to $1M AUD starting at Seed up to Series A in Western Australian companies in any industry sector.",
       "locations": [
         "Perth, WA, Australia"
       ],
       "employees": 11,
-      "founded": "2023",
+      "founded": "2022",
       "stage": "other",
       "org_type": "private",
       "industries": [
@@ -5847,7 +5847,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/fundwa-2-90c913af-decf-4d5a-9497-8476d62154a6",
-      "read_at": "2026-12-05T17:59:21.480Z"
+      "read_at": "2026-12-19T15:01:22.989Z"
     }
   },
   {
@@ -6754,10 +6754,10 @@
       "industries": [],
       "active_jobs": null,
       "source_url": "https://www.blackbird.vc/portfolio/atopile",
-      "read_at": "2026-11-21T06:32:31.846Z",
+      "read_at": "2026-12-19T15:02:39.048Z",
       "origin": "portfolio",
       "australian": "unknown",
-      "startup": "likely"
+      "startup": "unknown"
     }
   },
   {
@@ -6788,10 +6788,10 @@
       "industries": [],
       "active_jobs": null,
       "source_url": "https://www.blackbird.vc/portfolio/morgan",
-      "read_at": "2026-11-21T06:32:31.846Z",
+      "read_at": "2026-12-19T15:02:39.048Z",
       "origin": "portfolio",
-      "australian": "unknown",
-      "startup": "likely"
+      "australian": "yes",
+      "startup": "unknown"
     }
   },
   {
@@ -6822,10 +6822,10 @@
       "industries": [],
       "active_jobs": null,
       "source_url": "https://www.blackbird.vc/portfolio/sterling",
-      "read_at": "2026-11-21T06:32:31.846Z",
+      "read_at": "2026-12-19T15:02:39.048Z",
       "origin": "portfolio",
       "australian": "unknown",
-      "startup": "likely"
+      "startup": "unknown"
     }
   },
   {
@@ -6856,10 +6856,10 @@
       "industries": [],
       "active_jobs": null,
       "source_url": "https://www.blackbird.vc/portfolio/tilt",
-      "read_at": "2026-11-21T06:32:31.846Z",
+      "read_at": "2026-12-19T15:02:39.048Z",
       "origin": "portfolio",
       "australian": "unknown",
-      "startup": "likely"
+      "startup": "unknown"
     }
   },
   {
@@ -6890,10 +6890,10 @@
       "industries": [],
       "active_jobs": null,
       "source_url": "https://www.squarepeg.vc/portfolio/everful",
-      "read_at": "2026-11-21T06:33:15.004Z",
+      "read_at": "2026-12-19T15:02:39.048Z",
       "origin": "portfolio",
       "australian": "unknown",
-      "startup": "yes"
+      "startup": "likely"
     }
   },
   {
@@ -6960,10 +6960,10 @@
       "industries": [],
       "active_jobs": null,
       "source_url": "https://www.investible.com/company/helsing",
-      "read_at": "2026-11-21T06:33:49.131Z",
+      "read_at": "2026-12-19T15:02:39.048Z",
       "origin": "portfolio",
       "australian": "unknown",
-      "startup": "likely"
+      "startup": "unknown"
     }
   },
   {
@@ -6994,10 +6994,10 @@
       "industries": [],
       "active_jobs": null,
       "source_url": "https://www.investible.com/company/kinsyn",
-      "read_at": "2026-11-21T06:33:49.131Z",
+      "read_at": "2026-12-19T15:02:39.048Z",
       "origin": "portfolio",
       "australian": "unknown",
-      "startup": "likely"
+      "startup": "unknown"
     }
   },
   {
