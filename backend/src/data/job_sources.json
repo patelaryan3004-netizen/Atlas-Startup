@@ -282,7 +282,7 @@
     "board_url": "https://boards.greenhouse.io/bugcrowd",
     "status": "review",
     "basis": "Named by Square Peg's job board (Technical Solutions Engineer links to greenhouse board \"bugcrowd\"). Not yet confirmed from Bugcrowd's own careers page or through its own feed, so it is not read.",
-    "note": "2026-12-13: The employer's own feed (13 listed) does not list the job the venture board showed (\"Technical Solutions Engineer\"): it may have closed.",
+    "note": "2026-12-20: The employer's own feed (15 listed) does not list the job the venture board showed (\"Director, Business Systems\"): it may have closed.",
     "added_at": "2026-12-05T02:52:44.599Z",
     "sighted": [
       {
@@ -311,7 +311,7 @@
         "title": "Software Engineer III"
       }
     ],
-    "checked_at": "2026-12-13T01:13:26.031Z"
+    "checked_at": "2026-12-20T15:20:46.861Z"
   },
   {
     "id": "buildkite-greenhouse-jobs",
@@ -332,7 +332,7 @@
     "board_url": "https://boards.greenhouse.io/buildkite",
     "status": "review",
     "basis": "Named by AirTree Ventures's job board (Social Media Specialist links to greenhouse board \"buildkite\"). Not yet confirmed from Buildkite's own careers page or through its own feed, so it is not read.",
-    "note": "2026-12-13: The employer's own feed (16 listed) does not list the job the venture board showed (\"Social Media Specialist\"): it may have closed.",
+    "note": "2026-12-20: The employer's own feed (18 listed) does not list the job the venture board showed (\"Director of Developer Marketing\"): it may have closed.",
     "added_at": "2026-12-05T17:54:54.080Z",
     "sighted": [
       {
@@ -361,7 +361,7 @@
         "title": "GTM & Sales Development Specialist"
       }
     ],
-    "checked_at": "2026-12-13T01:13:27.478Z"
+    "checked_at": "2026-12-20T15:20:48.361Z"
   },
   {
     "id": "carma-pinpoint-jobs",
@@ -459,7 +459,7 @@
     "board_url": "https://jobs.lever.co/cxnpl",
     "status": "review",
     "basis": "Named by AirTree Ventures's job board (Service Delivery Manager, Lending Operations links to lever board \"cxnpl\"). Not yet confirmed from Constantinople's own careers page or through its own feed, so it is not read.",
-    "note": "2026-12-13: The employer's feed lists the job, but the board's name \"cxnpl\" is not the company's name and not its website's.",
+    "note": "2026-12-20: The employer's feed lists the job, but the board's name \"cxnpl\" is not the company's name and not its website's.",
     "added_at": "2026-11-27T18:53:57.842Z",
     "sighted": [
       {
@@ -478,7 +478,7 @@
         "title": "Senior AI Engineer"
       }
     ],
-    "checked_at": "2026-12-13T01:13:28.407Z"
+    "checked_at": "2026-12-20T15:20:52.916Z"
   },
   {
     "id": "covidence-breezy-jobs",
