@@ -337,11 +337,6 @@
     "sighted": [
       {
         "firm": "airtree",
-        "url": "https://boards.greenhouse.io/buildkite/jobs/5502890008",
-        "title": "Director of Developer Marketing"
-      },
-      {
-        "firm": "airtree",
         "url": "https://boards.greenhouse.io/buildkite/jobs/5502824008",
         "title": "Director of Demand Generation"
       },
@@ -359,6 +354,11 @@
         "firm": "airtree",
         "url": "https://boards.greenhouse.io/buildkite/jobs/5510920008",
         "title": "GTM & Sales Development Specialist"
+      },
+      {
+        "firm": "airtree",
+        "url": "https://boards.greenhouse.io/buildkite/jobs/5516494008",
+        "title": "Content Marketing Manager"
       }
     ],
     "checked_at": "2026-12-20T15:20:48.361Z"

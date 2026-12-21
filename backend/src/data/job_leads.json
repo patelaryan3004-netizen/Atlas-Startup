@@ -359,12 +359,6 @@
     "seen_on": [
       {
         "firm": "innovation-bay",
-        "url": "https://www.airtasker.com/us/careers/job/?jobid=8dbc31ee-7885-4f89-afd7-f8b871dfa8e1",
-        "title": "Data Platform Engineer",
-        "at": "2026-12-10T00:05:37.064Z"
-      },
-      {
-        "firm": "innovation-bay",
         "url": "https://www.airtasker.com/us/careers/job/?jobid=6ef6e83e-fdd7-40ec-bc65-b5ebcebfaa58",
         "title": "People & Programs Partner (9 month contract)",
         "at": "2026-12-10T00:05:37.064Z"
@@ -386,10 +380,16 @@
         "url": "https://jobs.ashbyhq.com/airtasker/e946249c-c982-4061-9c13-91ac88cfceab",
         "title": "Performance Marketing Manager (12 month contract)",
         "at": "2026-12-17T15:52:23.910Z"
+      },
+      {
+        "firm": "innovation-bay",
+        "url": "https://www.airtasker.com/uk/careers/job/?jobid=e946249c-c982-4061-9c13-91ac88cfceab",
+        "title": "Performance Marketing Manager (12 month contract)",
+        "at": "2026-12-21T18:58:58.121Z"
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-12-17T15:52:23.910Z",
+    "last_seen_at": "2026-12-21T18:58:58.121Z",
     "note": "Named by Innovation Bay's job board company list with an Australian place; the directory does not hold it. Approve it to add it, or reject it.",
     "profile": {
       "website": "http://oneflare.com.au",
@@ -2709,7 +2709,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-12-07T22:53:41.414Z",
+    "last_seen_at": "2026-12-21T18:58:58.121Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://coact.vc",
@@ -2718,7 +2718,7 @@
       "locations": [
         "Melbourne, VIC, Australia"
       ],
-      "employees": 10,
+      "employees": 16,
       "founded": "2022",
       "stage": "other",
       "org_type": "private",
@@ -2727,7 +2727,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/coact-capital-2",
-      "read_at": "2026-12-07T22:50:10.524Z"
+      "read_at": "2026-12-21T18:55:47.614Z"
     }
   },
   {
@@ -2744,7 +2744,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-12-07T22:53:41.414Z",
+    "last_seen_at": "2026-12-21T18:58:58.121Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://springcapital.com.au",
@@ -2754,7 +2754,7 @@
         "Sydney NSW, Australia",
         "Sydney, NSW, Australia"
       ],
-      "employees": 11,
+      "employees": 12,
       "founded": "2018",
       "stage": "other",
       "org_type": "private",
@@ -2764,7 +2764,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/spring-capital",
-      "read_at": "2026-12-07T22:50:21.021Z"
+      "read_at": "2026-12-21T18:55:57.604Z"
     }
   },
   {
@@ -2781,7 +2781,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-12-07T22:53:41.414Z",
+    "last_seen_at": "2026-12-21T18:58:58.121Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://salus.vc",
@@ -2791,7 +2791,7 @@
         "Sydney NSW, Australia",
         "Sydney, NSW, Australia"
       ],
-      "employees": 13,
+      "employees": 9,
       "founded": "2022",
       "stage": "other",
       "org_type": "private",
@@ -2801,7 +2801,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/salus-ventures-2",
-      "read_at": "2026-12-07T22:50:32.609Z"
+      "read_at": "2026-12-21T18:56:07.729Z"
     }
   },
   {
@@ -2969,19 +2969,19 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-12-07T22:53:41.414Z",
+    "last_seen_at": "2026-12-21T18:58:58.121Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://melt.ventures",
       "domain": "melt.ventures",
-      "description": "Melt Ventures is a startup that provides financing, experience, and guidance to the manufacturing industry. They invest in high-growth companies in the advanced manufacturing sector.",
+      "description": "Melt Ventures is a startup that provides financing, experience, and guidance to the manufacturing industry. They invest in high-growth companies in the Advanced Manufacturing sector.",
       "locations": [
         "Newcastle West NSW 2302, Australia",
         "Newcastle NSW, Australia",
         "Newcastle, NSW, Australia"
       ],
-      "employees": 5,
-      "founded": "2021",
+      "employees": 6,
+      "founded": "2022",
       "stage": "other",
       "org_type": "private",
       "industries": [
@@ -2989,7 +2989,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/melt-ventures-2",
-      "read_at": "2026-12-07T22:50:40.630Z"
+      "read_at": "2026-12-21T18:56:17.660Z"
     }
   },
   {
@@ -3006,7 +3006,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-12-07T22:53:41.414Z",
+    "last_seen_at": "2026-12-21T18:58:58.121Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://seekinvestments.com",
@@ -3016,7 +3016,7 @@
         "Cremorne VIC 3121, Australia",
         "Melbourne, VIC, Australia"
       ],
-      "employees": 20,
+      "employees": 19,
       "founded": "2021",
       "stage": "other",
       "org_type": "private",
@@ -3031,7 +3031,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/seek-investments-2",
-      "read_at": "2026-12-07T22:50:50.903Z"
+      "read_at": "2026-12-21T18:56:27.599Z"
     }
   },
   {
@@ -3478,7 +3478,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-12-07T22:53:41.414Z",
+    "last_seen_at": "2026-12-21T18:58:58.121Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://significant.vc",
@@ -3488,7 +3488,7 @@
         "Canberra ACT, Australia",
         "Australian Capital Territory, Australia"
       ],
-      "employees": 7,
+      "employees": 8,
       "founded": "2016",
       "stage": "other",
       "org_type": "private",
@@ -3499,7 +3499,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/significant-ventures",
-      "read_at": "2026-12-07T22:51:10.626Z"
+      "read_at": "2026-12-21T18:56:47.909Z"
     }
   },
   {
@@ -3672,7 +3672,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-12-15T06:36:35.987Z",
+    "last_seen_at": "2026-12-21T18:58:58.121Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://mafinancial.com",
@@ -3694,9 +3694,9 @@
         "Lending",
         "Venture Capital"
       ],
-      "active_jobs": 3,
+      "active_jobs": 15,
       "source_url": "https://jobs.innovationbay.com/companies/ma-financial-group",
-      "read_at": "2026-12-07T22:51:20.657Z"
+      "read_at": "2026-12-21T18:56:57.680Z"
     }
   },
   {
@@ -3713,12 +3713,12 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-12-07T22:53:41.414Z",
+    "last_seen_at": "2026-12-21T18:58:58.121Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://sprint.vc",
       "domain": "sprint.vc",
-      "description": "A venture capital firm invests in early-stage technology companies with exceptional founders.",
+      "description": "A venture capital firm investing in early-stage technology companies with exceptional founders.",
       "locations": [
         "Brisbane, Australia",
         "Brisbane, QLD, Australia"
@@ -3738,7 +3738,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/sprint-ventures-2",
-      "read_at": "2026-12-07T22:51:47.472Z"
+      "read_at": "2026-12-21T18:57:18.155Z"
     }
   },
   {
@@ -7643,10 +7643,16 @@
         "url": "https://apply.workable.com/propeller/j/FA48E99B2B",
         "title": "Finance Manager",
         "at": "2026-12-16T19:24:51.029Z"
+      },
+      {
+        "firm": "blackbird",
+        "url": "https://apply.workable.com/propeller/j/02CF7C75BC",
+        "title": "Senior Security Engineer",
+        "at": "2026-12-21T18:52:17.178Z"
       }
     ],
     "first_seen_at": "2026-12-16T19:24:51.029Z",
-    "last_seen_at": "2026-12-16T19:24:51.029Z",
+    "last_seen_at": "2026-12-21T18:52:17.178Z",
     "note": "Named by a venture firm's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   },
   {
