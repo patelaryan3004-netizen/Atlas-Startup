@@ -368,7 +368,8 @@ export function createNetworkRouter({ network, catalog, now = network.now }) {
       const firm = firms.get(id);
       if (firm) return { name: firmName(firm), slug: PUBLIC_INVESTOR.has(firm.verification_status) ? firm.slug : null, published: PUBLIC_INVESTOR.has(firm.verification_status), city: firm.headquarters_city ?? '', sector: 'Venture capital', stage: '', website: firm.website ?? '', logo: firm.logo ?? null, investors: [], kind: 'investor' };
       const rec = recordFor(snap, id);
-      return rec ? { name: rec.name, slug: rec.slug, city: rec.city ?? '', sector: rec.sector ?? '', stage: rec.stage ?? '', website: rec.website ?? '', logo: rec.logo ?? null, investors: Array.isArray(rec.investors) ? rec.investors : [], kind: 'company' } : null;
+      // (the sector is the display sector the directory and the map use, with the label the source gave kept beside it: an older link that names the label still finds the company)
+      return rec ? { name: rec.name, slug: rec.slug, city: rec.city ?? '', sector: rec.sectorGroup ?? rec.sector ?? '', sector_label: rec.sector ?? '', stage: rec.stage ?? '', website: rec.website ?? '', logo: rec.logo ?? null, investors: Array.isArray(rec.investors) ? rec.investors : [], kind: 'company' } : null;
     };
     const sync = network.jobSync();
     const stateOf = new Map(sync.state.map((r) => [r.source_id, r]));

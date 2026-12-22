@@ -162,6 +162,7 @@ export function RoleDetail({ role, now, saved, onToggle, onClose }) {
           <Fact label="Remote from Australia">{role.work.remote_au ? role.work.remote_evidence ? `Yes, the employer says: “${role.work.remote_evidence}”` : 'Yes' : ''}</Fact>
           <Fact label="Working arrangement">{role.work.arrangement ? ARRANGEMENT_LABELS[role.work.arrangement] : ''}</Fact>
           <Fact label="Employment">{role.employment_type ? TYPE_LABELS[role.employment_type] : ''}</Fact>
+          <Fact label="Early-career role">{role.career?.stage ? `${role.career.certainty === 'likely' ? 'Likely: ' : ''}${LEVEL_LABELS[role.career.stage === 'junior' ? 'junior' : role.career.stage]}. ${(role.career.basis ?? []).join('; ').replace(/^./, (c) => c.toUpperCase())}.` : ''}</Fact>
           <Fact label="Level in the title">{role.level ? LEVEL_LABELS[role.level] : ''}</Fact>
           <Fact label="Experience the employer states">{role.experience_level}</Fact>
           <Fact label="Team">{role.team}</Fact>

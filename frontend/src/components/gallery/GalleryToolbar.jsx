@@ -13,7 +13,7 @@ import { useMediaQuery } from '../../hooks/useMediaQuery.js';
 const TYPE_LABEL = { all: 'All types', startups: 'Startups', companies: 'Companies', vcs: 'Investors', spaces: 'Spaces' };
 const NOT_COUNTED = ['search', 'city', 'sector', 'stage', 'onMap']; // (onMap has its own chip)
 
-export default function GalleryToolbar({ filters, onFilterChange, cities, sectors, stages, entity, onEntityChange, filtersOpen, onToggleFilters, filtersRef, onClear }) {
+export default function GalleryToolbar({ filters, onFilterChange, cities, sectors, subsectors = [], stages, entity, onEntityChange, filtersOpen, onToggleFilters, filtersRef, onClear }) {
   const cityOptions = cities.map(({ city, count }) => ({ value: city, count }));
   const sectorOptions = sectors.filter((s) => s && s.value && s.value !== 'Unknown'); // [{ value, count }]: the display sectors that have a company here (sectorOptions.js)
   const stageOptions = stages.filter((s) => s && s !== 'Unknown').map((value) => ({ value })); // the funding stages (the server leaves the others out)
@@ -31,6 +31,7 @@ export default function GalleryToolbar({ filters, onFilterChange, cities, sector
       <div className="gl-selects">
         <CheckMenu label="City" allLabel="All cities" options={cityOptions} value={filters.city} onChange={(city) => onFilterChange({ city })} noun="cities" />
         <CheckMenu label="Sector" allLabel="All sectors" options={sectorOptions} value={filters.sector} onChange={(sector) => onFilterChange({ sector })} noun="sectors" />
+        <CheckMenu label="Subcategory" allLabel="All subcategories" options={subsectors} value={filters.subsector} onChange={(subsector) => onFilterChange({ subsector })} noun="subcategories" />
         <CheckMenu label="Stage" allLabel="All stages" options={stageOptions} value={filters.stage} onChange={(stage) => onFilterChange({ stage })} noun="stages" note="Funding rounds, as the directory lists them: a stage is shown only where one is on file." />
         <label className="gl-type">
           <span className="sr-only">What kind of organisation</span>

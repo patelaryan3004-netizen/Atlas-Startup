@@ -12,7 +12,7 @@ import SearchBar from '../../src/components/SearchBar.jsx';
 import StartupPanel from '../../src/components/explore/StartupPanel.jsx';
 import StartupDetailPanel from '../../src/components/StartupDetailPanel.jsx';
 
-const EMPTY = { search: '', sector: '', city: '', investor: '', stage: '', hiring: '', taskGate: '', events: '', precision: '', state: '', remote: '', tech: '', team: '', cohort: '', fresh: '' };
+const EMPTY = { search: '', sector: '', subsector: '', city: '', investor: '', stage: '', hiring: '', taskGate: '', events: '', precision: '', state: '', remote: '', tech: '', team: '', cohort: '', fresh: '' };
 const COHORTS = [{ id: 'startmate-w26', label: 'Startmate · Winter 2026', accelerator: 'Startmate', cohort: 'Winter 2026', count: 15 }];
 const PROGRAM = { id: 'startmate-w26', accelerator: 'Startmate', cohort: 'Winter 2026', label: 'Startmate · Winter 2026', aliases: ['W26'], source_url: 'https://www.startmate.com/portfolio-companies/acme', verified_at: '2026-10-21T04:43:27.000Z' };
 

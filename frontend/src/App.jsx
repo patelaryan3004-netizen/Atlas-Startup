@@ -26,7 +26,7 @@ import { curatedLists } from './curatedLists.js';
 import { showPeople } from './flags.js';
 import { hiringLabel, roleClosedMessage } from './freshness.js';
 import { PALETTE } from './sectorPalette.js';
-import { useSectorOptions } from './sectorOptions.js';
+import { useSectorOptions, useSubsectorOptions, pruneSubsectors, flattenTree } from './sectorOptions.js';
 import { ATLAS_ZOOM } from './atlas/zoomModes.js';
 import ListBanner from './components/ListBanner.jsx';
 import ActiveFilters, { activeChips } from './components/ActiveFilters.jsx';
@@ -103,8 +103,8 @@ function useWhenIdle() {
 // "startmate-w26") and fresh ("week": new this week) filter by the optional facts a page may give a company.
 // (`onMap` is "only the companies the map shows" (the owner's curated list leaves some off it, and a company that has closed is never on it). The map page asks for it by itself; the list opened
 // from the map carries it in its address, so "View list" is the list of what the map was showing, and its chip takes it off.)
-const EMPTY_FILTERS = { search: '', sector: '', city: '', investor: '', stage: '', hiring: '', taskGate: '', events: '', precision: '', state: '', remote: '', tech: '', team: '', cohort: '', fresh: '', maturity: '', onMap: '' };
-const EMPTY_META = { sectors: [], sectorGroups: [], cities: [], investors: [], stages: [], remotePolicies: [], techStack: [], teamSizes: [], cohorts: [], maturities: [], hasFresh: false };
+const EMPTY_FILTERS = { search: '', sector: '', subsector: '', city: '', investor: '', stage: '', hiring: '', taskGate: '', events: '', precision: '', state: '', remote: '', tech: '', team: '', cohort: '', fresh: '', maturity: '', onMap: '' };
+const EMPTY_META = { sectors: [], sectorGroups: [], sectorTree: [], cities: [], investors: [], stages: [], remotePolicies: [], techStack: [], teamSizes: [], cohorts: [], maturities: [], hasFresh: false };
 const NEWS_VISIBLE_KEY = 'auStartupNewsVisible';
 const SEARCH_DEBOUNCE_MS = 250;
 // The phone's sheet holds a panel at most 58% of the screen tall (explore.css .xs-detail) and no more than 520px: a pin picked on the map is brought clear of
@@ -116,7 +116,7 @@ const SHOWN = ['all', 'startups', 'companies', 'vcs', 'spaces'];
 const ORG_TYPE_OF = { startups: 'startup', companies: 'company', spaces: 'space' };
 // The filters that are about a startup alone (whether it is hiring, its remote policy, how it is placed...): an investor has none of them, so with one on
 // the VCs are left off the map when both are shown, and ignored when only they are.
-const STARTUP_ONLY = ['hiring', 'taskGate', 'events', 'remote', 'tech', 'team', 'cohort', 'fresh', 'investor', 'precision', 'state', 'verified', 'maturity'];
+const STARTUP_ONLY = ['subsector', 'hiring', 'taskGate', 'events', 'remote', 'tech', 'team', 'cohort', 'fresh', 'investor', 'precision', 'state', 'verified', 'maturity'];
 const NO_VCS = { items: [], unplaced: 0, count: 0, ready: false };
 const ALL_AUSTRALIA_ZOOM = 6.5; // zoomed in past this, the map offers the way back to all of Australia even with no city chosen
 
@@ -240,11 +240,14 @@ export default function App() {
   const startsOnMap = (initialView === 'map' && route.kind !== 'list') || route.kind === 'map';
   const [first] = useState(() => ({ meta: peek.meta(), stats: peek.summary({}), summary: peek.summary(applied), pins: startsOnMap ? peek.markers(applied) : null }));
   const [meta, setMeta] = useState(first.meta ?? EMPTY_META);
+  const treeRef = useRef([]); // the sector tree, for the callbacks that prune subcategories when a sector changes
   const [summary, setSummary] = useState(first.summary);
   const [stats, setStats] = useState(first.stats);
   const [mapStats, setMapStats] = useState(() => peek.summary({ onMap: 'yes' })); // the same counts for the companies the map shows only: the map page's city menu says what its map says
   // The sectors every sector menu offers (the map's, Discover's, the filter panel's): the twelve display sectors that have a company for the city and the type chosen. With neither chosen the
   // counts are ones the page already has (the whole directory's, or the map's).
+  treeRef.current = meta.sectorTree ?? [];
+  const subsectorOptions = useSubsectorOptions({ city: filters.city, orgType, onMap: onMapOnly ? 'yes' : '', sector: filters.sector }, meta.sectorTree ?? []);
   const sectorOptions = useSectorOptions({ city: filters.city, orgType, onMap: onMapOnly ? 'yes' : '' }, (onMapOnly ? mapStats?.sectors : meta.sectorGroups) ?? []);
   const [markers, setMarkers] = useState(first.pins?.items ?? []);
   const [areas, setAreas] = useState(first.pins?.areas ?? []);
@@ -457,15 +460,15 @@ export default function App() {
   // The city is not a chip: the toolbar's breadcrumb already says it (and takes it off).
   const chipFilters = { ...filters, city: '' };
   const chipsShown = !activeList && activeChips(chipFilters).length > 0;
-  const chips = chipsShown ? <ActiveFilters filters={chipFilters} cohorts={meta.cohorts} onChange={(next) => setFilters({ ...next, city: filters.city })} onClear={() => setFilters({ ...EMPTY_FILTERS, city: filters.city })} /> : null;
+  const chips = chipsShown ? <ActiveFilters filters={chipFilters} cohorts={meta.cohorts} subsectors={flattenTree(meta.sectorTree)} onChange={(next) => setFilters({ ...next, city: filters.city })} onClear={() => setFilters({ ...EMPTY_FILTERS, city: filters.city })} /> : null;
 
   // The gallery's bar already shows the search, the city, the industry and the stage, and its quick chips the hiring, events and cohort switches: a chip for each of those would say
   // it twice. What is left (a place, an investor, a remote policy ...) has its chip, since nothing else on the page shows it.
-  const BAR_KEYS = ['search', 'city', 'sector', 'stage', 'hiring', 'events', 'cohort'];
+  const BAR_KEYS = ['search', 'city', 'sector', 'subsector', 'stage', 'hiring', 'events', 'cohort'];
   const barValues = () => Object.fromEntries(BAR_KEYS.map((key) => [key, filters[key]]));
   const galleryChipFilters = { ...filters, ...Object.fromEntries(BAR_KEYS.map((key) => [key, ''])) };
   const galleryChips = !activeList && activeChips(galleryChipFilters).length > 0
-    ? <ActiveFilters filters={galleryChipFilters} cohorts={meta.cohorts} onChange={(next) => setFilters({ ...next, ...barValues() })} onClear={() => setFilters({ ...EMPTY_FILTERS, ...barValues() })} />
+    ? <ActiveFilters filters={galleryChipFilters} cohorts={meta.cohorts} subsectors={flattenTree(meta.sectorTree)} onChange={(next) => setFilters({ ...next, ...barValues() })} onClear={() => setFilters({ ...EMPTY_FILTERS, ...barValues() })} />
     : null;
 
   const resultCount = summary?.count ?? 0;
@@ -590,7 +593,12 @@ export default function App() {
     return MAP_CITIES.map((city) => ({ city, count: counts.get(city) ?? null }));
   }, [stats, mapStats]);
 
-  const applyFilters = useCallback((partial) => setFilters((now) => ({ ...now, ...partial })), []);
+  // (Changing the sector takes away the subcategories that no longer belong to one: a subcategory of a sector that is off would otherwise go on narrowing the list unseen.)
+  const applyFilters = useCallback((partial) => setFilters((now) => {
+    const next = { ...now, ...partial };
+    if ('sector' in partial && !('subsector' in partial)) next.subsector = pruneSubsectors(next.subsector, next.sector, treeRef.current);
+    return next;
+  }), []);
   const showAustralia = useCallback(() => {
     setFilters((now) => ({ ...now, city: '' }));
     focusTicket.current += 1;
@@ -889,6 +897,7 @@ export default function App() {
               onFilterChange={applyFilters}
               cities={cityOptions}
               sectors={sectorOptions}
+              subsectors={subsectorOptions}
               stages={meta.stages}
               entity={shown}
               onEntityChange={setShown}
@@ -925,6 +934,7 @@ export default function App() {
             onFilterChange={applyFilters}
             cities={mapCityOptions}
             sectors={sectorOptions}
+            subsectors={subsectorOptions}
             companies={summary?.count}
             vcs={vcOn ? vcRows.length : 0}
             entity={shown}
@@ -969,6 +979,7 @@ export default function App() {
                 filters,
                 onFilterChange: applyFilters,
                 sectors: sectorOptions,
+                subsectors: subsectorOptions,
                 onEntityChange: setShown,
                 filtersOpen,
                 onToggleFilters: () => setFiltersOpen((open) => !open),

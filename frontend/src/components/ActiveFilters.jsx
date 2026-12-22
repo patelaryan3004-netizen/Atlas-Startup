@@ -8,10 +8,11 @@ const HIRING_WORDS = { yes: 'Hiring now', no: 'Not verified as hiring' };
 // is what kind of filter it is (for the screen reader), `text` what it says. The concept filter taskGate is never shown: it is not one.
 // The stages "Seed to Series A" are one chip, since that is what was chosen.
 // `cohorts` is the directory's list of accelerator cohorts ({ id, label }, from the filter options), so a chip says "Startmate · Winter 2026" and not the id.
-export function activeChips(filters, cohorts = []) {
+export function activeChips(filters, cohorts = [], subsectors = []) {
   const chips = [];
   const add = (key, group, values, words = (v) => v) => values.forEach((value) => chips.push({ key, value, group, text: words(value) }));
   add('sector', 'Sector', splitValues(filters.sector));
+  add('subsector', 'Subcategory', splitValues(filters.subsector), (v) => subsectors.find((s) => s.value === v)?.label ?? v);
   add('city', 'City', splitValues(filters.city));
   add('state', 'State', splitValues(filters.state).map((v) => v.toUpperCase()));
   add('precision', 'Place', splitValues(filters.precision).map((v) => v.toUpperCase()), (v) => PRECISION_WORDS[v] ?? v);
@@ -34,14 +35,18 @@ export function activeChips(filters, cohorts = []) {
 // Each chip takes its filter off, and only that value of it.
 export function withoutChip(filters, { key, value }) {
   if (key === 'stage' && value === SEED_TO_SERIES_A) return { ...filters, stage: '' };
-  if (key === 'sector' || key === 'city' || key === 'state' || key === 'precision' || key === 'stage' || key === 'maturity' || key === 'remote' || key === 'tech' || key === 'team' || key === 'cohort') {
+  if (key === 'sector') {
+    const rest = joinValues(splitValues(filters.sector).filter((v) => v.toUpperCase() !== String(value).toUpperCase()));
+    return { ...filters, sector: rest, subsector: rest ? filters.subsector : '' }; // (a sector chip taken off the last sector takes the subcategories with it)
+  }
+  if (key === 'subsector' || key === 'city' || key === 'state' || key === 'precision' || key === 'stage' || key === 'maturity' || key === 'remote' || key === 'tech' || key === 'team' || key === 'cohort') {
     return { ...filters, [key]: joinValues(splitValues(filters[key]).filter((v) => v.toUpperCase() !== String(value).toUpperCase())) };
   }
   return { ...filters, [key]: '' };
 }
 
-export default function ActiveFilters({ filters, cohorts = [], onChange, onClear }) {
-  const chips = activeChips(filters, cohorts);
+export default function ActiveFilters({ filters, cohorts = [], subsectors = [], onChange, onClear }) {
+  const chips = activeChips(filters, cohorts, subsectors);
   if (!chips.length) return null;
   return (
     <ul className="active-filters" aria-label="Filters that are on">

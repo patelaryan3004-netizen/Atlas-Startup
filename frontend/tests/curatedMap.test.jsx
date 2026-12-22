@@ -8,7 +8,7 @@ import { markersUrl, startupPageUrl, summaryUrl } from '../src/apiUrls.js';
 import { readAppRoute, exploreSearch, appUrl } from '../src/appRoute.js';
 
 // The owner's curated list: the map shows only the companies it says (onMap), and can be narrowed to Early or Growth ones (maturity).
-const FILTERS = { search: '', sector: '', city: '', investor: '', stage: '', hiring: '', taskGate: '', events: '', precision: '', state: '', remote: '', tech: '', team: '', cohort: '', fresh: '', maturity: '', onMap: '' };
+const FILTERS = { search: '', sector: '', subsector: '', city: '', investor: '', stage: '', hiring: '', taskGate: '', events: '', precision: '', state: '', remote: '', tech: '', team: '', cohort: '', fresh: '', maturity: '', onMap: '' };
 const MATURITIES = [{ value: 'Early', count: 344 }, { value: 'Growth', count: 58 }, { value: 'Unverified', count: 24 }];
 
 const head = (props = {}) => {

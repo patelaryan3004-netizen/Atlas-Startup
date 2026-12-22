@@ -195,3 +195,39 @@ describe('what the employer states about pay and the company about its round', (
     expect(['Unknown', '', null, 'Acquired', 'Defunct (in liquidation)', 'Unicorn', 'Growth'].map(roundOf)).toEqual(['', '', '', '', '', '', '']);
   });
 });
+
+// ---------- the early-career levels ----------
+import { levelMatches, LEVELS } from '../src/jobsBoard.js';
+import { levelMatches as serverLevelMatches } from '../../backend/src/network/career.js';
+
+describe('the Graduate, Internship and Junior levels', () => {
+  const career = (stage, certainty = 'stated') => (stage ? { stage, certainty, basis: ['because'] } : { stage: null, certainty: null, basis: [] });
+  const roles = [
+    deskRole({ id: 'g', title: 'Graduate Analyst', level: 'graduate', career: career('graduate') }),
+    deskRole({ id: 'i', title: 'Marketing Intern', level: 'intern', career: career('intern') }),
+    deskRole({ id: 'j', title: 'Junior Designer', level: 'junior', career: career('junior') }),
+    deskRole({ id: 'b', title: 'Business Development Representative', level: null, career: career('junior', 'likely') }),
+    deskRole({ id: 's', title: 'Senior Analyst', level: 'senior', career: career(null) }),
+  ];
+  const ids = (level) => filterRoles(roles, { ...EMPTY, level }).map((r) => r.id);
+  it('Graduate is every early-career role, including one whose title names no level', () => {
+    expect(ids('graduate')).toEqual(['g', 'i', 'j', 'b']);
+  });
+  it('Internship is the internships, and Junior is the junior and graduate roles', () => {
+    expect(ids('intern')).toEqual(['i']);
+    expect(ids('junior')).toEqual(['g', 'j', 'b']);
+  });
+  it('Senior still reads the title; a combined filter keeps both', () => {
+    expect(ids('senior')).toEqual(['s']);
+    expect(filterRoles(roles, { ...EMPTY, level: 'graduate', type: 'internship' })).toEqual([]);
+  });
+  it('offers each level with how many roles it holds, in the order of the list', () => {
+    const levels = filterOptions(roles, EMPTY).levels;
+    expect(levels.map((l) => [l.value, l.count])).toEqual([['graduate', 4], ['intern', 1], ['junior', 3], ['senior', 1]]);
+    expect(LEVELS[0]).toBe('graduate');
+  });
+  it('agrees with the server on every role and every level', () => {
+    for (const r of roles) for (const level of ['', ...LEVELS]) expect(levelMatches(r, level), `${r.id} ${level}`).toBe(serverLevelMatches(r, level));
+    for (const level of ['', 'graduate', 'intern', 'junior', 'senior']) expect(levelMatches({ level: 'junior' }, level)).toBe(serverLevelMatches({ level: 'junior' }, level));
+  });
+});

@@ -7,11 +7,14 @@ import { fixture, tempDir, removeTempDirs } from './helpers/catalog.js';
 import { co } from './helpers/locations.js';
 import { INTERNAL_FIELDS } from '../src/models/company.js';
 import { metroOf } from '../src/geo/metro.js';
+import { classify, parentOf } from '../src/models/taxonomy.js';
+import { sectorGroupOf } from '../src/models/sectors.js';
 
 afterEach(removeTempDirs);
 
 // The filter the API had before the catalog, copied from the route it replaced. The catalog is correct if, for
 // any question, it picks the same companies in the same order.
+const groupsOf = (s) => { const c = classify(s); return [...new Set([c.group ?? sectorGroupOf(s.sector), ...c.tags.map(parentOf)].filter(Boolean))]; };
 const matchesAny = (value, param) => (!param ? true : String(param).split(',').includes(value));
 function legacyFilter(startups, query) {
   const { search, sector, city, investor, stage, hiring, taskGate } = query;
@@ -25,7 +28,8 @@ function legacyFilter(startups, query) {
       const suburbMatch = Boolean(s.suburb) && s.suburb.toLowerCase().includes(q);
       if (!nameMatch && !founderMatch && !sectorMatch && !suburbMatch) return false;
     }
-    if (!matchesAny(s.sector, sector)) return false;
+    // a sector asked for is the label the source gave or a display sector the company is found under (its own, or one its other label names: models/taxonomy.js): the other change from the filter the catalog replaced
+    if (!(matchesAny(s.sector, sector) || groupsOf(s).some((g) => matchesAny(g, sector)))) return false;
     // a company is found under its own city and under the big city its postcode puts it in (src/geo/metro.js): the one change from the filter the catalog replaced
     if (!(matchesAny(s.city, city) || matchesAny(metroOf(s), city))) return false;
     if (investor && !s.investors.includes(investor)) return false;
@@ -410,7 +414,7 @@ describe('the yes/no columns are indexed', () => {
     const city = snap.records[5].city;
     for (const q of [{ hiring: 'yes', sector }, { verified: 'no', city }, { taskGate: 'yes', hiring: 'no', sector }, { verified: 'yes', search: 'a' }]) {
       const search = q.search?.toLowerCase();
-      const extra = (r) => (!q.sector || r.sector === q.sector) && (!q.city || r.city === q.city)
+      const extra = (r) => (!q.sector || r.sector === q.sector || groupsOf(r).includes(q.sector)) && (!q.city || r.city === q.city)
         && (!search || r.name.toLowerCase().includes(search) || (r.founders || []).some((f) => f.toLowerCase().includes(search))
           || (Boolean(r.sector) && r.sector !== 'Unknown' && r.sector.toLowerCase().includes(search)) || (Boolean(r.suburb) && r.suburb.toLowerCase().includes(search)));
       expect(ask(q), JSON.stringify(q)).toEqual(brute(q, extra));

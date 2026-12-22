@@ -64,20 +64,9 @@
 .xp-mono .xc-atlas .bm:hover{background:var(--m-chip);}
 .xp-mono .xc-atlas .xt-clear:hover{background:var(--m-chip);}
 
-/* ---------- the illustrated country, in greys ---------- */
+/* ---------- the map under the cities' names ---------- */
 .xp-atlas.xp-mono .xm{background:var(--m-water);}
 .xp-atlas.xp-mono .xm #map.leaflet-container{background:var(--m-water);}
-.xp-atlas.xp-mono .xm #map.leaflet-container::before{background:var(--m-surface);}
-.xp-atlas.xp-mono .atlas-land{fill:var(--m-land);}
-.xp-mono .atlas-hatch-line{stroke:rgb(150 120 60 / .06);}
-.xp-atlas.xp-mono .atlas-coast{stroke:#8fb6a4;}
-.xp-atlas.xp-mono .atlas-border{stroke:rgb(120 96 50 / .28);}
-.xp-atlas.xp-mono .atlas-grid{stroke:rgb(10 10 10 / .08);}
-.xp-atlas.xp-mono :is(.atlas-glow-1,.atlas-glow-2){stroke:rgb(255 255 255 / .28);}
-.xp-atlas.xp-mono :is(.atlas-glow-3,.atlas-glow-4){stroke:rgb(255 255 255 / .5);}
-.xp-mono .atlas-state{color:rgb(10 10 10 / .45);font-family:var(--font-sans);}
-.xp-mono .atlas-sea{color:rgb(10 10 10 / .4);font:500 .6875rem/1 var(--font-sans);letter-spacing:.3em;text-transform:uppercase;}
-.xp-mono .atlas-tick{color:rgb(10 10 10 / .4);}
 .xp-mono .atlas-anchor{background:var(--m-ink);border-color:var(--m-white);box-shadow:0 0 0 4px rgb(10 10 10 / .08);}
 .xp-mono .atlas-chip{border-color:transparent;border-radius:999px;background:var(--m-white);color:var(--m-ink);box-shadow:var(--m-shadow);transition:transform var(--m-ease),background-color var(--m-ease);}
 .xp-mono .atlas-chip:hover{background:var(--m-surface);box-shadow:var(--m-shadow);}
@@ -227,3 +216,10 @@
 
 /* the palette is inside the header, whose layer is under the phone's bottom tabs: while it is open the header goes over them */
 .xp-mono .sh:has(.msp){z-index:1300;}
+
+/* ---------- a phone: Sector and Subcategory share a line, so neither is squeezed ---------- */
+@media (max-width:899px){
+  .xp-mono .mt-row2{flex-wrap:wrap;}
+  .xp-mono .mt-row2 > .xt-menu{flex:1 0 calc(50% - 8px);}
+  .xp-mono .mt-row2 > .mt-type{flex:1 0 120px;}
+}

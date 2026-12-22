@@ -134,7 +134,7 @@ const meta = {
   stages: ['Seed'],
 };
 
-const EMPTY = { search: '', sector: '', city: '', investor: '', stage: '', hiring: '', taskGate: '', events: '', precision: '', state: '', remote: '', tech: '', team: '', cohort: '', fresh: '', maturity: '', onMap: '' };
+const EMPTY = { search: '', sector: '', subsector: '', city: '', investor: '', stage: '', hiring: '', taskGate: '', events: '', precision: '', state: '', remote: '', tech: '', team: '', cohort: '', fresh: '', maturity: '', onMap: '' };
 const card = (name, overrides = {}) => ({
   name, slug: name.toLowerCase().replace(/\s+/g, '-'), sector: 'AI', sectorFull: 'AI', city: 'Sydney', stage: 'Seed', hiring: true, verified: true, ...overrides,
 });
@@ -1879,14 +1879,14 @@ describe('App', () => {
         expect(badge.getByText('The Australian edition')).toBeInTheDocument();
         expect(badge.getByRole('button', { name: 'City: Australia' })).toHaveTextContent('Australia');
         expect(badge.getByText('National overview')).toBeInTheDocument();
-        expect(document.querySelector('.at-over')).not.toHaveClass('at-over-card'); // bare over the sea
+        expect(document.querySelector('.at-over')).toHaveClass('at-over-card'); // on a card over the real map, as in a city
         await pickFromBadge(/Sydney/);
         await waitFor(() => expect(screen.getByTestId('map-view').dataset.scope).toBe('Sydney'));
         badge = await badgeOf();
         await waitFor(() => expect(badge.getByRole('button', { name: 'City: Sydney' })).toHaveTextContent('Sydney'));
         expect(badge.getByText('2 organisations with a pin on the map')).toBeInTheDocument();
         expect(badge.queryByText('National overview')).not.toBeInTheDocument();
-        expect(document.querySelector('.at-over')).toHaveClass('at-over-card'); // a card of the night over the street map
+        expect(document.querySelector('.at-over')).toHaveClass('at-over-card'); // the same card over the street map
         fetchMarkers.mockResolvedValue({ total: 1, count: 1, pinned: 1, items: [pin('zeller', 'Zeller')] });
         await pickFromBadge(/Melbourne/);
         await waitFor(() => expect(screen.getByTestId('map-view').dataset.scope).toBe('Melbourne'));

@@ -3,6 +3,10 @@ import request from 'supertest';
 import { fixture, removeTempDirs } from './helpers/catalog.js';
 import { CARD_FIELDS, MARKER_FIELDS, FUNDING_STAGES } from '../src/catalog/catalog.js';
 import { SECTOR_OPTIONS, sectorGroupOf } from '../src/models/sectors.js';
+import { classify, parentOf } from '../src/models/taxonomy.js';
+
+// The display sectors a company is found under: the one its label (or, with no label, its description) gives, and the sectors of its other tags (models/taxonomy.js).
+const groupsOf = (r) => { const c = classify(r); return [...new Set([c.group ?? sectorGroupOf(r.sector), ...c.tags.map(parentOf)].filter(Boolean))]; };
 import { INTERNAL_FIELDS } from '../src/models/company.js';
 import { metroOf } from '../src/geo/metro.js';
 
@@ -103,7 +107,7 @@ describe('GET /api/startups with no paging parameters is still a page, never the
   it('pages a filter the same way, and says how many match', async () => {
     const f = await fixture(300);
     const res = await request(f.app).get('/api/startups?sector=Fintech&city=Sydney');
-    const expected = f.rows.filter((r) => r.sector === 'Fintech' && (r.city === 'Sydney' || metroOf(r) === 'Sydney')).map((r) => r.id);
+    const expected = f.rows.filter((r) => (r.sector === 'Fintech' || groupsOf(r).includes('Fintech')) && (r.city === 'Sydney' || metroOf(r) === 'Sydney')).map((r) => r.id);
     expect(res.body.count).toBe(expected.length);
     expect(res.body.results.map((r) => r.id)).toEqual(expected.slice(0, 20));
   });
@@ -126,7 +130,9 @@ describe('what the page needs besides a page', () => {
     expect(res.body).toEqual({
       sectors: uniqueSorted(f.rows.map((r) => r.sector)), cities: uniqueSorted(f.rows.map((r) => r.city)),
       // the display sectors that have a company, in the list's order, with how many (models/sectors.js)
-      sectorGroups: SECTOR_OPTIONS.map((value) => ({ value, count: f.rows.filter((r) => sectorGroupOf(r.sector) === value).length })).filter(({ count }) => count > 0),
+      sectorGroups: SECTOR_OPTIONS.map((value) => ({ value, count: f.rows.filter((r) => groupsOf(r).includes(value)).length })).filter(({ count }) => count > 0),
+      // and the tree under them, with a count for each subcategory (taxonomy.test.js checks it)
+      sectorTree: expect.any(Array),
       // the funding rounds some company is at, earliest first: not what became of a company, nor how far along it is
       investors: uniqueSorted(f.rows.flatMap((r) => r.investors)), stages: FUNDING_STAGES.filter((stage) => f.rows.some((r) => r.stage === stage)),
       // the options for the optional facts: none, while no page gives one
