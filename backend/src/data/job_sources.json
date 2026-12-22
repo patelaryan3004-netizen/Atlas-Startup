@@ -337,11 +337,6 @@
     "sighted": [
       {
         "firm": "airtree",
-        "url": "https://boards.greenhouse.io/buildkite/jobs/5502824008",
-        "title": "Director of Demand Generation"
-      },
-      {
-        "firm": "airtree",
         "url": "https://boards.greenhouse.io/buildkite/jobs/5502688008",
         "title": "Customer Marketing Manager"
       },
@@ -359,6 +354,11 @@
         "firm": "airtree",
         "url": "https://boards.greenhouse.io/buildkite/jobs/5516494008",
         "title": "Content Marketing Manager"
+      },
+      {
+        "firm": "airtree",
+        "url": "https://boards.greenhouse.io/buildkite/jobs/5517381008",
+        "title": "Manager, Solutions Architecture"
       }
     ],
     "checked_at": "2026-12-20T15:20:48.361Z"
@@ -501,6 +501,17 @@
     "basis": "The company's own careers page links to this board (sources.json \"culture-amp-greenhouse-jobs\", read 2026-10-13).",
     "note": "",
     "added_at": "2026-11-13T02:27:35.633Z"
+  },
+  {
+    "id": "cuttable-ashby-jobs",
+    "company_id": "cuttable",
+    "provider": "ashby",
+    "token": "cuttable",
+    "board_url": "https://jobs.ashbyhq.com/cuttable",
+    "status": "approved",
+    "basis": "Confirmed through the employer on 2026-12-22: square-peg's job board showed \"Implementation Manager\", the company's own ashby feed lists that same job, and the board's name \"cuttable\" is the company's name.",
+    "note": "",
+    "added_at": "2026-12-22T13:46:03.659Z"
   },
   {
     "id": "deputy-lever-jobs",

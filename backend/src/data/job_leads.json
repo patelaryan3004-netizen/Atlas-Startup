@@ -3286,7 +3286,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-12-08T21:22:17.259Z",
+    "last_seen_at": "2026-12-22T13:46:02.237Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://jelix.vc",
@@ -3297,7 +3297,7 @@
         "Bondi Junction NSW 2022, Australia",
         "Sydney NSW, Australia"
       ],
-      "employees": 12,
+      "employees": 10,
       "founded": "2016",
       "stage": "other",
       "org_type": "private",
@@ -3307,7 +3307,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/jelix-ventures-2",
-      "read_at": "2026-12-08T21:21:10.217Z"
+      "read_at": "2026-12-22T13:44:51.890Z"
     }
   },
   {
@@ -3866,7 +3866,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-12-08T21:22:17.259Z",
+    "last_seen_at": "2026-12-22T13:46:02.237Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://aliumcap.com",
@@ -3875,7 +3875,7 @@
       "locations": [
         "Sydney, NSW, Australia"
       ],
-      "employees": 7,
+      "employees": 6,
       "founded": "2016",
       "stage": "other",
       "org_type": "private",
@@ -3887,7 +3887,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/alium-capital-2",
-      "read_at": "2026-12-08T21:21:25.736Z"
+      "read_at": "2026-12-22T13:45:12.033Z"
     }
   },
   {
@@ -5021,7 +5021,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-12-08T21:22:17.259Z",
+    "last_seen_at": "2026-12-22T13:46:02.237Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://aura.co",
@@ -5032,8 +5032,8 @@
         "Sydney NSW, Australia",
         "Sydney, NSW, Australia"
       ],
-      "employees": 68,
-      "founded": "2009",
+      "employees": 71,
+      "founded": "2008",
       "stage": "other",
       "org_type": "private",
       "industries": [
@@ -5046,9 +5046,9 @@
         "Funding Platform",
         "Venture Capital"
       ],
-      "active_jobs": 1,
+      "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/aura-group-2-da4baa37-928e-4957-9079-2e90b4165749",
-      "read_at": "2026-12-08T21:21:55.435Z"
+      "read_at": "2026-12-22T13:45:41.984Z"
     }
   },
   {
@@ -6614,7 +6614,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-12-08T21:22:17.259Z",
+    "last_seen_at": "2026-12-22T13:46:02.237Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://liquidise.com",
@@ -6625,7 +6625,7 @@
         "Sydney, NSW, Australia"
       ],
       "employees": 9,
-      "founded": "2017",
+      "founded": "2022",
       "stage": "series_unknown",
       "org_type": "private",
       "industries": [
@@ -6640,7 +6640,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/liquidise-2",
-      "read_at": "2026-12-08T21:22:16.882Z"
+      "read_at": "2026-12-22T13:46:01.988Z"
     }
   },
   {
@@ -7134,10 +7134,16 @@
         "url": "https://jobs.ashbyhq.com/halter/47f4c7a6-ed6b-46ff-b183-416c23cd62ae",
         "title": "Enterprise Onboarding Specialist - APAC",
         "at": "2026-12-05T02:52:30.136Z"
+      },
+      {
+        "firm": "blackbird",
+        "url": "https://jobs.ashbyhq.com/halter/a2b0c36e-d113-4946-9049-9dd4f9c9e3f8",
+        "title": "Enterprise Performance Manager (Victoria)",
+        "at": "2026-12-22T13:42:34.760Z"
       }
     ],
     "first_seen_at": "2026-11-25T19:10:22.416Z",
-    "last_seen_at": "2026-12-05T02:52:30.136Z",
+    "last_seen_at": "2026-12-22T13:42:34.760Z",
     "note": "Named by a venture firm's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   },
   {
@@ -7649,10 +7655,16 @@
         "url": "https://apply.workable.com/propeller/j/02CF7C75BC",
         "title": "Senior Security Engineer",
         "at": "2026-12-21T18:52:17.178Z"
+      },
+      {
+        "firm": "blackbird",
+        "url": "https://apply.workable.com/propeller/j/432718FCBE",
+        "title": "Chief of Staff",
+        "at": "2026-12-22T13:42:34.760Z"
       }
     ],
     "first_seen_at": "2026-12-16T19:24:51.029Z",
-    "last_seen_at": "2026-12-21T18:52:17.178Z",
+    "last_seen_at": "2026-12-22T13:42:34.760Z",
     "note": "Named by a venture firm's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   },
   {
@@ -7761,6 +7773,23 @@
     ],
     "first_seen_at": "2026-12-18T15:43:25.403Z",
     "last_seen_at": "2026-12-18T15:43:25.403Z",
+    "note": "Named by a venture firm's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
+  },
+  {
+    "id": "lead-iceberg-quantum",
+    "kind": "unknown_company",
+    "name": "Iceberg Quantum",
+    "status": "needs_review",
+    "seen_on": [
+      {
+        "firm": "blackbird",
+        "url": "https://iceberg-quantum.careers.hibob.com/jobs/03bdba47-4589-431c-bf2e-d1c755d1ed0a/apply",
+        "title": "Office & Operations Coordinator",
+        "at": "2026-12-22T13:42:34.760Z"
+      }
+    ],
+    "first_seen_at": "2026-12-22T13:42:34.760Z",
+    "last_seen_at": "2026-12-22T13:42:34.760Z",
     "note": "Named by a venture firm's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   }
 ]
