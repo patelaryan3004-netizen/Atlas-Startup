@@ -1,6 +1,5 @@
 import { describe, it, expect } from 'vitest';
 import { citiesOfPin, cityBadges, cityBounds, layoutBadges, labelWidth, METRO_AT } from '../src/atlas/cities.js';
-import { LAND, STATE_LINES } from '../src/atlas/geo.js';
 import { NATIONAL_BOUNDS, ATLAS_ZOOM, PINS_ZOOM, TILES_LOAD_ZOOM } from '../src/atlas/zoomModes.js';
 
 // A pin as the server sends it: [slug, name, lat, lng, sector, city, hiring, domain, precision, place, checked, logo, metro].
@@ -120,29 +119,16 @@ describe('keeping the badges apart', () => {
   });
 });
 
-describe('the drawn country', () => {
-  it('has the mainland and Tasmania, and draws only what is in the national view', () => {
-    expect(LAND.length).toBeGreaterThan(5);
-    const [[south, west], [north, east]] = NATIONAL_BOUNDS;
-    for (const ring of LAND) for (const [lat, lng] of ring) {
-      expect(lat).toBeGreaterThanOrEqual(south);
-      expect(lat).toBeLessThanOrEqual(north);
-      expect(lng).toBeGreaterThanOrEqual(west);
-      expect(lng).toBeLessThanOrEqual(east);
-    }
-    const mainland = LAND[0];
-    expect(Math.min(...mainland.map((p) => p[0]))).toBeLessThan(-38);
-    expect(Math.max(...mainland.map((p) => p[0]))).toBeGreaterThan(-11);
-    expect(LAND.some((ring) => ring.some(([lat]) => lat < -43))).toBe(true); // Tasmania
+describe('the map page\'s first view', () => {
+  it('is the real map: the drawn country is gone, and nothing of it is left to load', async () => {
+    const { existsSync, readFileSync } = await import('node:fs');
+    const { resolve } = await import('node:path');
+    const here = (name) => resolve(process.cwd(), 'src', 'atlas', name);
+    expect(existsSync(here('geo.js'))).toBe(false);
+    expect(existsSync(here('australia-land.json'))).toBe(false);
+    expect(readFileSync(here('atlasLayer.js'), 'utf8')).not.toMatch(/atlas-hatch|\bLAND\b|STATE_LINES|GRATICULE|L\.polygon/);
   });
-
-  it('has state borders that run along the lines they follow', () => {
-    expect(STATE_LINES.length).toBeGreaterThanOrEqual(5);
-    const wa = STATE_LINES[0];
-    expect(new Set(wa.map((p) => p[1]))).toEqual(new Set([129])); // WA's eastern border is the 129th meridian
-  });
-
-  it('goes from the drawn country to the street map to the pins in order: tiles load, the drawn country goes, then (at a city\'s scale) the cities\' names give way to the pins', () => {
+  it('goes from the national view to the pins in order: the city names over the street map, then (at a city\'s scale) the names give way to the pins', () => {
     expect(TILES_LOAD_ZOOM).toBeLessThan(ATLAS_ZOOM);
     expect(ATLAS_ZOOM).toBeLessThan(PINS_ZOOM); // there are no clusters between the two: the street map and the names of the cities
   });

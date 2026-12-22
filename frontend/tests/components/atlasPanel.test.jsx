@@ -6,7 +6,7 @@ import AtlasOverlay from '../../src/components/explore/AtlasOverlay.jsx';
 import AllAustralia from '../../src/components/explore/AllAustralia.jsx';
 import CheckMenu from '../../src/components/explore/CheckMenu.jsx';
 
-const FILTERS = { search: '', sector: '', city: '', investor: '', stage: '', hiring: '', taskGate: '', events: '', precision: '', state: '', remote: '', tech: '', team: '', cohort: '', fresh: '', maturity: '', onMap: '' };
+const FILTERS = { search: '', sector: '', subsector: '', city: '', investor: '', stage: '', hiring: '', taskGate: '', events: '', precision: '', state: '', remote: '', tech: '', team: '', cohort: '', fresh: '', maturity: '', onMap: '' };
 const SECTORS = [{ value: 'Fintech', count: 12 }, { value: 'Software & DevTools', count: 26 }];
 const CITIES = [{ city: 'Sydney', count: 347 }, { city: 'Melbourne', count: 176 }, { city: 'Perth', count: 67 }];
 
@@ -173,9 +173,9 @@ describe('what is written over the map', () => {
     expect(document.querySelector('.at-over-line').textContent).toBe('');
   });
 
-  it('is a card of the night over the street map and bare over the sea of the national view', () => {
+  it('is the same card over the map in the national view and in a city: one map, one heading', () => {
     const { container, rerender } = render(<AtlasOverlay filters={FILTERS} onFilterChange={() => {}} cities={cities} national pinned={492} />);
-    expect(container.querySelector('.at-over')).not.toHaveClass('at-over-card');
+    expect(container.querySelector('.at-over')).toHaveClass('at-over-card');
     rerender(<AtlasOverlay filters={{ ...FILTERS, city: 'Perth' }} onFilterChange={() => {}} cities={cities} national={false} pinned={32} />);
     expect(container.querySelector('.at-over')).toHaveClass('at-over-card');
   });

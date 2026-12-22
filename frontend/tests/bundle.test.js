@@ -157,7 +157,8 @@ describe('what each page downloads', () => {
     // The app's shell grew again by the map's results panel (search, counts, the type chips and Search this area): 80.07 kB, so the ceiling is 84 kB.
     // The shell grew a little again by the map's maturity filter and its map-only counts (the owner's curated list): 84.02 kB, so the ceiling is 85 kB.
     // ...and by the map page's shell (the rail's icons, the logo mark, the list's button; the counts and the button themselves are files of their own): 85.31 kB, so 86.
-    expect(Buffer.byteLength(files[biggest])).toBeLessThan(86_000);
+    // ...and by the subcategory filter (the menu's options and the sector tree's helpers, which the filters in the shell need): 87.6 kB, so 89.
+    expect(Buffer.byteLength(files[biggest])).toBeLessThan(89_000);
     expect(sizeOf(called('InvestorsView'))).toBeGreaterThan(0);
   });
 });

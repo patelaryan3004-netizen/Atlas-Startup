@@ -1,10 +1,12 @@
-import { hiringLabel, present } from '../../freshness.js';
+import { hiringLabel, present, isBlank } from '../../freshness.js';
 import { CompanyRow } from '../brand/parts.jsx';
 
 // A startup, and an investor, as the one row both lists beside the map use (the results column on a wide screen, the bottom sheet on a phone). The row
 // says what it is in the words the records give: a startup its sector and city, an investor "Venture capital" and the cities its offices are in.
 export function startupSub(startup, withStage = false) {
-  return present(startup.sectorFull || startup.sector, withStage ? startup.stage : '', startup.city).join(' · ');
+  // (A company the source gave no sector, and whose description names its business, is said by the sector it was placed in: models/taxonomy.js.)
+  const sector = [startup.sectorFull, startup.sector].find((v) => !isBlank(v)) ?? startup.sectorGroup;
+  return present(sector, withStage ? startup.stage : '', startup.city).join(' · ');
 }
 export function vcSub(firm) {
   return ['Venture capital', [...new Set(firm.places)].join(', ')].filter(Boolean).join(' · ');

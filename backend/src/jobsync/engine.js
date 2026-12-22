@@ -33,6 +33,7 @@ function fromPosting(p, source, at, id) {
     source_id: source.id, retrieved_at: at,
     provider: source.provider, external_id: p.external_id, canonical_url: p.canonical_url, first_seen_at: at, last_confirmed_at: at, absent_reads: 0, status_changed_at: at,
     locations: p.labels, workplace_type: p.workplaceType ?? null, team: p.team ?? null, salary: p.salary ?? null, experience_level: p.experience ?? null,
+    signals: p.signals ?? null, // what the description says about who the role is for (signals.js)
   };
 }
 
@@ -46,6 +47,7 @@ function refresh(row, p, source, at) {
     remote: /\bremote\b/i.test(`${p.labels.join(' ')} ${p.workplaceType ?? ''}`) ? true : null, apply_url: p.apply_url,
     source_id: source.id, retrieved_at: at, provider: source.provider, external_id: p.external_id, canonical_url: p.canonical_url,
     last_confirmed_at: at, absent_reads: 0, locations: p.labels, workplace_type: p.workplaceType ?? null, team: p.team ?? null, salary: p.salary ?? null, experience_level: p.experience ?? null,
+    signals: p.signals ?? null,
   });
   if (p.posted_at) row.posted_at = p.posted_at;
   row.first_seen_at = firstSeen;

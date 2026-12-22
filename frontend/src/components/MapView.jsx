@@ -10,7 +10,7 @@ import { createPinIndex, createPlainPinIndex } from '../pinIndex.js';
 import { cardSector, cardPlace } from '../popupText.js';
 import { cityView } from '../cityViews.js';
 import { cityBadges, cityBounds } from '../atlas/cities.js';
-import { ATLAS_ZOOM, PINS_ZOOM, TILES_LOAD_ZOOM, SMALL_ZOOM, NATIONAL_BOUNDS, nationalPadding, cityPadding, CITY_FIT_MAX_ZOOM } from '../atlas/zoomModes.js';
+import { PINS_ZOOM, TILES_LOAD_ZOOM, NATIONAL_BOUNDS, nationalPadding, cityPadding, CITY_FIT_MAX_ZOOM } from '../atlas/zoomModes.js';
 import { paddedWindow, pinPayload, vcTuple, vcMarks, isVc, isVcGroup, clusterSize, CLUSTER_PX, areaLabel, areaMember, labelsVisible, chooseLabels, CLUSTER_MAX_ZOOM, AREA_CHIP_ZOOM } from '../mapPins.js';
 
 // A pin's logo, over the plain initial-letter badge rendered underneath this <img>. It is the company's OWN picture (its `logo` address) when the
@@ -585,7 +585,7 @@ export default function MapView({
       tiles = L.tileLayer(TILE_URL, TILE_OPTIONS);
     }
     tilesRef.current = tiles;
-    if (!atlas) tiles.addTo(map); // (the atlas asks for the street map only once the visitor is near enough to want it: syncMode below)
+    tiles.addTo(map); // (the real map from the first view: the national view is the same map the cities are on, with the cities' names over it)
     const zoomControl = L.control.zoom({ position: 'bottomright' }).addTo(map);
     L.control.attribution({ position: 'bottomright', prefix: false }).addTo(map); // takes the tile layer's credit
     if (mapboxToken) {
@@ -602,7 +602,6 @@ export default function MapView({
     }
     let teardownAtlas = () => {};
     if (atlas) {
-      map.attributionControl.addAttribution('Coastline: Natural Earth');
       // The third button of the zoom stack: all of Australia again.
       const fit = L.DomUtil.create('a', 'atlas-fit', zoomControl.getContainer());
       fit.href = '#';
@@ -611,19 +610,14 @@ export default function MapView({
       fit.title = 'Show all of Australia';
       fit.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/><circle cx="12" cy="12" r="2.2"/></svg>';
       L.DomEvent.on(fit, 'click', (event) => { L.DomEvent.stop(event); latest.current.onShowAustralia?.(); showNational(true); });
-      // What shows at this zoom: the drawn country and its badges, or the clusters and pins on the street map (atlas.css fades one into the other).
+      // What shows at this zoom: the cities' names over the map, or the pins on it (atlas.css fades one into the other).
       const syncMode = () => {
         const z = map.getZoom();
         const el = mapElRef.current;
         if (!el) return;
-        el.classList.toggle('atlas-on', z < ATLAS_ZOOM);
         el.classList.toggle('names-on', z < PINS_ZOOM);
         el.classList.toggle('pins-on', z >= PINS_ZOOM);
-        el.classList.toggle('atlas-small', z < SMALL_ZOOM);
-        map.options.zoomSnap = z >= TILES_LOAD_ZOOM ? 1 : 0.25; // the street map is drawn at whole zoom levels; the country at quarter ones
-        const street = z >= TILES_LOAD_ZOOM;
-        if (street && !map.hasLayer(tiles)) tiles.addTo(map);
-        else if (!street && map.hasLayer(tiles)) tiles.remove();
+        map.options.zoomSnap = z >= TILES_LOAD_ZOOM ? 1 : 0.25; // the street map is drawn at whole zoom levels; the country view may sit between them
       };
       map.on('zoom zoomend', syncMode);
       syncMode();

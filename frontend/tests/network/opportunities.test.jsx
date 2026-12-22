@@ -237,9 +237,9 @@ describe('Opportunities: the hiring desk', () => {
   it('puts the secondary filters behind one Filters button and narrows by them', async () => {
     api.fetchJobBoard.mockResolvedValue(deskBoard([melb('m1', { level: 'senior' }), melb('m2', { level: null, employment_type: 'contract' })]));
     await openDesk();
-    expect(screen.queryByLabelText('Level in the title')).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('Experience level')).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: /Filters/ }));
-    await userEvent.selectOptions(screen.getByLabelText('Level in the title'), 'senior');
+    await userEvent.selectOptions(screen.getByLabelText('Experience level'), 'senior');
     expect(screen.queryByText('Role m2')).not.toBeInTheDocument();
     expect(window.location.search).toContain('level=senior');
     expect(screen.getByRole('button', { name: /Filters\s*1/ })).toBeInTheDocument();

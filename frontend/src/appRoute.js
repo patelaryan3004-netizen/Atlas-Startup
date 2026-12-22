@@ -22,7 +22,7 @@ import { showPeople } from './flags.js';
 const decode = (part) => { try { return decodeURIComponent(part); } catch (e) { return part; } };
 
 // What at / means "the startups" and not Home: any of the filters, the view or what is shown.
-const EXPLORE_KEYS = ['search', 'sector', 'city', 'investor', 'stage', 'maturity', 'hiring', 'taskGate', 'events', 'precision', 'state', 'remote', 'tech', 'team', 'cohort', 'fresh', 'view', 'show', 'selected'];
+const EXPLORE_KEYS = ['search', 'sector', 'subsector', 'city', 'investor', 'stage', 'maturity', 'hiring', 'taskGate', 'events', 'precision', 'state', 'remote', 'tech', 'team', 'cohort', 'fresh', 'view', 'show', 'selected'];
 
 export function readAppRoute({ pathname = window.location.pathname, search = window.location.search } = {}) {
   if (readInvestorsRoute({ pathname, search })) return { kind: 'investors' };

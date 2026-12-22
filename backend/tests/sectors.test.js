@@ -53,31 +53,34 @@ describe('the display sectors', () => {
 
     it('classify every company with a sector, none with "Unknown", and change no record\'s own sector', () => {
       for (const r of snap.records) {
-        if (!r.sector || r.sector === 'Unknown') expect(r.sectorGroup, r.name).toBeNull();
-        else { expect(SECTOR_OPTIONS, r.name).toContain(r.sectorGroup); expect(r.sectorGroup, r.name).toBe(sectorGroupOf(r.sector)); }
+        if (!r.sector || r.sector === 'Unknown') {
+          // no sector from the source: a sector only when the description names the business (taxonomy.js), and the record says it was placed so
+          if (r.sectorGroup) { expect(SECTOR_OPTIONS, r.name).toContain(r.sectorGroup); expect(r.sectorBasis, r.name).toMatch(/^its description/); }
+          else expect(r.sectorBasis, r.name).toBeNull();
+        } else { expect(SECTOR_OPTIONS, r.name).toContain(r.sectorGroup); expect(r.sectorGroup, r.name).toBe(sectorGroupOf(r.sector)); }
       }
       expect(snap.records.some((r) => r.sector === 'HealthTech')).toBe(true); // the label the source gave is still there
       expect(snap.meta.sectors).toContain('HealthTech');
     });
 
     it('offer twelve sectors and Other, each with companies, in the list\'s order', () => {
-      expect(snap.meta.sectorGroups.map((o) => o.value)).toEqual(SECTOR_OPTIONS.filter((v) => snap.records.some((r) => r.sectorGroup === v)));
+      expect(snap.meta.sectorGroups.map((o) => o.value)).toEqual(SECTOR_OPTIONS.filter((v) => snap.records.some((r) => r.sectorGroups.includes(v))));
       expect(snap.meta.sectorGroups.map((o) => o.value).slice(0, 12)).toEqual(SECTOR_GROUPS);
       for (const { count } of snap.meta.sectorGroups) expect(count).toBeGreaterThan(0);
     });
 
     it('filter by a display sector (the group) and still by the label an older link names', () => {
       const count = (f) => select(snap, readFilters(f)).length;
-      const health = snap.records.filter((r) => r.sectorGroup === 'Health & Biotech').length;
+      const health = snap.records.filter((r) => r.sectorGroups.includes('Health & Biotech')).length;
       expect(count({ sector: 'Health & Biotech' })).toBe(health);
       // the older address names the source's own label: it means that label, as it always did
       expect(count({ sector: 'HealthTech' })).toBe(snap.records.filter((r) => r.sector === 'HealthTech').length);
       expect(count({ sector: 'HealthTech' })).toBeLessThan(health);
       expect(count({ sector: 'Healthtech' })).toBe(snap.records.filter((r) => r.sector === 'Healthtech').length);
       // several at once, either kind, once each
-      expect(count({ sector: 'HealthTech,Fintech' })).toBe(new Set(snap.records.map((r, i) => (r.sector === 'HealthTech' || r.sectorGroup === 'Fintech' ? i : -1)).filter((i) => i >= 0)).size);
+      expect(count({ sector: 'HealthTech,Fintech' })).toBe(new Set(snap.records.map((r, i) => (r.sector === 'HealthTech' || r.sectorGroups.includes('Fintech') ? i : -1)).filter((i) => i >= 0)).size);
       // the name is both a source's label and a display sector ("Fintech"): it means the display sector, which holds that label's companies and more
-      expect(count({ sector: 'Fintech' })).toBe(snap.records.filter((r) => r.sectorGroup === 'Fintech').length);
+      expect(count({ sector: 'Fintech' })).toBe(snap.records.filter((r) => r.sectorGroups.includes('Fintech')).length);
       expect(count({ sector: 'Fintech' })).toBeGreaterThan(snap.records.filter((r) => r.sector === 'Fintech').length);
       expect(count({ sector: 'No such sector' })).toBe(0);
     });
@@ -87,11 +90,12 @@ describe('the display sectors', () => {
       const out = facets(snap, matched, ['sectorGroup']).sectorGroup;
       expect(out.values.map((v) => v.value)).toEqual(SECTOR_OPTIONS.filter((v) => out.values.some((o) => o.value === v))); // the list's order, not the biggest first
       for (const { value, count } of out.values) expect(select(snap, readFilters({ city: 'Melbourne', onMap: 'yes', sector: value })).length, value).toBe(count);
-      expect(out.values.reduce((n, v) => n + v.count, 0)).toBeLessThanOrEqual(matched.length);
+      // (a company with two sides is counted under both: the counts add up to the sectors the matches are found under)
+      expect(out.values.reduce((n, v) => n + v.count, 0)).toBe(Array.from(matched, (i) => snap.records[i].sectorGroups.length).reduce((n, k) => n + k, 0));
       // the same numbers are in the summary the page already asks for
       expect(summary(snap, matched).sectors).toEqual(out.values);
       // the sector chosen is not part of the question: with Fintech chosen the menu still offers the others
-      expect(summary(snap, select(snap, readFilters({ city: 'Melbourne', onMap: 'yes', sector: 'Fintech' }))).sectors.map((o) => o.value)).toEqual(['Fintech']);
+      expect(summary(snap, select(snap, readFilters({ city: 'Melbourne', onMap: 'yes', sector: 'Fintech' }))).sectors.map((o) => o.value)).toContain('Fintech'); // (and a sector a company is also tagged with)
       expect(FACETS).toContain('sectorGroup');
       // organisations of another type have their own sectors: the menu follows the type
       const spaces = summary(snap, select(snap, readFilters({ orgType: 'space' }))).sectors.map((o) => o.value);

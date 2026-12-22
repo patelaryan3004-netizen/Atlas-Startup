@@ -19,7 +19,7 @@ export function countText({ companies, vcs, entity }) {
 // Australia) and the search; then the sector, the type of organisation, "More filters" (the stage and the rest) and "View list". A city picked here is the `city` filter, so the
 // map, the count and the list on Discover agree.
 export default function MapToolbar({
-  filters, onFilterChange, cities, sectors, companies, vcs, entity, onEntityChange, filtersOpen, onToggleFilters, filtersRef, listHref, onList,
+  filters, onFilterChange, cities, sectors, subsectors = [], companies, vcs, entity, onEntityChange, filtersOpen, onToggleFilters, filtersRef, listHref, onList,
 }) {
   const selectedCities = splitValues(filters.city);
   const activeCount = Object.entries(filters).filter(([key, value]) => value && !['search', 'city', 'sector', 'onMap'].includes(key)).length;
@@ -44,6 +44,7 @@ export default function MapToolbar({
       </label>
       <div className="mt-row2">
         <CheckMenu label="Sector" options={sectorOptions} value={filters.sector} onChange={(sector) => onFilterChange({ sector })} noun="sectors" />
+        <CheckMenu label="Subcategory" options={subsectors} value={filters.subsector} onChange={(subsector) => onFilterChange({ subsector })} noun="subcategories" />
         <label className="mt-type">
           <span className="sr-only">What kind of organisation</span>
           <select aria-label="What kind of organisation" value={entity} onChange={(event) => onEntityChange(event.target.value)}>

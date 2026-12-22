@@ -156,7 +156,9 @@ describe('GET /api/startups', () => {
     const res = await request(app).get('/api/startups?limit=200&sector=Fintech');
     expect(res.status).toBe(200);
     // "Fintech" is the display sector (models/sectors.js): the source labels Fintech, Insurtech, WealthTech and Open banking are in it
-    expect(res.body.results.every((s) => s.sectorGroup === 'Fintech')).toBe(true);
+    // (a company with two sides, labelled for another sector as well, is found here too: its card says which sectors, `sectorGroups`)
+    expect(res.body.results.every((s) => s.sectorGroups.includes('Fintech'))).toBe(true);
+    expect(res.body.results.some((s) => s.sectorGroup === 'Fintech')).toBe(true);
     expect(res.body.results.some((s) => s.sector === 'Fintech')).toBe(true);
     expect(res.body.count).toBeGreaterThan(0);
   });
@@ -229,7 +231,7 @@ describe('GET /api/startups', () => {
   it('combines multiple filters', async () => {
     const res = await request(app).get('/api/startups?limit=200&sector=Fintech&city=Sydney');
     expect(res.status).toBe(200);
-    expect(res.body.results.every((s) => s.sectorGroup === 'Fintech' && (s.city === 'Sydney' || metroOf(startups.find((x) => x.name === s.name)) === 'Sydney'))).toBe(true);
+    expect(res.body.results.every((s) => s.sectorGroups.includes('Fintech') && (s.city === 'Sydney' || metroOf(startups.find((x) => x.name === s.name)) === 'Sydney'))).toBe(true);
     expect(res.body.count).toBeGreaterThan(0);
   });
 

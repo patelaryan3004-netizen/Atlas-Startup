@@ -13,6 +13,10 @@ import { SUPPORTED } from './providers.js';
 import { FetchPolicyError } from '../discovery/http.js';
 import { canonicalUrl } from './canonical.js';
 import { readPlace } from './locations.js';
+import { earlyCareerSignals } from './signals.js';
+
+// What a feed's description says about who the role is for, as a few small facts (signals.js); the text itself is not kept.
+const signalsFrom = (...parts) => earlyCareerSignals(parts.filter((p) => typeof p === 'string').join(' '));
 
 export class SyncError extends Error {
   constructor(code, message, { retryAfterSeconds = null, transient = true } = {}) {
@@ -159,6 +163,7 @@ export const PROVIDERS = {
             external_id: id, title, apply_url: apply, canonical_url: canonicalUrl(apply), labels, workplaceType: text(j.workplaceType),
             employment: text(c.commitment), team: text(c.team ?? c.department), posted_at: postedAt(j.createdAt, now),
             salary: j.salaryRange ? salaryOf({ min: j.salaryRange.min, max: j.salaryRange.max, currency: j.salaryRange.currency, period: j.salaryRange.interval }) : null, experience: null,
+            signals: signalsFrom(j.descriptionPlain, j.additionalPlain, ...(Array.isArray(j.lists) ? j.lists.map((l) => `${l?.text ?? ''} ${l?.content ?? ''}`) : [])),
           });
         }
         if (body.length < PAGE) return { complete: true, ...out };
@@ -188,6 +193,7 @@ export const PROVIDERS = {
         out.postings.push({
           external_id: id, title, apply_url: apply, canonical_url: canonicalUrl(apply), labels: [...new Set(places.filter(Boolean))], workplaceType: j.telecommuting === true ? 'remote' : null,
           employment: text(j.employment_type), team: text(j.department), posted_at: postedAt(j.published_on ?? j.created_at, now),
+          signals: signalsFrom(j.description),
         });
       }
       return { complete: true, ...out };
@@ -218,6 +224,7 @@ export const PROVIDERS = {
         out.postings.push({
           external_id: id, title, apply_url: apply, canonical_url: canonicalUrl(apply), labels: labels.filter(Boolean), workplaceType: text(j.workplaceType, 30),
           employment: kindOf(j.employmentType), team: text(j.team ?? j.department), posted_at: postedAt(j.publishedAt, now), experience: null,
+          signals: signalsFrom(j.descriptionPlain, j.descriptionHtml),
           salary: pay ? salaryOf({ min: pay.minValue, max: pay.maxValue, currency: pay.currencyCode, period: pay.interval, text: j.compensation?.compensationTierSummary }) : null,
         });
       }
@@ -298,6 +305,7 @@ export const PROVIDERS = {
         out.postings.push({
           external_id: id, title, apply_url: apply, canonical_url: canonicalUrl(apply), labels: place ? [place] : [], workplaceType: text(j.workplace_type, 20),
           employment: kindOf(j.employment_type_text), team: text(j.job?.department?.name), posted_at: null, experience: null,
+          signals: signalsFrom(j.description, j.key_responsibilities, j.skills_knowledge_expertise),
           salary: j.compensation_visible === true ? salaryOf({ min: j.compensation_minimum, max: j.compensation_maximum, currency: j.compensation_currency, period: j.compensation_frequency, text: j.compensation }) : null,
         });
       }

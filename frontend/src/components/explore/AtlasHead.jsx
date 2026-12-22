@@ -15,7 +15,7 @@ const SORTS = [['name', 'Sort: name'], ['industry', 'Sort: sector'], ['stage', '
 const TYPE_LABEL = { all: 'All types', startups: 'Startups', companies: 'Companies', vcs: 'Investors', spaces: 'Spaces' };
 
 export default function AtlasHead({
-  filters, onFilterChange, sectors = [], cities = [], entity, onEntityChange, filtersOpen, onToggleFilters, filtersRef, filterCount = 0, listHref, onList,
+  filters, onFilterChange, sectors = [], subsectors = [], cities = [], entity, onEntityChange, filtersOpen, onToggleFilters, filtersRef, filterCount = 0, listHref, onList,
   count, sort = 'name', onSort, children,
 }) {
   const search = useRef(null);
@@ -66,6 +66,7 @@ export default function AtlasHead({
           <ChevronDown size={18} className="at-select-chev" />
         </label>
         <CheckMenu label="Sector" allLabel="All sectors" options={sectorOptions} value={filters.sector} onChange={(sector) => onFilterChange({ sector })} noun="sectors" />
+        <CheckMenu label="Subcategory" allLabel="All subcategories" options={subsectors} value={filters.subsector} onChange={(subsector) => onFilterChange({ subsector })} noun="subcategories" />
         <label className="at-select">
           <span className="at-sr">What kind of organisation</span>
           <select aria-label="What kind of organisation" value={entity} onChange={(event) => onEntityChange(event.target.value)}>

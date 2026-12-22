@@ -28,3 +28,36 @@ export function useSectorOptions({ city = '', orgType = '', onMap = '' } = {}, f
   }, [context, narrowed]);
   return narrowed ? found ?? fallback : fallback;
 }
+
+// ---------- the subcategories under a sector ----------
+// The tree is `meta.sectorTree` ([{ value, count, subs: [{ value, label, count }] }], backend/src/models/taxonomy.js): each sector and the subcategories a company can be found under.
+const splitCsv = (v) => (v ? String(v).split(',').filter(Boolean) : []);
+export const flattenTree = (tree = []) => tree.flatMap((t) => t.subs.map((s) => ({ ...s, parent: t.value })));
+
+// The subcategories still wanted once the sector changes: only those that belong to a sector that is chosen (none when no sector is).
+export function pruneSubsectors(subsector, sector, tree = []) {
+  const chosen = new Set(splitCsv(sector));
+  if (!chosen.size) return '';
+  const parent = new Map(flattenTree(tree).map((s) => [s.value, s.parent]));
+  return splitCsv(subsector).filter((v) => chosen.has(parent.get(v))).join(',');
+}
+
+// What the Subcategory menu offers: the subcategories of the sector(s) chosen, each with how many companies it has (under the city and the type chosen too, like the sector menu), and none
+// at all while no sector is chosen. The tree's own counts are what it shows until a city or a type narrows the question and the server answers.
+export function useSubsectorOptions({ city = '', orgType = '', onMap = '', sector = '' } = {}, tree = []) {
+  const chosen = splitCsv(sector);
+  const fallback = useMemo(() => flattenTree(tree).filter((s) => chosen.includes(s.parent)), [tree, sector]); // eslint-disable-line react-hooks/exhaustive-deps
+  const narrowed = chosen.length > 0 && Boolean(city || orgType || onMap);
+  const key = `${city}|${orgType}|${onMap}|${sector}`;
+  const [found, setFound] = useState(null);
+  useEffect(() => {
+    setFound(null);
+    if (!narrowed) return undefined;
+    const ctrl = new AbortController();
+    fetchSummary({ city, orgType, onMap, sector }, { signal: ctrl.signal })
+      .then((summary) => { if (!ctrl.signal.aborted && Array.isArray(summary?.subsectors)) setFound(summary.subsectors.filter((s) => chosen.includes(s.parent))); })
+      .catch(() => { /* the menu keeps the tree's counts */ });
+    return () => ctrl.abort();
+  }, [key, narrowed]); // eslint-disable-line react-hooks/exhaustive-deps
+  return chosen.length ? found ?? fallback : [];
+}

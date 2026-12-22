@@ -59,6 +59,20 @@ export const isStart = (f) => Object.keys(EMPTY).every((k) => f[k] === EMPTY[k])
 
 // ---------- which roles match ----------
 
+// The level a visitor picked, against a role. Graduate is every early-career role (graduate, junior and intern, stated or likely), Internship the internships, Junior or entry level the junior
+// and graduate roles (about two years of experience at most); mid, senior, lead and head read what the title names. The server decides the career stage (backend/src/network/career.js,
+// where the reasons are written down): this repeats only how a stage is read, and the two are tested to agree.
+const EARLY = ['graduate', 'junior', 'intern'];
+export function levelMatches(role, level) {
+  if (!level) return true;
+  const stage = role.career ? role.career.stage : EARLY.includes(role.level) ? role.level : null;
+  if (level === 'graduate') return EARLY.includes(stage);
+  if (level === 'intern') return stage === 'intern';
+  if (level === 'junior') return stage === 'junior' || stage === 'graduate';
+  return role.level === level;
+}
+export const LEVELS = ['graduate', 'intern', 'junior', 'mid', 'senior', 'lead', 'head'];
+
 export function inPlace(role, place) {
   if (!place) return true;
   if (place === REMOTE_AU) return role.work.remote_au === true;
@@ -73,10 +87,10 @@ export function matches(role, f, ignore = []) {
   const on = (k) => f[k] && !ignore.includes(k);
   if (on('place') && !inPlace(role, f.place)) return false;
   if (on('search')) { const t = text(role); if (!f.search.toLowerCase().split(/\s+/).filter(Boolean).every((w) => t.includes(w))) return false; }
-  if (on('sector') && role.company.sector !== f.sector) return false;
+  if (on('sector') && role.company.sector !== f.sector && role.company.sector_label !== f.sector) return false; // (the display sector, or the label an older link names)
   if (on('stage') && role.company.stage !== f.stage) return false;
   if (on('type') && role.employment_type !== f.type) return false;
-  if (on('level') && role.level !== f.level) return false;
+  if (on('level') && !levelMatches(role, f.level)) return false;
   if (on('arrangement') && !(role.work.arrangement === f.arrangement || (f.arrangement === 'remote' && role.remote === true))) return false;
   if (on('company') && (role.company.slug ?? role.company.name) !== f.company) return false;
   return true;
@@ -136,12 +150,12 @@ export function filterOptions(roles, f) {
   const base = filterRoles(roles, f, ['sector', 'stage', 'type', 'level', 'arrangement']);
   const count = (pick) => { const m = new Map(); for (const r of base) { const v = pick(r); if (v) m.set(v, (m.get(v) ?? 0) + 1); } return [...m].map(([value, n]) => ({ value, count: n })).sort((a, b) => b.count - a.count || String(a.value).localeCompare(String(b.value))); };
   return {
-    sectors: count((r) => r.company.sector), stages: count((r) => r.company.stage), types: count((r) => r.employment_type), levels: count((r) => r.level),
+    sectors: count((r) => r.company.sector), stages: count((r) => r.company.stage), types: count((r) => r.employment_type), levels: LEVELS.map((value) => ({ value, count: base.filter((r) => levelMatches(r, value)).length })).filter((l) => l.count > 0),
     arrangements: count((r) => r.work.arrangement ?? (r.remote === true ? 'remote' : null)),
   };
 }
 export const TYPE_LABELS = { full_time: 'Full-time', part_time: 'Part-time', contract: 'Contract', internship: 'Internship', fixed_term: 'Fixed term' };
-export const LEVEL_LABELS = { intern: 'Intern', graduate: 'Graduate', junior: 'Junior', mid: 'Mid-level', senior: 'Senior', lead: 'Lead or principal', head: 'Head or director' };
+export const LEVEL_LABELS = { graduate: 'Graduate and early career', intern: 'Internship', junior: 'Junior or entry level', mid: 'Mid-level', senior: 'Senior', lead: 'Lead or principal', head: 'Head or director' };
 export const ARRANGEMENT_LABELS = { remote: 'Remote', hybrid: 'Hybrid', on_site: 'On-site' };
 
 // ---------- words ----------

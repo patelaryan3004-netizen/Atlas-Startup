@@ -11,7 +11,7 @@ export default function AtlasOverlay({ filters, onFilterChange, cities, national
     : Number.isFinite(pinned) ? `${pinned.toLocaleString('en-AU')} ${pinned === 1 ? 'organisation' : 'organisations'} with a pin on the map` : '';
   return (
     <>
-      <div className={national ? 'at-over' : 'at-over at-over-card'}>
+      <div className="at-over at-over-card">
         <p className="at-over-kicker">The Australian edition</p>
         <LocationMenu allLabel="All Australia" cities={cities} selected={selected} onSelect={(city) => onFilterChange({ city: nextCity(filters.city, city) })} />
         <p className="at-over-line">{line}</p>

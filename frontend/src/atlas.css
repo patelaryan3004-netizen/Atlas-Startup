@@ -1,7 +1,7 @@
 /* The map page ("Startup atlas"): midnight-navy sea and header, a warm ivory directory panel and drawn land, a restrained gold for what can be pressed, and the coral full
    stop of the wordmark. Everything here is scoped to `.xp-atlas`, the class only the map page's root carries, so no other route changes. The page's structure is
-   explore.css's (xw, xb, xc, xm); this file is the atlas's look, the drawn country (atlasLayer.js) and how it fades into the street map and the pins as the map zooms.
-   Names: at-head the panel's head, at-over the words over the map, atlas-* the drawn country and the city badges. */
+   explore.css's (xw, xb, xc, xm); this file is the atlas's look, the cities' names over the real map (atlasLayer.js) and how they fade into the pins as the map zooms.
+   Names: at-head the panel's head, at-over the words over the map, atlas-* the city badges. */
 
 .xp-atlas,.jd,.xp-gallery{
   --at-navy:#071822;
@@ -111,56 +111,17 @@
 .xc-atlas .empty-state{color:var(--at-ink);}
 .xc-atlas .xc-note{color:var(--at-mute);}
 
-/* ---------- the map: the sea ---------- */
+/* ---------- the map ---------- */
+/* The map page opens on the real street map (the same one the cities are on), with the cities' names over it; zooming in brings the pins. */
 .xp-atlas .xm{background:var(--at-navy);}
-.xp-atlas .xm #map.leaflet-container{background:radial-gradient(ellipse 75% 70% at 52% 58%,#0f3042 0%,#0a2230 48%,#06151f 100%);}
-.xp-atlas .xm #map.leaflet-container .leaflet-tile-pane{transition:opacity .55s var(--ease);}
-.xp-atlas .xm #map.atlas-on .leaflet-tile-pane{opacity:0;}
-/* Under the street map, paper: the page's quiet tiles are half see-through (styles.css .map-quiet-light) and were drawn over white, so over the night sea they would
-   go dark. The paper fades in as the sea fades out. */
-.xp-atlas .xm #map.leaflet-container::before{content:'';position:absolute;inset:0;z-index:0;background:#f7f4ea;opacity:0;pointer-events:none;transition:opacity .55s var(--ease);}
-.xp-atlas .xm #map.leaflet-container:not(.atlas-on)::before{opacity:1;}
+.xp-atlas .xm #map.leaflet-container{background:#e9ecee;}
 
-/* The drawn country, its names and the badges are there while the map is zoomed out, and fade as the street map comes in; the clusters and pins fade in over it.
+/* The cities' names are over the map until the pins come in (PINS_ZOOM), and the pins fade in over them.
    (visibility goes with the fade, so what is not shown is not in the tab order either.) */
-.xp-atlas #map .leaflet-atlas-ground-pane,
-.xp-atlas #map .leaflet-atlas-names-pane,
-.xp-atlas #map .atlas-ticks{opacity:0;visibility:hidden;transition:opacity .55s var(--ease),visibility 0s linear .55s;}
-.xp-atlas #map.atlas-on .leaflet-atlas-ground-pane,
-.xp-atlas #map.atlas-on .leaflet-atlas-names-pane,
-.xp-atlas #map.atlas-on .atlas-ticks{opacity:1;visibility:visible;transition-delay:0s;}
-/* the cities' names stay, over the drawn country and then over the street map, until the pins come in */
 .xp-atlas #map .leaflet-atlas-badges-pane{opacity:0;visibility:hidden;transition:opacity .35s var(--ease),visibility 0s linear .35s;}
 .xp-atlas #map.names-on .leaflet-atlas-badges-pane{opacity:1;visibility:visible;transition-delay:0s;}
 .xp-atlas #map .leaflet-marker-pane{opacity:0;visibility:hidden;transition:opacity .35s var(--ease),visibility 0s linear .35s;}
 .xp-atlas #map.pins-on .leaflet-marker-pane{opacity:1;visibility:visible;transition-delay:0s;}
-.atlas-ticks{position:absolute;inset:0;z-index:450;pointer-events:none;overflow:hidden;}
-
-/* the land */
-.xp-atlas .atlas-land{fill:var(--at-land);fill-opacity:1;stroke:none;}
-.xp-atlas .atlas-hatch{fill:url(#atlas-hatch);fill-opacity:1;stroke:none;}
-.atlas-hatch-line{stroke:rgb(125 95 23 / .2);}
-.xp-atlas .atlas-coast{stroke:#a98a45;stroke-opacity:.95;fill:none;stroke-linejoin:round;}
-.xp-atlas .atlas-border{stroke:rgb(105 82 36 / .5);stroke-width:1;fill:none;}
-.xp-atlas .atlas-grid{stroke:rgb(176 206 224 / .12);stroke-dasharray:1 6;stroke-linecap:round;fill:none;}
-/* the glow round the coast: four wide strokes under the land, each narrower and brighter */
-.xp-atlas .atlas-glow{fill:none;stroke-linejoin:round;}
-.xp-atlas .atlas-glow-1{stroke:rgb(70 138 172 / .06);}
-.xp-atlas .atlas-glow-2{stroke:rgb(86 158 190 / .08);}
-.xp-atlas .atlas-glow-3{stroke:rgb(112 184 212 / .11);}
-.xp-atlas .atlas-glow-4{stroke:rgb(150 208 228 / .2);}
-
-/* the names on it */
-.atlas-name-icon{background:none;border:0;}
-.atlas-state,.atlas-sea{position:absolute;left:0;top:0;white-space:nowrap;pointer-events:none;transform:translate(-50%,-50%);}
-.atlas-state{color:rgb(98 76 30 / .62);font:500 .625rem/1 var(--mono);letter-spacing:.3em;text-transform:uppercase;}
-.atlas-sea{color:rgb(170 204 222 / .55);font:italic 400 1.3rem/1 var(--font-serif);letter-spacing:.02em;}
-.xp-atlas #map.atlas-small .atlas-state{display:none;}
-.atlas-tick{position:absolute;color:rgb(184 212 228 / .6);font:500 .625rem/1 var(--mono);letter-spacing:.12em;}
-.atlas-tick[hidden]{display:none;}
-.atlas-tick-lat{left:12px;top:0;margin-top:-5px;}
-.atlas-tick-lng{bottom:12px;left:0;margin-left:-14px;}
-
 /* the city names: the name alone on ivory, with a small gold anchor on the city itself (no number, no ring) */
 .atlas-badge-icon{background:none;border:0;}
 .atlas-badge{position:absolute;left:0;top:0;width:0;height:0;}
@@ -242,7 +203,6 @@
   .xr.xr-atlas{left:12px;bottom:88px;height:44px;}
   .xp-atlas .leaflet-control-zoom{right:12px;}
   .atlas-chip{height:28px;padding:0 10px;font-size:.75rem;}
-  .atlas-tick{display:none;}
 }
 /* the badge on a phone: the same kicker, city and line in the same type and colours, smaller, at the top left of the map; the compass is left off (the map is under a thumb), and the chips that
    say what is filtered (explore.css .chips-float, also at the top left) sit under the badge */
@@ -259,6 +219,6 @@
   .xp-atlas .xm .chips-float{top:124px;}
 }
 @media (prefers-reduced-motion:reduce){
-  .xp-atlas #map .leaflet-atlas-ground-pane,.xp-atlas #map .leaflet-atlas-names-pane,.xp-atlas #map .leaflet-atlas-badges-pane,.xp-atlas #map .atlas-ticks,
+  .xp-atlas #map .leaflet-atlas-badges-pane,
   .xp-atlas #map .leaflet-marker-pane,.xp-atlas .xm #map.leaflet-container .leaflet-tile-pane,.atlas-chip{transition:none;}
 }

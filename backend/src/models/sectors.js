@@ -30,10 +30,10 @@ const TABLE = {
   'AI & Data': ['AI', 'AI infrastructure', 'Enterprise AI', 'Enterprise AI software', 'Sales AI', 'Vertical AI', 'Industrial AI', 'Maritime AI', 'Computer vision', 'Data', 'Data infrastructure', 'Analytics'],
   'Software & DevTools': [
     'SaaS', 'B2B SaaS', 'DevTools', 'Enterprise', 'Enterprise Software', 'Productivity SaaS', 'Strategy SaaS', 'Engineering SaaS', 'Contact-centre SaaS', 'Video software',
-    'HR Tech', 'HR', 'Workforce', 'Legal tech', 'Legaltech', 'GRC', 'Martech', 'Adtech', 'Research Tech', 'Web3',
+    'HR Tech', 'HR', 'Workforce', 'Legal tech', 'Legaltech', 'GRC', 'Martech', 'Adtech', 'Research Tech',
   ],
   Cybersecurity: ['Cybersecurity'],
-  Fintech: ['Fintech', 'Insurtech', 'WealthTech', 'Open banking'],
+  Fintech: ['Fintech', 'Insurtech', 'WealthTech', 'Open banking', 'Web3'], // (Web3 was under Software: the one company with it is crypto, a financial business: taxonomy.js)
   'Health & Biotech': ['HealthTech', 'Medtech', 'Biotech', 'Telehealth', 'Aged', 'Wearables'],
   'Climate & Energy': ['Energy', 'Climate', 'ClimateTech', 'Climate SaaS', 'ESG SaaS', 'Green ammonia'],
   'Food & Agriculture': ['AgTech', 'Food', 'Alt-protein', 'Cellular agriculture'],

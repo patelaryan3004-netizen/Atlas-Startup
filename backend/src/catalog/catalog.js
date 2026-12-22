@@ -24,6 +24,7 @@ import path from 'node:path';
 import { buildProvenance } from './provenance.js';
 import { toPublic, deriveState, FACT_FIELDS, REMOTE_POLICIES, TEAM_BUCKETS, teamBucketOf, MATURITIES, lifecycleOf } from '../models/company.js';
 import { sectorGroupOf, SECTOR_OPTIONS } from '../models/sectors.js';
+import { classify, subLabel, parentOf, TREE, SUBS } from '../models/taxonomy.js';
 import { valuesEqual } from '../models/evidence.js';
 import { COHORTS, COHORT_IDS, cohortTerms, programOf } from '../models/cohorts.js';
 import { describeLocation, PRECISIONS } from '../models/location.js';
@@ -58,7 +59,7 @@ export const tight = (text) => String(text ?? '').toLowerCase().normalize('NFKD'
 // that no page backs (toPublic).
 // team_size, remote_policy, tech_stack, last_funding_date, last_role_seen_at and cohorts are the optional facts (company.js): present on a card
 // only where a public page backs them. `programs` is the cohorts as a visitor reads them, each with the page that says so (cohorts.js programOf).
-export const CARD_FIELDS = ['name', 'slug', 'sector', 'sectorGroup', 'sectorFull', 'city', 'stage', 'hiring', 'hiringState', 'hiring_checked_at', 'rolesUnverified', 'hiring_source_url', 'website_status', 'verified', 'website', 'blurb', 'taskGate', 'last_verified_at', 'events',
+export const CARD_FIELDS = ['name', 'slug', 'sector', 'sectorGroup', 'sectorGroups', 'subsector', 'sectorFull', 'city', 'stage', 'hiring', 'hiringState', 'hiring_checked_at', 'rolesUnverified', 'hiring_source_url', 'website_status', 'verified', 'website', 'blurb', 'taskGate', 'last_verified_at', 'events',
   'team_size', 'remote_policy', 'tech_stack', 'last_funding_date', 'last_role_seen_at', 'cohorts', 'programs', 'organisation_type', 'cover', 'maturity'];
 // A pin's tuple. The first eight are what it always was; a reader that knows only those still works. precision is how
 // well the place is known (EXACT or SUBURB: only those are pins), place the line that says where, and checked whether
@@ -182,7 +183,15 @@ export function buildSnapshot(raw, version, { lap = () => {}, provenance = new M
   for (const r of records) {
     const found = provenance.get(r.id);
     const { state, checkedAt } = hiringStateOf(r, found, now(), windowMs);
-    r.sectorGroup = sectorGroupOf(r.sector);
+    // The sector tree (models/taxonomy.js): the display sector, the subcategory inside it and every subcategory the company is found under. A record with no sector the source gave is placed
+    // from its description when that names the business; `sectorBasis` says what decided it.
+    const placed = classify(r);
+    r.sectorGroup = placed.group ?? sectorGroupOf(r.sector);
+    r.subsector = placed.sub;
+    r.subsectorLabel = subLabel(placed.sub);
+    r.sectorTags = placed.tags;
+    r.sectorGroups = [...new Set([r.sectorGroup, ...placed.tags.map(parentOf)].filter(Boolean))];
+    r.sectorBasis = placed.basis;
     r.hiring = state === 'hiring';
     r.hiringState = state;
     r.hiring_checked_at = checkedAt;
@@ -274,7 +283,7 @@ export function buildSnapshot(raw, version, { lap = () => {}, provenance = new M
     idx: {
       // a company is found under its own city and under the big city its postcode puts it in (a suburb's company is in the city too)
       // a company is found under the label its source gave and under its display sector (a link written with either keeps working)
-      sector: postings(records, (r) => new Set([r.sector, r.sectorGroup].filter(Boolean))), city: postings(records, (r) => new Set([r.city, metroOf(r)].filter(Boolean))), stage: postings(records, (r) => [r.stage]),
+      sector: postings(records, (r) => new Set([r.sector, ...r.sectorGroups].filter(Boolean))), subsector: postings(records, (r) => new Set(r.sectorTags)), city: postings(records, (r) => new Set([r.city, metroOf(r)].filter(Boolean))), stage: postings(records, (r) => [r.stage]),
       investor: postings(records, (r) => new Set(r.investors || [])),
       remote: postings(records, (r) => (r.remote_policy ? [r.remote_policy] : [])),
       tech: postings(records, (r) => new Set(r.tech_stack ?? [])),
@@ -297,7 +306,10 @@ export function buildSnapshot(raw, version, { lap = () => {}, provenance = new M
     meta: {
       sectors: uniqueSorted(records.map((r) => r.sector)),
       // The display sectors (models/sectors.js) some company has, with how many, in the taxonomy's order: what the sector menus offer when nothing narrows them.
-      sectorGroups: SECTOR_OPTIONS.map((value) => ({ value, count: records.filter((r) => r.sectorGroup === value).length })).filter(({ count }) => count > 0),
+      sectorGroups: SECTOR_OPTIONS.map((value) => ({ value, count: records.filter((r) => r.sectorGroups.includes(value)).length })).filter(({ count }) => count > 0),
+      // The tree under them: each sector with its subcategories and how many companies are found under each (a company with two sides is counted under both).
+      sectorTree: TREE.map(({ parent, subs }) => ({ value: parent, count: records.filter((r) => r.sectorGroups.includes(parent)).length,
+        subs: subs.map((s) => ({ value: s.id, label: s.label, count: records.filter((r) => r.sectorTags.includes(s.id)).length })).filter(({ count }) => count > 0) })).filter(({ count }) => count > 0),
       cities: uniqueSorted(records.map((r) => r.city)),
       investors: uniqueSorted(records.flatMap((r) => r.investors || [])), stages: FUNDING_STAGES.filter((stage) => records.some((r) => r.stage === stage)),
       // The options of the filters for the optional facts, from the data and only the ones some company has: none until a page gives one.
@@ -375,7 +387,7 @@ const str = (v) => (Array.isArray(v) ? v.join(',') : String(v));
 // What was asked for, read from a query string, with the legacy coercions: a value is a string, and an empty one is not a filter.
 export function readFilters(query = {}) {
   const f = {};
-  for (const key of ['search', 'sector', 'city', 'investor', 'stage', 'hiring', 'taskGate', 'verified', 'events', 'precision', 'state', 'remote', 'tech', 'team', 'fresh', 'cohort', 'orgType', 'maturity', 'onMap']) {
+  for (const key of ['search', 'sector', 'subsector', 'city', 'investor', 'stage', 'hiring', 'taskGate', 'verified', 'events', 'precision', 'state', 'remote', 'tech', 'team', 'fresh', 'cohort', 'orgType', 'maturity', 'onMap']) {
     if (query[key]) f[key] = str(query[key]);
   }
   if (query.name) f.names = [].concat(query.name).map(String);
@@ -405,6 +417,7 @@ function union(map, values) {
 function startingPoint(snap, f, precisions, states) {
   const lists = [];
   if (f.sector) lists.push(['sector', union(snap.idx.sector, f.sector.split(','))]);
+  if (f.subsector) lists.push(['subsector', union(snap.idx.subsector, f.subsector.split(','))]);
   if (f.city) lists.push(['city', union(snap.idx.city, f.city.split(','))]);
   if (f.investor) lists.push(['investor', snap.idx.investor.get(f.investor) ?? EMPTY]);
   if (f.stage) lists.push(['stage', union(snap.idx.stage, f.stage.split(','))]);
@@ -448,6 +461,7 @@ export function select(snap, f) {
   const q = f.search ? f.search.toLowerCase().replace(/\n/g, ' ') : null;
   const qt = q && tight(q).length >= TIGHT_MIN ? tight(q) : null;
   const sectors = f.sector ? new Set(f.sector.split(',')) : null;
+  const subsectors = f.subsector ? new Set(f.subsector.split(',')) : null; // a subcategory id (taxonomy.js): a company found under any of them
   const cities = f.city ? new Set(f.city.split(',')) : null;
   const names = f.names ? new Set(f.names) : null;
   const week = f.events === 'week' ? Date.now() : null;
@@ -463,7 +477,8 @@ export function select(snap, f) {
   const keep = (i) => {
     const r = records[i];
     if (q && !snap.search[i].includes(q) && !(qt && snap.nameTight[i].includes(qt))) return false;
-    if (sectors && !sectors.has(r.sector) && !(r.sectorGroup && sectors.has(r.sectorGroup))) return false;
+    if (sectors && !sectors.has(r.sector) && !r.sectorGroups.some((g) => sectors.has(g))) return false;
+    if (subsectors && !r.sectorTags.some((t) => subsectors.has(t))) return false;
     if (cities && !cities.has(r.city) && !cities.has(snap.metros[i])) return false;
     if (precisions && !precisions.has(snap.precisions[i])) return false;
     if (states && !states.has(r.state)) return false;
@@ -518,7 +533,7 @@ export function facets(snap, matched, names, { top = 100 } = {}) {
     const counts = new Map();
     for (const i of matched) {
       const r = snap.records[i];
-      const values = name === 'investor' ? r.investors || [] : [r[name]];
+      const values = name === 'investor' ? r.investors || [] : name === 'sectorGroup' ? r.sectorGroups : [r[name]]; // (a company with two sides is counted under both sectors, as choosing either finds it)
       for (const v of values) if (v) counts.set(v, (counts.get(v) ?? 0) + 1);
     }
     // The display sectors keep the taxonomy's order (the order a menu lists them in), not the biggest first.
@@ -536,6 +551,7 @@ export function summary(snap, matched) {
   const vouched = [];
   const byPrecision = Object.fromEntries(PRECISIONS.map((p) => [p, 0]));
   const bySector = new Map(); // the display sectors of the matches, for a menu that offers only the sectors that have a result
+  const bySub = new Map(); // and the subcategories
   let pinned = 0;
   let hiring = 0;
   let hiringChecked = 0; // roles read earlier, or not by a source we confirm: said with the date, not counted as hiring now
@@ -545,7 +561,8 @@ export function summary(snap, matched) {
   for (const i of matched) {
     const r = snap.records[i];
     byPrecision[snap.precisions[i]] += 1;
-    if (r.sectorGroup) bySector.set(r.sectorGroup, (bySector.get(r.sectorGroup) ?? 0) + 1);
+    for (const g of r.sectorGroups) bySector.set(g, (bySector.get(g) ?? 0) + 1);
+    for (const t of r.sectorTags) bySub.set(t, (bySub.get(t) ?? 0) + 1);
     if (r.verified) pinned += 1;
     if (r.hiring) { hiring += 1; openRoles += r.open_roles ?? 0; }
     if (r.hiringState === 'checked') hiringChecked += 1;
@@ -564,6 +581,7 @@ export function summary(snap, matched) {
   return {
     // pinned: companies with a confirmed location (the list's count); onMap: those drawn as a pin of their own
     sectors: SECTOR_OPTIONS.filter((value) => bySector.has(value)).map((value) => ({ value, count: bySector.get(value) })),
+    subsectors: SUBS.filter((x) => bySub.has(x.id)).map((x) => ({ value: x.id, label: x.label, parent: x.parent, count: bySub.get(x.id) })),
     count: matched.length, pinned, onMap: byPrecision.EXACT + byPrecision.SUBURB, byPrecision, unverified: matched.length - pinned, hiring, hiringChecked, openRoles, taskGated, cities: cities.size, founders: founders.size,
     // The most recent check of any company in the result (null when none was ever checked): the site's "Updated" date.
     lastVerifiedAt: lastVerifiedAt ? new Date(lastVerifiedAt).toISOString() : null,

@@ -1,9 +1,9 @@
 // Where the map page's views change, in map zoom, and where the national view looks. Kept apart from the drawing (atlasLayer.js, geo.js: the coastline is a
 // file of its own) so the map can ask them without carrying the country's outline until the drawing is wanted.
 //
-// Below ATLAS_ZOOM the drawn country shows with its city names and the street map is off. The street map's tiles start to load a little before they show
-// (TILES_LOAD_ZOOM). The city names stay over the street map until the pins come in (PINS_ZOOM, a city's own scale): there are no clusters, no counts and no rings between the
-// two, so what is in between is the street map and the names of the cities, and then a company's own logo.
+// The map page opens on the real street map, the same one the cities are on, with the names of the cities over it. Below ATLAS_ZOOM the view is the national one (its heading says
+// "National overview"); the whole map is drawn whole zoom levels from TILES_LOAD_ZOOM. The city names stay over the street map until the pins come in (PINS_ZOOM, a city's own
+// scale): there are no clusters, no counts and no rings between the two, so what is in between is the street map and the names of the cities, and then a company's own logo.
 export const ATLAS_ZOOM = 6.5;
 export const PINS_ZOOM = 8;
 // A company's pin is brought into view at least this close (a street map's neighbourhood), so its logo stands on its own.

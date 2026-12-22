@@ -23,7 +23,7 @@ export default function CheckMenu({ label, options, value, onChange, noun = labe
     <div className="xt-menu" ref={ref}>
       <button type="button" className={chosen.length ? 'xt-btn xt-btn-on' : 'xt-btn'} aria-haspopup="true" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
         {allLabel
-          ? <span>{chosen.length === 0 ? allLabel : chosen.length === 1 ? chosen[0] : `${chosen.length} ${noun}`}</span>
+          ? <span>{chosen.length === 0 ? allLabel : chosen.length === 1 ? (options.find((o) => o.value === chosen[0])?.label ?? chosen[0]) : `${chosen.length} ${noun}`}</span>
           : <span>{label}{chosen.length ? <>{' '}<span className="xt-badge">{chosen.length}</span></> : null}</span>}
         <ChevronDown size={18} className="xt-chev" />
       </button>

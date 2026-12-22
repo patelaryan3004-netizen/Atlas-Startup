@@ -8,11 +8,13 @@
 // posted (what the employer says), first seen (our first whole read of the board that listed it) and last confirmed (our last whole read that listed it).
 import { cleanText, httpsUrl, oneOf, bad } from './validate.js';
 import { workPlaces, CITIES } from '../jobsync/locations.js';
+import { careerStageOf, levelMatches, levelsOf } from './career.js';
 
 export const EMPLOYMENT_TYPES = ['full_time', 'part_time', 'contract', 'internship', 'fixed_term'];
 export const EMPLOYMENT_LABELS = { full_time: 'Full-time', part_time: 'Part-time', contract: 'Contract', internship: 'Internship', fixed_term: 'Fixed term' };
 export const LEVELS = ['intern', 'graduate', 'junior', 'mid', 'senior', 'lead', 'head'];
-export const LEVEL_LABELS = { intern: 'Intern', graduate: 'Graduate', junior: 'Junior', mid: 'Mid-level', senior: 'Senior', lead: 'Lead or principal', head: 'Head or director' };
+// (Graduate is every early-career role, and Junior the roles up to about two years of experience: career.js says which roles each holds.)
+export const LEVEL_LABELS = { graduate: 'Graduate and early career', intern: 'Internship', junior: 'Junior or entry level', mid: 'Mid-level', senior: 'Senior', lead: 'Lead or principal', head: 'Head or director' };
 export const STALE_DAYS = 14; // the site's own window for "hiring now" (backend/src/app.js HIRING_WINDOW_DAYS): a role not confirmed for this long leaves the default board
 // A role the sync has confirmed within this long is "confirmed"; older, up to STALE_DAYS, it says it could not be rechecked (the sync is twice a day and the site is redeployed at least once a day: this allows a missed refresh).
 export const CONFIRMED_HOURS = 48;
@@ -34,7 +36,7 @@ export function levelOf(title) {
   const t = String(title ?? '').toLowerCase();
   if (/\bintern(ship)?\b/.test(t)) return 'intern';
   if (/\b(graduate|grad)\b/.test(t)) return 'graduate';
-  if (/\b(junior|jr\.?|entry[- ]level)\b/.test(t)) return 'junior';
+  if (/\b(junior|jr\.?|entry[- ]level|trainee|apprentice)\b/.test(t)) return 'junior';
   if (/\b(head of|director|vp|vice president|chief|cto|ceo|coo|cfo|cmo)\b/.test(t)) return 'head';
   if (/\b(principal|lead)\b/.test(t)) return 'lead'; // not "manager" or "staff": an Account Manager or a Staff Accountant is not named a level
   if (/\b(senior|sr\.?)\b/.test(t)) return 'senior';
@@ -104,11 +106,13 @@ export function presentJob(job, card, now = Date.now(), health = null) {
   const where = whereOf(job);
   return {
     id: job.id, title: job.title,
-    company: { name: company, slug: card?.slug ?? null, city: card?.city ?? '', sector: card?.sector ?? '', stage: card?.stage ?? '', website: card?.website ?? '', logo: card?.logo ?? null, kind: card?.kind ?? 'company' },
+    company: { name: company, slug: card?.slug ?? null, city: card?.city ?? '', sector: card?.sector ?? '', sector_label: card?.sector_label ?? card?.sector ?? '', stage: card?.stage ?? '', website: card?.website ?? '', logo: card?.logo ?? null, kind: card?.kind ?? 'company' },
     // The venture firms the directory records as backers of the company (investments the directory holds, each with its source): never inferred from where a role was found.
     vc_firms: Array.isArray(card?.investors) ? card.investors.filter((n) => typeof n === 'string' && n.trim()).slice(0, 8) : [],
     location: job.location ?? '', region: regionFromWhere(where), remote: job.remote === true ? true : null,
     employment_type: employmentOf(job.employment_type), level: levelOf(job.title), salary: job.salary ?? null,
+    // Whether the role is for someone starting out, how sure that is and why (career.js): the title is not the only evidence, and where it is not, the reason is shown.
+    career: careerStageOf({ title: job.title, employment_type: employmentOf(job.employment_type), team: job.team, experience_level: job.experience_level, signals: job.signals }),
     // What the employer's own listing states about the experience wanted (SmartRecruiters-style "Mid-Senior Level", Recruitee's "mid level"): kept apart from `level`, which is only what the TITLE says.
     experience_level: typeof job.experience_level === 'string' && job.experience_level.trim() ? job.experience_level.trim() : null,
     why_listed: job.why ?? whyListed(company, apply, checked, card?.kind, card?.published !== false), apply_url: apply, source_kind: job.source ?? 'careers_page',
@@ -163,8 +167,8 @@ export function filterJobs(list, { search = '', city = '', place = '', sector = 
     && (!where || (where === 'au' ? j.region === 'au' : j.region === 'other'))
     && inPlace(j, place)
     && (!city || j.company.city.toLowerCase() === city.toLowerCase())
-    && (!sector || j.company.sector === sector) && (!stage || j.company.stage === stage)
-    && (!type || j.employment_type === type) && (!level || j.level === level)
+    && (!sector || j.company.sector === sector || j.company.sector_label === sector) && (!stage || j.company.stage === stage)
+    && (!type || j.employment_type === type) && levelMatches(j, level)
     && (remote !== 'yes' || j.remote === true) && (!company || j.company.slug === company || j.company.name === company));
 }
 
@@ -174,7 +178,7 @@ export function jobFacets(list) {
   return {
     cities: count((j) => j.company.city), sectors: count((j) => j.company.sector), stages: count((j) => j.company.stage),
     types: count((j) => j.employment_type).map((t) => ({ ...t, label: EMPLOYMENT_LABELS[t.value] })),
-    levels: count((j) => j.level).map((t) => ({ ...t, label: LEVEL_LABELS[t.value] })),
+    levels: LEVELS.map((value) => ({ value, count: list.filter((j) => levelsOf(j).includes(value)).length, label: LEVEL_LABELS[value] })).filter((l) => l.count > 0),
     remote: list.filter((j) => j.remote === true).length,
     regions: { au: au.length, other: list.filter((j) => j.region === 'other').length },
     // Where the roles can be worked: a role open in two cities is in both, and once in the national count.
