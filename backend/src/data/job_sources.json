@@ -1350,11 +1350,6 @@
     "sighted": [
       {
         "firm": "airtree",
-        "url": "https://apply.workable.com/zoomo/j/C949D7D37A",
-        "title": "Head of Operations"
-      },
-      {
-        "firm": "airtree",
         "url": "https://apply.workable.com/zoomo/j/1FCE00D9C1",
         "title": "Mecánico de bicicletas"
       },
@@ -1372,6 +1367,11 @@
         "firm": "airtree",
         "url": "https://apply.workable.com/zoomo/j/588E460A4D",
         "title": "Finance Operations Associate"
+      },
+      {
+        "firm": "airtree",
+        "url": "https://apply.workable.com/zoomo/j/A490D5D5E6",
+        "title": "Finance Manager"
       }
     ],
     "checked_at": "2026-12-19T15:02:39.967Z"
