@@ -13,6 +13,7 @@ import { createInvestorsRouter, createInvestorPeopleRouter } from './routes/inve
 import { createCommunityRouter } from './routes/community.js';
 import { createNetwork } from './network/index.js';
 import { createNetworkRouter } from './network/router.js';
+import { trustedHops, watchProxyChain } from './middleware/clientAddress.js';
 import newsRouter from './routes/news.js';
 import submissionsRouter from './routes/submissions.js';
 import editsRouter from './routes/edits.js';
@@ -60,7 +61,10 @@ export function createApp({
     next();
   });
   app.use(express.json({ limit: '100kb' }));
-  if (process.env.RENDER) app.set('trust proxy', 1); // behind Render's one proxy: the address a visitor comes from, for the limits on sign-ups and sign-ins
+  // Behind Render the visitor's request passes Cloudflare and then Render's own proxy: two hops, so the address the limits count is the visitor's
+  // and not Cloudflare's (see middleware/clientAddress.js). TRUST_PROXY_HOPS overrides the count if Render ever changes it.
+  const hops = trustedHops();
+  if (hops > 0) { app.set('trust proxy', hops); app.use(watchProxyChain({ hops })); }
 
   app.get('/api/health', (req, res) => res.json({ ok: true }));
   app.use('/api', createNetworkRouter({ network, catalog }));
