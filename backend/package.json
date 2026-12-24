@@ -22,6 +22,9 @@
     "db:status": "node scripts/db.mjs status",
     "db:migrate": "node scripts/db.mjs migrate",
     "founding:import": "node scripts/db.mjs founding-import",
+  "community:status": "node scripts/db.mjs community-status",
+  "community:export": "node scripts/db.mjs community-export",
+  "community:import": "node scripts/db.mjs community-import",
     "news": "node scripts/news.mjs",
     "news-images": "node scripts/news-images.mjs"
   },

@@ -7,7 +7,7 @@ The site keeps almost everything in JSON files in git, and that is fine for the 
 | | Where it lives |
 |---|---|
 | The founding-member list (`POST /api/founding-members`, owner reads it at `GET /api/admin/network/founding`) | **Postgres**, table `founding_members`, when `DATABASE_URL` is set. With no database it falls back to a small file (fine on a developer's computer; lost on Render's free disk, and the sign-up page says so). |
-| Accounts, profiles, projects, posts, introductions | still the JSON store, and still **closed** on Render (`/api/network/status` says `available: false`). Nothing about the database opens them. |
+| Accounts, sessions, profiles, projects, posts, replies, likes, saved things, reports, suggestions, introductions (the whole Community) | **Postgres**, table `network_collections` (one row for each kind of record), when `DATABASE_URL` is set. This is what lets the Community be open on Render. With no database it uses a disk if one is named (`NETWORK_DATA_DIR`), and is closed on Render otherwise. |
 
 The founding list **never falls back to the file when a database is set but down**: it answers `503` ("cannot take sign-ups right now") rather than say "saved" to somewhere a restart erases.
 
@@ -17,12 +17,14 @@ The founding list **never falls back to the file when a database is set but down
 - `backend/src/db/migrate.js` + `backend/db/migrations/`: numbered SQL files (`0001_founding_members.sql`), each run once in its own transaction under an advisory lock and recorded in `schema_migrations` with a checksum. A file that was changed after it ran is refused: the fix for a mistake is the next file. The server runs them by itself when it starts (`[db] ready` in the log), and `npm run db:migrate` does the same by hand.
 - `founding_members`: `email` is stored lower case and is **unique**, enforced by the database (so two sign-ups at the same instant cannot make two rows, and a repeat of the same address updates the earlier row and keeps its id, `created_at` and `consented_at`). Rows also keep what the person chose to say (name, city, intents, skills, what they are building and looking for, an https link). The email is never part of any public response.
 - `backend/src/db/foundingImport.js`, `backend/scripts/db.mjs`: `npm run db:status`, `npm run db:migrate`, `npm run founding:import`. They read `DATABASE_URL` from the environment or from `backend/.env` (git ignores it) and print counts, never addresses or emails.
+- `backend/src/network/store.js` (`openDatabaseStore`) and `backend/db/migrations/0002_network_collections.sql`: the Community's store. It reads every kind of record into memory when the server starts and writes back, in one transaction, the kinds a change touched; each row has a version so two servers running at once cannot overwrite each other (the later one reads again and repeats its change). A write the database cannot take is refused with `503 storage_unavailable`, never kept elsewhere. See [network.md](network.md).
+- `backend/src/db/communityTransfer.js`: `npm run community:status`, `community:export -- <file>` and `community:import -- <file> [--apply]` (counts only on screen; the export file holds emails and password hashes: private). Import only goes into a community that holds no records.
 
-## The next tables (designed, not used)
+## The relational tables (designed, for later)
 
-`backend/db/planned/community_schema.sql` is the design for the members' side, one table for each record the JSON store keeps today: `members`, `sessions`, `posts`, `replies`, `post_likes`, `projects`, `project_interests`, `introductions`, `reports`, `audit_log`. **Nothing runs it**: the migration runner reads only `db/migrations/`. `tests/database.test.js` applies it to a throwaway Postgres to prove it is valid and holds its rules in the database itself: one account per lower-case email; a post, project, interest, introduction or report goes when its member leaves; one live introduction (asked or accepted) between two people whichever way round; nobody asks themselves; four moderation words only; contact details are one private column on `members`, shown only by the introductions logic after both agreed.
+`backend/db/planned/community_schema.sql` is the design for a fully relational community, one table for each record the store keeps: `members`, `sessions`, `posts`, `replies`, `post_likes`, `projects`, `project_interests`, `introductions`, `reports`, `audit_log`. **Nothing runs it**: the migration runner reads only `db/migrations/`. `tests/database.test.js` applies it to a throwaway Postgres to prove it is valid and holds its rules in the database itself (one account per lower-case email; a post, project, interest, introduction or report goes when its member leaves; one live introduction between two people whichever way round; nobody asks themselves; four moderation words only; contact details one private column).
 
-Porting is not free, and it is not done: the JSON store hands the code *all* the data to read (`store.read()`), and the members, feed, projects and introductions modules are written that way. Moving them to Postgres means rewriting their reads and writes as queries, one module at a time, then moving the planned schema into `db/migrations/` as the next number and turning the community on. Until then the community stays closed, and the founding list is the only thing here.
+The Community does **not** use it yet, on purpose. The code reads all the data from memory (`store.read()`), and moving every read and write to SQL means rewriting the members, feed, projects and introductions modules one at a time. Instead the store keeps each kind of record as one JSON row (`network_collections`) and writes the changed kinds back transactionally, which keeps every feature as it was and loses nothing on a restart. Move to the relational tables when the community passes roughly ten thousand records, or when a second server must run beside the first for good.
 
 ## Limits of Neon's free plan (from Neon's own pages)
 
@@ -111,6 +113,14 @@ Merge the pull request. Render deploys; at start the log says `[db] ready`. Then
 5. Remove the test entry: in the Neon console open **SQL Editor** and run `delete from founding_members where email = 'you+test@...';`.
 
 `npm run db:status --prefix backend` also shows the count at any time.
+
+## The Community's storage: how to check it and look after it
+
+- **Is it open?** `https://atlas-startup.onrender.com/api/network/status` should say `"available": true`. If it says it is not open yet, Render has no `DATABASE_URL` (or it cannot be used: the log says `[db] DATABASE_URL is ignored: ...` in words, never the address).
+- **Is it keeping things?** With the admin key, `GET /api/admin/network/storage` returns `storage: "database"`, `durable: true` and the counts of each kind of record. Take the counts, use Render's **Manual Deploy → Deploy latest commit**, and read them again: they must be the same. `npm run community:status --prefix backend` shows the same from your computer (it reads `DATABASE_URL` from `backend/.env`).
+- **Back it up** (Neon's free plan has no scheduled backups): `npm run community:export --prefix backend -- community-backup.json`. The file holds emails and password hashes: keep it private (the repo ignores `community-backup*.json`).
+- **A person asks to leave**: they can delete their own account in the site (`DELETE /api/account`, which asks for their password again), which removes their posts, replies, projects, interests, introductions and sessions.
+- **Free-plan limits** are the ones listed above; if the database suspends for the month, the Community answers `503 storage_unavailable` and the public sections carry on.
 
 ## Looking after it
 

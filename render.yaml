@@ -8,6 +8,7 @@ services:
     startCommand: npm start
     healthCheckPath: /api/health
     envVars:
-      # The Neon Postgres address (docs/database.md). Its value is set in the Render dashboard, never here: it holds the password.
+      # The Neon Postgres address (docs/database.md). It keeps the founding list AND the whole Community (accounts, posts...), so the Community is open only while this is set and works.
+      # Its value is set in the Render dashboard, never here: it holds the password. (Render's free web service has no disk, which is why the data lives in the database.)
       - key: DATABASE_URL
         sync: false

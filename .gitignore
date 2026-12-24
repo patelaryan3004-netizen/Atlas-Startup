@@ -26,3 +26,6 @@ __pycache__/
 
 # The owner's private copy of the founding-member list (it holds email addresses; docs/database.md)
 founding-export*.json
+
+# private backups of the community (emails and password hashes): never commit
+community-backup*.json

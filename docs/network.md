@@ -50,11 +50,33 @@ To add an event: open the organiser's page, read it, add a record to `events.jso
 
 Open `/moderation`, type the key. The key is held in the page's memory only and is sent with each request; the server compares it in constant time and locks out repeated misses. The page lists open reports, pending suggestions and members (search; suspend or lift).
 
-## The one thing that must be connected before this goes live
+## Where the community keeps its data, and when it is open
 
-The server keeps the community in one JSON file. Render's free plan erases its disk on every restart, so an account or post made there would silently vanish. For that reason the community is **closed** on Render until `NETWORK_DATA_DIR` points at a disk that survives restarts (Render Starter with a persistent disk, or a mounted volume) — the API answers `503 network_unavailable`, the pages say the community is not open yet, and the curated events and jobs still show. On a developer's machine it opens by itself (folder `backend/.network`). `NETWORK_ENABLED=0` closes it by hand. Also set `ADMIN_KEY` for moderation. A database would be the better long-term store; the file store is fine for the first few thousand people.
+Accounts, sessions, posts, replies, likes, saved things, reports, suggestions, projects, interests and introductions all go through one small store (`src/network/store.js`: `read()` and `change(fn)`). Three stores answer those two calls, and the community is **open only where one of the first two is available**:
 
-**The founding-member list does not need that disk.** With `DATABASE_URL` set (a free Neon Postgres database) it is kept in Postgres and survives restarts while the rest of the community stays closed: see [database.md](database.md), which also holds the planned tables for moving the community itself off the JSON file.
+1. **Postgres** (`DATABASE_URL`, Neon's free plan: [database.md](database.md)). This is how it runs on Render. Render's free plan erases its disk on every restart and deploy, so a file kept there would lose everyone's accounts and posts without a word; the database does not.
+2. **A disk that survives restarts** (`NETWORK_DATA_DIR`, or a developer's own folder `backend/.network`, which git ignores): one JSON file written whole and atomically. If both are set, the named disk wins.
+3. Memory, for tests.
+
+With neither (Render with no database), the API answers `503 network_unavailable` and the pages say, in plain words, that the community is not open yet. The events and the jobs board, Discover, the map and the directory never need an account or storage and stay open either way. `NETWORK_ENABLED=0` closes the community by hand.
+
+**How the database store behaves.** Everything is read into memory when the server starts (so reading costs no query), a change is made on a copy and the kinds of record it touched are written back in **one transaction** (all saved or none), and each row carries a version so that two servers running at the same moment (Render starts the new version of the site before it stops the old one) cannot overwrite each other: the later one reads again and repeats its change on top. If the database cannot take a change it is refused with `503 storage_unavailable` and a plain message ("Nothing was lost; please try again in a little while"): it is never "saved" somewhere a restart erases, and a brief outage needs no restart (the store opens again on the next request). Passwords are scrypt hashes and session tokens are stored only as SHA-256 hashes, so a copy of the table cannot be used to sign in.
+
+**Checking it.** `GET /api/network/status` says whether it is open. With the admin key, `GET /api/admin/network/storage` says where it keeps things and how many records of each kind it holds (counts only): after a restart or a redeploy the same counts come back. `npm run community:status --prefix backend` shows the same from your own computer.
+
+**Backups.** Neon's free plan keeps six hours of history and no scheduled backups: `npm run community:export --prefix backend -- community-backup.json` saves everything (it holds emails and password hashes: private, never committed or pasted). `community:import` puts such a file into a community that holds no records; it never overwrites one that does.
+
+**Limit.** A write sends the kinds of record it touched whole, which is comfortable for the first few thousand accounts and posts. Past roughly ten thousand records, move to the relational tables designed in `backend/db/planned/community_schema.sql`.
+
+**The founding-member list** is separate (it needs no account): it lives in its own table, see [database.md](database.md).
+
+## Sign-in, as reviewed (2026-12-24)
+
+- **Passwords** are kept only as scrypt hashes with a salt of their own, compared in constant time; at least 10 characters; the password is never stored or logged. Changing a password ends every other sign-in. Deleting an account asks for the password again.
+- **Sessions** last 30 days. The token the browser holds (`se_...`) is stored on the server only as a SHA-256 hash, so a copy of the storage cannot be used to sign in. Signing out removes that session; expired ones are tidied away. A session survives a restart or a redeploy because it lives in the same storage as the accounts.
+- **Guessing** is slowed three ways: sign-ups per address per hour, sign-in attempts per address per 15 minutes, and attempts per account per 15 minutes. These counters live in the server's memory, so a restart resets them; they slow a guesser, they are not the only defence (the scrypt cost is).
+- **A wrong password and an unknown email** get the same answer, so the sign-in cannot be used to find out who has an account. (Sign-up does say an email is taken: closing that needs an email service, below.)
+- **Not built:** email verification and a "forgot my password" email. Both need an email service, which is a separate decision (and cost). Until then a person who forgets a password cannot recover the account.
 
 ## Not built, and why
 

@@ -5,12 +5,16 @@
 //   npm run db:migrate                                  makes or updates the tables (the server also does this by itself when it starts)
 //   npm run founding:import -- <file.json>              counts what importing an earlier list would do (a dry run)
 //   npm run founding:import -- <file.json> --apply      imports it (safe to run twice: the same email is one person)
-import { readFile } from 'node:fs/promises';
+//   npm run community:status                            how many accounts, posts, replies... the community holds (counts only: no name, address or post is printed)
+//   npm run community:export -- <file.json>             a private backup of the whole community (it holds emails and password hashes: keep it off git and out of chat)
+//   npm run community:import -- <file.json>             a dry run: what putting an earlier copy in would do. Add --apply to do it. It only ever goes into a community that holds no records.
+import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openDatabase } from '../src/db/database.js';
 import { importFounding, rowsOf } from '../src/db/foundingImport.js';
 import { makeId } from '../src/network/validate.js';
+import { exportCommunity, importCommunity, countsOf } from '../src/db/communityTransfer.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
@@ -45,6 +49,7 @@ try {
     if (await has('schema_migrations')) console.log('Migrations applied:', (await db.query('select name from schema_migrations order by name')).rows.map((r) => r.name).join(', ') || 'none');
     else console.log('No migrations applied yet: run npm run db:migrate (or start the server).');
     if (await has('founding_members')) console.log('Founding members:', (await db.query('select count(*)::int as n from founding_members')).rows[0].n);
+    if (await has('network_collections')) console.log('Community records:', Object.entries(countsOf(await exportCommunity(db))).map(([k, n]) => `${k} ${n}`).join(', '));
   } else if (command === 'founding-import') {
     const file = args.find((a) => !a.startsWith('--'));
     if (!file) fail('Say which file: npm run founding:import -- path/to/founding-export.json [--apply]');
@@ -53,8 +58,26 @@ try {
     const counts = await importFounding(db, rows, { apply, makeId });
     console.log(apply ? 'Imported.' : 'Dry run (nothing written; add --apply to import).');
     console.table(counts);
+  } else if (command === 'community-status') {
+    await db.ready();
+    console.log('Where the community keeps its records: Postgres, table network_collections.');
+    console.table(countsOf(await exportCommunity(db)));
+  } else if (command === 'community-export') {
+    const file = args.find((a) => !a.startsWith('--'));
+    if (!file) fail('Say where to save it: npm run community:export -- path/to/community-backup.json');
+    const data = await exportCommunity(db);
+    await writeFile(file, `${JSON.stringify(data)}\n`, { flag: 'wx', mode: 0o600 }); // never over an existing file
+    console.log('Saved. It holds email addresses and password hashes: keep it private (not in git, not in chat).');
+    console.table(countsOf(data));
+  } else if (command === 'community-import') {
+    const file = args.find((a) => !a.startsWith('--'));
+    if (!file) fail('Say which file: npm run community:import -- path/to/community-backup.json [--apply]');
+    const apply = args.includes('--apply');
+    const out = await importCommunity(db, JSON.parse((await readFile(file, 'utf8')).replace(/^\uFEFF/, '')), { apply });
+    if (out.refused) { console.log(`Nothing was imported. ${out.refused}`); if (out.counts) console.table(out.counts); process.exitCode = 1; }
+    else { console.log(out.applied ? 'Imported.' : 'Dry run (nothing written; add --apply to import).'); console.table(out.counts); }
   } else {
-    fail('Commands: migrate | status | founding-import <file> [--apply]');
+    fail('Commands: migrate | status | founding-import <file> [--apply] | community-status | community-export <file> | community-import <file> [--apply]');
   }
 } catch (err) {
   if (err instanceof SyntaxError) fail('That file is not valid JSON: save the admin export again.');
