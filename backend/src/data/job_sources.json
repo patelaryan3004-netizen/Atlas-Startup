@@ -337,11 +337,6 @@
     "sighted": [
       {
         "firm": "airtree",
-        "url": "https://boards.greenhouse.io/buildkite/jobs/5502688008",
-        "title": "Customer Marketing Manager"
-      },
-      {
-        "firm": "airtree",
         "url": "https://boards.greenhouse.io/buildkite/jobs/5510923008",
         "title": "Senior GTM Engineer"
       },
@@ -359,6 +354,11 @@
         "firm": "airtree",
         "url": "https://boards.greenhouse.io/buildkite/jobs/5517381008",
         "title": "Manager, Solutions Architecture"
+      },
+      {
+        "firm": "airtree",
+        "url": "https://boards.greenhouse.io/buildkite/jobs/5519971008",
+        "title": "Staff Developer Advocate"
       }
     ],
     "checked_at": "2026-12-20T15:20:48.361Z"
@@ -707,6 +707,17 @@
     "basis": "The company's own careers page links to this board (sources.json \"immutable-lever-jobs\", read 2026-10-13).",
     "note": "",
     "added_at": "2026-11-13T02:27:35.633Z"
+  },
+  {
+    "id": "immutable-rippling-jobs",
+    "company_id": "immutable",
+    "provider": "rippling",
+    "token": "immutable",
+    "board_url": "https://ats.rippling.com/immutable/jobs",
+    "status": "approved",
+    "basis": "Confirmed through the employer on 2026-12-24: airtree's job board showed \"Enterprise Technology Engineer\", the company's own rippling feed lists that same job, and the board's name \"immutable\" is the company's name.",
+    "note": "",
+    "added_at": "2026-12-24T16:30:29.458Z"
   },
   {
     "id": "investorhub-pinpoint-jobs",

@@ -18268,5 +18268,14 @@
     "publisher": "square-peg",
     "retrieved_at": "2026-12-22T13:46:03.659Z",
     "note": "Named by square-peg's job board; the employer's own ashby feed lists the same job (\"Implementation Manager\")."
+  },
+  {
+    "id": "immutable-rippling-jobs",
+    "kind": "aggregator",
+    "url": "https://ats.rippling.com/immutable/jobs",
+    "title": "rippling job board (confirmed through the employer's feed)",
+    "publisher": "airtree",
+    "retrieved_at": "2026-12-24T16:30:29.458Z",
+    "note": "Named by airtree's job board; the employer's own rippling feed lists the same job (\"Enterprise Technology Engineer\")."
   }
 ]

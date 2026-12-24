@@ -17376,5 +17376,232 @@
       }
     },
     "error": null
+  },
+  {
+    "id": "jr-20261224162436853-jobsync",
+    "tick_id": "tick-20261224162436554",
+    "job": "jobsync",
+    "trigger": "ci",
+    "by": "github-actions",
+    "mode": null,
+    "dry_run": false,
+    "started_at": "2026-12-24T16:24:36.853Z",
+    "finished_at": "2026-12-24T16:33:35.617Z",
+    "status": "ok",
+    "due": 172,
+    "processed": 171,
+    "changed": 5,
+    "failed": 0,
+    "deferred": 0,
+    "requests": 141,
+    "budget": {
+      "max_requests": 300,
+      "max_sites": 40,
+      "max_minutes": 25,
+      "stopped_for": null
+    },
+    "summary": "105 board(s) read whole, 1 listed nothing and is held for a second read; 5 role(s) new, 4 archived; venture boards failed: nothing was written: 1 problem(s)\n  - job source \"rokt-workable-review\": token must be the board's name; 32 network company page(s) read, 1 hiring company(ies) to look at; 1 ven",
+    "details": {
+      "totals": {
+        "added": 5,
+        "updated": 486,
+        "reopened": 0,
+        "adopted": 0,
+        "hidden": 0,
+        "archived": 4,
+        "duplicates": 0,
+        "out_of_scope": 1409,
+        "listed": 1900
+      },
+      "boards_read": 105,
+      "boards": [
+        {
+          "id": "airwallex-ashby-jobs",
+          "outcome": "read",
+          "listed": 527,
+          "added": 3,
+          "updated": 40,
+          "reopened": 0,
+          "adopted": 0,
+          "hidden": 0,
+          "archived": 0,
+          "duplicates": 0,
+          "out_of_scope": 484,
+          "pages": 1
+        },
+        {
+          "id": "culture-amp-greenhouse-jobs",
+          "outcome": "read",
+          "listed": 24,
+          "added": 0,
+          "updated": 5,
+          "reopened": 0,
+          "adopted": 0,
+          "hidden": 0,
+          "archived": 3,
+          "duplicates": 0,
+          "out_of_scope": 19,
+          "pages": 1
+        },
+        {
+          "id": "kasada-lever-jobs",
+          "outcome": "read",
+          "listed": 7,
+          "added": 1,
+          "updated": 5,
+          "reopened": 0,
+          "adopted": 0,
+          "hidden": 0,
+          "archived": 0,
+          "duplicates": 0,
+          "out_of_scope": 1,
+          "pages": 1
+        },
+        {
+          "id": "lyrebird-health-ashby-jobs",
+          "outcome": "read",
+          "listed": 10,
+          "added": 1,
+          "updated": 5,
+          "reopened": 0,
+          "adopted": 0,
+          "hidden": 0,
+          "archived": 0,
+          "duplicates": 0,
+          "out_of_scope": 4,
+          "pages": 1
+        },
+        {
+          "id": "neara-ashby-jobs",
+          "outcome": "read",
+          "listed": 45,
+          "added": 0,
+          "updated": 15,
+          "reopened": 0,
+          "adopted": 0,
+          "hidden": 0,
+          "archived": 1,
+          "duplicates": 0,
+          "out_of_scope": 30,
+          "pages": 1
+        },
+        {
+          "id": "qsic-lever-jobs",
+          "outcome": "suspicious_empty",
+          "message": "The board listed nothing but 4 open role(s) are held: nothing was changed; the next read decides"
+        }
+      ],
+      "unsupported": [],
+      "stopped_for": null,
+      "vc": {
+        "error": "nothing was written: 1 problem(s)\n  - job source \"rokt-workable-review\": token must be the board's name"
+      },
+      "network": {
+        "due": 1,
+        "checked": 1,
+        "sighted": 20,
+        "known": 4,
+        "review_boards": 0,
+        "leads": 0,
+        "profiles_read": 32,
+        "in_directory": 5,
+        "hiring_hints": 1,
+        "already_queued": 16,
+        "new_leads": 0,
+        "investor_leads": 0,
+        "settled": 0,
+        "errors": 0,
+        "stopped": null
+      },
+      "portfolio": {
+        "due": 0,
+        "checked": 0,
+        "listed": 0,
+        "new": 0,
+        "read": 0,
+        "errors": 0,
+        "entries": 0,
+        "in_directory": 0,
+        "already_queued": 0,
+        "same_name": 0,
+        "rejected_by_check": 0,
+        "new_leads": 0,
+        "rechecked": 0,
+        "now_australian": 0,
+        "unread": [],
+        "layout_changed": [],
+        "stopped": null
+      },
+      "confirm": {
+        "due": 1,
+        "checked": 1,
+        "approved": [
+          {
+            "id": "immutable-rippling-jobs",
+            "company_id": "immutable",
+            "roles_added": 3
+          }
+        ],
+        "kept": 0,
+        "errors": 0
+      },
+      "discovery": {
+        "eligible": 917,
+        "due": 65,
+        "read": 65,
+        "boards": 0,
+        "roles_added": 0,
+        "outcomes": {
+          "unreadable": 9,
+          "careers_page_only": 24,
+          "no_careers_found": 28,
+          "no_website": 2,
+          "unsupported_provider": 2
+        },
+        "errors": 0,
+        "stopped": false,
+        "reconciled": 0,
+        "deferred": 0
+      },
+      "dedupe": {
+        "removed": 0,
+        "released": 0,
+        "hidden": 0,
+        "groups": 0
+      },
+      "health": {
+        "id": "health-20261224163334658",
+        "at": "2026-12-24T16:33:34.658Z",
+        "trigger": "ci",
+        "slot": "2026-12-25 manual",
+        "companies_with_sources": 107,
+        "boards_approved": 108,
+        "boards_polled": 108,
+        "boards_unsupported": 0,
+        "boards_ok": 106,
+        "boards_failed": 0,
+        "boards_held_empty": 1,
+        "boards_needing_attention": [
+          "bivacor-ashby-jobs"
+        ],
+        "open_roles": 447,
+        "open_roles_companies": 65,
+        "new_roles": 8,
+        "closed_roles": 4,
+        "roles_listed_again": 0,
+        "duplicates_removed": 0,
+        "duplicates_hidden": 0,
+        "companies_eligible": 917,
+        "companies_looked_at": 917,
+        "companies_with_board": 106,
+        "companies_for_review": 774,
+        "vc_boards_checked": 0,
+        "vc_boards_readable": 7,
+        "leads_waiting": 143,
+        "stopped_for": null,
+        "last_success_at": "2026-12-24T16:33:33.953Z"
+      }
+    },
+    "error": null
   }
 ]
