@@ -34,6 +34,8 @@ export default function AuthDialog({ mode: initial = 'signin', reason = '', onCl
   const submit = async (event) => {
     event.preventDefault();
     setError('');
+    // A blank sign-in is not sent: every try counts against the sign-in limit, and the server could only answer "does not match".
+    if (!creating && (!email.trim() || !password)) { setError('Enter your email and your password.'); return; }
     setBusy(true);
     try {
       if (creating) await signUp({ name, email, password, listed });

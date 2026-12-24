@@ -56,13 +56,13 @@ export default function CommunityPage({ chrome = {} }) {
   const closed = open === false;
 
   const ideas = open === true
-    ? <Block id="ideas" title="Ideas and discussions" rule="Short posts members wrote: ideas, questions, things they are building, requests for feedback, small wins." onMore={() => go('projects')} more="Open the discussion"><p className="cm-quiet">Open the discussion to read what members shared and to add your own.</p></Block>
+    ? <Block id="ideas" title="Ideas and discussions" rule="Short posts members wrote: ideas, questions, things they are building, requests for feedback, small wins." href="/home?section=projects" onMore={() => go('projects')} more="Open the discussion"><p className="cm-quiet">Open the discussion to read what members shared and to add your own.</p></Block>
     : <Block id="ideas" title="Ideas and discussions" rule="Short posts members write: ideas, questions, things they are building."><ClosedNote what="Ideas and discussions" onJoin={joinFounding} /></Block>;
 
   const renderBlock = (id) => {
     switch (id) {
       case 'projects': return (
-        <Block key={id} id="projects" title="Projects and collaboration requests" rule="Projects members shared, newest first, with the help each is looking for. The site does not rank or vouch for any of them." onMore={() => go('projects')}>
+        <Block key={id} id="projects" title="Projects and collaboration requests" rule="Projects members shared, newest first, with the help each is looking for. The site does not rank or vouch for any of them." href="/home?section=projects" onMore={() => go('projects')}>
           {open === true ? <ProjectsPanel compact limit={3} helpWanted={plan.help ?? ''} /> : <ClosedNote what="Projects and collaboration requests" onJoin={joinFounding} />}
         </Block>
       );

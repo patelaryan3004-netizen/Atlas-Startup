@@ -213,7 +213,9 @@ html:not(.js) #root{height:auto;min-height:100%;}
 .modal-panel input:focus, .modal-panel select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgb(var(--accent-rgb) / .15);}
 .modal-panel .hint{font-size:var(--t-small);color:var(--muted);margin-top:4px;line-height:1.4;}
 .form-error{color:var(--danger);font-size:var(--t-small);margin-bottom:10px;}
-.form-actions{display:flex;align-items:center;gap:14px;margin-top:6px;}
+/* Wraps: on a 375px phone "Create account" and "I already have an account" are wider than the dialog together, and a row that cannot wrap
+   pushed the second button past the edge (the dialog then scrolled sideways). */
+.form-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:6px;}
 .taskbtn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--control-sm);padding:0 20px;background:var(--accent);color:var(--on-accent);border:1px solid var(--accent);
   font-family:inherit;font-size:var(--t-small);font-weight:600;text-decoration:none;cursor:pointer;border-radius:var(--r-md);

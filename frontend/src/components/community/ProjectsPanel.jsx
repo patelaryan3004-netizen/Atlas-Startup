@@ -95,7 +95,9 @@ function ProjectCard({ project: p, taxonomy, compact, onChange, onGone, onReport
   const [busy, setBusy] = useState(false);
   const [who, setWho] = useState(null);
   const [error, setError] = useState('');
-  const chips = [labelIn(taxonomy?.stages ?? STAGE_FALLBACK, p.stage), ...p.collaboration.map((c) => labelIn(taxonomy?.collaboration, c)), p.remote ? (p.city ? `${p.city} or remote` : 'Remote') : p.city].filter(Boolean);
+  // Deleting a project cannot be undone, and on a phone Delete sits a thumb's width from Close: ask first, the way a post does.
+  const [deleting, setDeleting] = useState(false);
+  const chips =[labelIn(taxonomy?.stages ?? STAGE_FALLBACK, p.stage), ...p.collaboration.map((c) => labelIn(taxonomy?.collaboration, c)), p.remote ? (p.city ? `${p.city} or remote` : 'Remote') : p.city].filter(Boolean);
 
   const toggleInterest = async () => {
     if (!member) { openAuth({ mode: 'signup', reason: "say you're interested" }); return; }
@@ -107,7 +109,7 @@ function ProjectCard({ project: p, taxonomy, compact, onChange, onGone, onReport
   };
   const showWho = async () => { try { setWho((await fetchInterested(p.id)).results); } catch (err) { setError(err.message); } };
   const patch = async (changes) => { setBusy(true); try { onChange((await editProject(p.id, changes)).project); } catch (err) { setError(err.message); } finally { setBusy(false); } };
-  const remove = async () => { setBusy(true); try { await deleteProject(p.id); onGone(); } catch (err) { setError(err.message); setBusy(false); } };
+  const remove = async () => { setBusy(true); try { await deleteProject(p.id); onGone(); } catch (err) { setError(err.message); setBusy(false); setDeleting(false); } };
 
   return (
     <article className="cm-project" aria-label={`Project: ${p.name}`}>
@@ -126,12 +128,19 @@ function ProjectCard({ project: p, taxonomy, compact, onChange, onGone, onReport
               {p.interested ? <><CheckIcon size={16} /> You are interested</> : 'I’m interested'}
             </button>
           )}
-          {p.mine && (
+          {p.mine && !deleting && (
             <>
               <button type="button" className="btn btn-quiet btn-sm" onClick={showWho}>{p.interested_count} interested</button>
               <button type="button" className="btn btn-quiet btn-sm" disabled={busy} onClick={() => patch({ open: !p.open })}>{p.open ? 'Close' : 'Reopen'}</button>
-              <button type="button" className="btn btn-quiet btn-sm" disabled={busy} onClick={remove}>Delete</button>
+              <button type="button" className="btn btn-quiet btn-sm" disabled={busy} onClick={() => setDeleting(true)}>Delete</button>
             </>
+          )}
+          {p.mine && deleting && (
+            <div className="pc-confirm" role="alertdialog" aria-label="Delete this project?">
+              <span>Delete this project? This cannot be undone.</span>
+              <button type="button" className="btn btn-quiet btn-sm" disabled={busy} onClick={() => setDeleting(false)}>Keep it</button>
+              <button type="button" className="btn btn-secondary btn-sm" disabled={busy} onClick={remove}>Delete</button>
+            </div>
           )}
           {!p.mine && p.interested_count > 0 && <span className="cm-count">{p.interested_count} interested</span>}
           {!p.mine && member && <button type="button" className="btn btn-quiet btn-sm" onClick={onReport}>Report</button>}

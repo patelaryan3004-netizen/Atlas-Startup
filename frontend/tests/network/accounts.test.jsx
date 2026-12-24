@@ -60,6 +60,18 @@ describe('signing up and signing in', () => {
     expect(screen.getByRole('dialog')).toBeInTheDocument();
   });
 
+  it('does not send a blank sign-in: every try counts against the limit, so it says what is missing instead', async () => {
+    render(<SiteHeader />);
+    await userEvent.click(screen.getByRole('button', { name: 'Sign in' }));
+    const d = within(await dialog());
+    await userEvent.click(d.getByRole('button', { name: 'Sign in' }));
+    expect(await d.findByRole('alert')).toHaveTextContent('Enter your email and your password.');
+    await userEvent.type(d.getByLabelText('Email'), 'ada@example.com'); // an email without a password is still not a try
+    await userEvent.click(d.getByRole('button', { name: 'Sign in' }));
+    expect(api.signIn).not.toHaveBeenCalled();
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+  });
+
   it('makes an account from a name, an email and a password, says the site cannot reset a password, and lists the person only if they tick the box', async () => {
     api.signUp.mockResolvedValue({ token: 'se_2', member: ADA });
     render(<SiteHeader />);
@@ -275,5 +287,23 @@ describe('a member\'s public profile', () => {
     render(<MemberProfile id="m_ada" chrome={{ go: {} }} onEdit={onEdit} />);
     await userEvent.click(await screen.findByRole('button', { name: 'Edit profile' }));
     expect(onEdit).toHaveBeenCalled();
+  });
+
+  it('says on the page that an introduction was asked for, and does not offer the button again (it used to close the dialog and look as if nothing had happened)', async () => {
+    const me = member({ id: 'm_me', name: 'Me Tester', email: 'me@example.com', contact: 'https://example.org/me' });
+    api.fetchMember.mockResolvedValue({ member: pub({ id: 'm_bo', name: 'Bo Demo', listed: true }), posts: [], saved: false });
+    api.signIn.mockResolvedValue({ token: 'se_me', member: me });
+    api.fetchMe.mockResolvedValue({ member: me });
+    api.requestIntroduction.mockResolvedValue({ introduction: { id: 'i_1' } });
+    await act(async () => { await signIn({ email: me.email, password: 'a-long-enough-password' }); });
+    render(<MemberProfile id="m_bo" chrome={{ go: {} }} />);
+    await userEvent.click(await screen.findByRole('button', { name: 'Ask for an introduction' }));
+    const d = within(await screen.findByRole('dialog', { name: 'Ask Bo Demo for an introduction' }));
+    await userEvent.type(d.getByRole('textbox'), 'I would like to talk about building together.');
+    await userEvent.click(d.getByRole('button', { name: 'Ask for an introduction' }));
+    await waitFor(() => expect(api.requestIntroduction).toHaveBeenCalledWith({ to: 'm_bo', note: 'I would like to talk about building together.', why: [] }));
+    expect(await screen.findByText(/Asked\. They will see it in their introductions/)).toBeInTheDocument();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Ask for an introduction' })).not.toBeInTheDocument();
   });
 });

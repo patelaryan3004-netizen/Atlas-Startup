@@ -146,6 +146,24 @@ describe('the investor directory', () => {
       expect(api.fetchInvestors).toHaveBeenCalledWith({ kind: 'all' }, expect.anything());
     });
 
+    it('opens on the stage and the firms a collection link names (the list its number counted), and keeps them in the address', async () => {
+      window.history.pushState({}, '', '/investors?kind=firm&stage=Pre-seed%2CSeed');
+      serve(api, { cards: mixed });
+      renderView();
+      await waitFor(() => expect(api.fetchInvestors).toHaveBeenCalledWith({ kind: 'firm', scope: 'au', stage: 'Pre-seed,Seed' }, expect.anything()));
+      expect(api.fetchInvestors).not.toHaveBeenCalledWith({ kind: 'all', scope: 'au' }, expect.anything()); // never the unfiltered list first
+      expect(window.location.search).toBe('?kind=firm&stage=Pre-seed%2CSeed');
+    });
+
+    it('ignores a stage in the address that is not plain words', async () => {
+      window.history.pushState({}, '', '/investors?stage=%3Cb%3Ex%3C%2Fb%3E');
+      serve(api, { cards: mixed });
+      renderView();
+      await screen.findByRole('link', { name: 'Alpha' });
+      expect(api.fetchInvestors).toHaveBeenCalledWith({ kind: 'all', scope: 'au' }, expect.anything());
+      expect(window.location.search).not.toContain('stage');
+    });
+
     it('says when nothing in Australia matches, and offers to look worldwide when the rest of the world has more', async () => {
       serve(api, { cards: mixed });
       renderView();

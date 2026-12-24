@@ -134,6 +134,8 @@ a.cm-row-main:hover{background:var(--bg-subtle);}
 .cm-contact{margin:0;padding:8px 12px;border-radius:var(--r-md);background:var(--green-tint);}
 .cm-remote{align-self:end;min-height:48px;}
 .pe-intros{margin-top:var(--space-6);}
+/* The member's name in an introduction row is a link with no style of its own: the browser painted it default blue. */
+.pe-intros .cm-match a{color:var(--green);font-weight:600;text-underline-offset:3px;}
 
 /* ---------- the right rail ---------- */
 .cm-rail-sec{display:grid;gap:var(--space-1);padding-bottom:var(--space-4);border-bottom:1px solid var(--border);align-content:start;}

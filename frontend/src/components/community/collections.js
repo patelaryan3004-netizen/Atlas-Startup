@@ -27,7 +27,8 @@ export const collectionById = (id) => COLLECTIONS.find((c) => c.id === id) ?? nu
 export function collectionHref(collection) {
   const params = new URLSearchParams();
   if (collection.kind === 'investors') {
-    for (const [key, value] of Object.entries(collection.filters)) if (key === 'stage') params.set(key, value);
+    // The stage and who is listed (firms): the page reads both from the address, so it opens on the list the number beside the collection counted. (Australia is where it starts.)
+    for (const [key, value] of Object.entries(collection.filters)) if (key === 'stage' || key === 'kind') params.set(key, value);
     const query = params.toString();
     return `/investors${query ? `?${query}` : ''}`;
   }
