@@ -6,6 +6,7 @@ import { Router } from 'express';
 import { timingSafeEqual } from 'node:crypto';
 import { ApiError, bad, unauthorized, forbidden, notFound, cleanText } from './validate.js';
 import { createLimiter } from './auth.js';
+import { clientKey } from '../middleware/clientAddress.js';
 import { privateMember, publicMember, profileChanges, listMembers } from './members.js';
 import {
   listPosts, getThread, createPost, editPost, deletePost, createReply, editReply, deleteReply, setLike, createReport, openReports, moderate, FILTERS, TOPICS, TOPIC_LABELS, MAX_POST, MAX_REPLY,
@@ -67,13 +68,13 @@ export function createNetworkRouter({ network, catalog, now = network.now }) {
   router.post('/auth/signup', wrap(async (req, res) => {
     const { auth } = await ctx();
     const { name, email, password, listed } = req.body ?? {};
-    const { token, member: m } = await auth.signUp({ name, email, password, listed: listed === true, ip: req.ip });
+    const { token, member: m } = await auth.signUp({ name, email, password, listed: listed === true, ip: clientKey(req) });
     res.status(201).json({ token, member: privateMember(m) });
   }));
 
   router.post('/auth/signin', wrap(async (req, res) => {
     const { auth } = await ctx();
-    const { token, member: m } = await auth.signIn({ email: req.body?.email, password: req.body?.password, ip: req.ip });
+    const { token, member: m } = await auth.signIn({ email: req.body?.email, password: req.body?.password, ip: clientKey(req) });
     res.json({ token, member: privateMember(m) });
   }));
 
@@ -233,7 +234,7 @@ export function createNetworkRouter({ network, catalog, now = network.now }) {
   // ---------- the founding-member list: no account, works while the community is closed ----------
 
   router.post('/founding-members', wrap(async (req, res) => {
-    const out = await network.founding.add(req.body, { ip: req.ip });
+    const out = await network.founding.add(req.body, { ip: clientKey(req) });
     res.status(201).json({ ...out, durable: network.founding.durable });
   }));
 
@@ -404,7 +405,7 @@ export function createNetworkRouter({ network, catalog, now = network.now }) {
   const suggestionsPerDay = createLimiter({ max: 10, windowMs: 86400000, now });
   router.post('/suggestions', optional, wrap(async (req, res) => {
     const { store } = await ctx();
-    suggestionsPerDay.hit(req.member?.id ?? req.ip, 'You have sent a lot of suggestions today. Thank you: a person reads each one.');
+    suggestionsPerDay.hit(req.member?.id ?? clientKey(req), 'You have sent a lot of suggestions today. Thank you: a person reads each one.');
     const out = await store.change((draft) => createSuggestion(draft, { kind: req.body?.kind, fields: req.body?.fields, memberId: req.member?.id ?? null, email: req.body?.email }, now()));
     res.status(201).json(out);
   }));
@@ -417,8 +418,9 @@ export function createNetworkRouter({ network, catalog, now = network.now }) {
       const configured = process.env.ADMIN_KEY;
       const given = req.get('x-admin-key') ?? '';
       if (!configured) throw unauthorized('Moderation is not set up on this server.');
-      wrongKeys.used(req.ip) >= 10 && wrongKeys.hit(req.ip); // locked out: throws
-      if (!safeEqual(given, configured)) { wrongKeys.hit(req.ip, 'Too many wrong keys. Wait ten minutes.'); throw unauthorized('That is not the moderator key.'); }
+      const who = clientKey(req);
+      wrongKeys.used(who) >= 10 && wrongKeys.hit(who); // locked out: throws
+      if (!safeEqual(given, configured)) { wrongKeys.hit(who, 'Too many wrong keys. Wait ten minutes.'); throw unauthorized('That is not the moderator key.'); }
       req.actor = 'admin';
       next();
     } catch (err) { next(err); }
