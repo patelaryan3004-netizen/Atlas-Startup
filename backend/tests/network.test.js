@@ -57,7 +57,8 @@ describe('whether the members\' side is open', () => {
     const { app } = await setup({ env: { RENDER: 'true' }, events: [event()] });
     const status = await request(app).get('/api/network/status');
     expect(status.body.available).toBe(false);
-    expect(status.body.reason).toMatch(/disk that survives restarts/);
+    expect(status.body.reason).toMatch(/not open yet/);
+    expect(status.body.reason).not.toMatch(/NETWORK_DATA_DIR|DATABASE_URL|disk/); // plain words for a visitor: how the owner fixes it is in the docs and the log
     for (const [method, url] of [['get', '/api/feed'], ['post', '/api/auth/signup'], ['get', '/api/members']]) {
       const res = await request(app)[method](url).send({});
       expect(res.status, url).toBe(503);

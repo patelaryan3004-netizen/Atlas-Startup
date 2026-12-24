@@ -62,7 +62,7 @@ describe('registrations survive a restart and a redeploy', () => {
     const dir = await newDir();
     let pgA = await postgres(dir);
     let one = await site(pgA.url);
-    expect((await request(one.app).get('/api/network/status')).body).toMatchObject({ available: false, founding: { open: true, durable: true } }); // the member side is still closed
+    expect((await request(one.app).get('/api/network/status')).body).toMatchObject({ available: true, founding: { open: true, durable: true } }); // with a database the members' side is open too (tests/communityDatabase.test.js)
     const res = await request(one.app).post('/api/founding-members').send(entry());
     expect(res.status, JSON.stringify(res.body)).toBe(201);
     expect(res.body).toEqual({ saved: true, durable: true });
@@ -114,10 +114,10 @@ describe('registrations survive a restart and a redeploy', () => {
     const a = openDatabase({ url, max: 1, log: quiet });
     cleanup.push(() => a.close());
     const [x, y] = await Promise.all([migrate(a, { log: quiet }), migrate(a, { log: quiet })]);
-    expect([...x.applied, ...y.applied]).toEqual(['0001_founding_members.sql']); // applied exactly once
+    expect([...x.applied, ...y.applied]).toEqual(['0001_founding_members.sql', '0002_network_collections.sql']); // each applied exactly once
     expect((await migrate(a, { log: quiet })).applied).toEqual([]);
-    const { rows } = await a.query('select name, checksum from schema_migrations');
-    expect(rows).toHaveLength(1);
+    const { rows } = await a.query('select name, checksum from schema_migrations order by name');
+    expect(rows.map((r) => r.name)).toEqual(['0001_founding_members.sql', '0002_network_collections.sql']); // one record for each file, however often it was asked
   });
 });
 
@@ -284,7 +284,7 @@ describe('earlier registrations are brought in, and the schema for what comes ne
     await expect(migrate(db, { dir: edited, log: quiet })).rejects.toThrow(/changed after it ran/);
 
     // the design for the members' side: the runner does not run it; applying it by hand to a fresh database must work and hold its rules
-    expect(await readdir(MIGRATIONS_DIR)).toEqual(['0001_founding_members.sql']);
+    expect(await readdir(MIGRATIONS_DIR)).toEqual(['0001_founding_members.sql', '0002_network_collections.sql']);
     const planned = await readFile(new URL('../db/planned/community_schema.sql', import.meta.url), 'utf8');
     const fresh = openDatabase({ url: (await postgres(await newDir())).url, max: 1, log: quiet });
     cleanup.push(() => fresh.close());

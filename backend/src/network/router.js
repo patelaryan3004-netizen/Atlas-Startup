@@ -433,6 +433,18 @@ export function createNetworkRouter({ network, catalog, now = network.now }) {
     });
   }));
 
+  // For the owner, to check that what people made is being kept: where the community keeps it, whether that survives a restart, and how many records of each kind it holds. Counts only:
+  // no name, email or post text leaves here. After a restart or a deploy the same counts must come back.
+  router.get('/admin/network/storage', admin, wrap(async (req, res) => {
+    const out = { available: network.available, storage: network.storage, durable: network.storage === 'database' || network.storage === 'disk', database_problem: network.databaseProblem ?? null, counts: null };
+    if (network.available) {
+      const { store } = await ctx();
+      const d = store.read();
+      out.counts = Object.fromEntries(['members', 'sessions', 'posts', 'replies', 'likes', 'saved', 'reports', 'suggestions', 'projects', 'interests', 'introductions', 'audit'].map((k) => [k, Array.isArray(d[k]) ? d[k].length : 0]));
+    }
+    res.json(out);
+  }));
+
   router.get('/admin/network/reports', admin, wrap(async (req, res) => { const { store } = await ctx(); res.json({ results: openReports(store.read()) }); }));
   router.post('/admin/network/reports/:kind/:id', admin, wrap(async (req, res) => {
     const { store } = await ctx();

@@ -1,12 +1,15 @@
 // The members' side of the site, opened: its store, its accounts, and whether it can honestly be open at all.
 //
-// It is open when the machine says where it can keep things: NETWORK_DATA_DIR (a disk that survives a restart), or a developer's own computer (a folder
-// in backend/, which git ignores). On Render with no NETWORK_DATA_DIR it is NOT open: Render's free disk is erased on every restart, so accounts and posts kept
-// there would vanish. The API says so (503, "network_unavailable") and the pages say the community is not open yet. NETWORK_ENABLED=0 closes it by hand.
+// It is open only where what people make can be kept past a restart. In this order:
+//   1. NETWORK_DATA_DIR names a folder on a disk that survives restarts (or a test passes `dir`): the file store.
+//   2. DATABASE_URL names a working Postgres database (Neon's free plan, docs/database.md): the database store. This is how it runs on Render, whose free disk is erased on every restart.
+//   3. A developer's own computer with neither: a folder in backend/, which git ignores.
+// On Render with none of these it is NOT open: accounts and posts kept on the erased disk would vanish. The API says so (503, "network_unavailable") and the pages say the community
+// is not open yet. NETWORK_ENABLED=0 closes it by hand.
 import path from 'node:path';
 import { readFileSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { openStore, memoryStore } from './store.js';
+import { openStore, openDatabaseStore, memoryStore } from './store.js';
 import { createAuth } from './auth.js';
 import { createFounding } from './founding.js';
 import { openDatabase } from '../db/database.js';
@@ -40,13 +43,24 @@ function watched(file) {
 
 export function createNetwork({ dir, memory = false, env = process.env, now = Date.now, limits, eventsFile = EVENTS_FILE, curatedEvents, jobsFile = JOBS_FILE, curatedJobsRows, jobSourcesFile = JOB_SOURCES_FILE, jobSyncFile = JOB_SYNC_FILE, curatedJobSync, curatedInvestors, foundingDir, db, log = console } = {}) {
   const off = ['0', 'false', 'no', 'off'].includes(String(env.NETWORK_ENABLED ?? '').trim().toLowerCase());
+
+  // The database, when the machine names one (DATABASE_URL: Neon's free Postgres, see docs/database.md): what must survive a restart is kept there. A test passes its own (or null); an in-memory community
+  // never opens one. An address that cannot be used is not fatal: the server runs, says why in its log and to the owner (`databaseProblem`), and what needs a database says it cannot be kept.
+  const opened = db !== undefined ? db : memory ? null : openDatabase({ url: env.DATABASE_URL, log });
+  const databaseProblem = opened?.problem ?? null;
+  const database = opened && !opened.problem ? opened : null;
+  if (databaseProblem) log.error?.(`[db] DATABASE_URL is ignored: ${databaseProblem}`);
+
+  // Where the community keeps what people make: 'memory', 'disk' (a folder), 'database', or nowhere (null: closed).
   let folder = dir ?? env.NETWORK_DATA_DIR ?? null;
+  let storage = null;
   let reason = null;
   if (off) reason = 'The community has been closed by the site owner.';
-  else if (!memory && !folder) {
-    if (env.RENDER) reason = 'The community is not open yet: it needs a disk that survives restarts (NETWORK_DATA_DIR), and this server has none.';
-    else folder = DEFAULT_DIR;
-  }
+  else if (memory) storage = 'memory';
+  else if (folder) storage = 'disk';
+  else if (database) storage = 'database';
+  else if (env.RENDER) reason = 'The community is not open yet. It will open once the site has a safe place to keep accounts and posts, and this page will say so.';
+  else { folder = DEFAULT_DIR; storage = 'disk'; }
   const available = reason === null;
   const events = curatedEvents ? () => curatedEvents : watched(eventsFile);
   const jobs = curatedJobsRows ? () => curatedJobsRows : watched(jobsFile);
@@ -61,25 +75,20 @@ export function createNetwork({ dir, memory = false, env = process.env, now = Da
   // The investor directory, read as the hiring desk's second kind of employer: a venture firm's own vacancies (jobsync/employers.js).
   const investors = curatedInvestors ? () => curatedInvestors : watched(INVESTORS_FILE);
 
-  // The database, when the machine names one (DATABASE_URL: Neon's free Postgres, see docs/database.md): what must survive a restart is kept there. A test passes its own (or null); an in-memory community
-  // never opens one. An address that cannot be used is not fatal: the server runs, says why in its log and to the owner (`databaseProblem`), and the list stays on its file and says it does not last.
-  const opened = db !== undefined ? db : memory ? null : openDatabase({ url: env.DATABASE_URL, log });
-  const databaseProblem = opened?.problem ?? null;
-  const database = opened && !opened.problem ? opened : null;
-  if (databaseProblem) log.error?.(`[db] DATABASE_URL is ignored: ${databaseProblem}`);
-
   // The founding-member list needs no account and no store of the community's: Postgres when there is a database (it lasts), else a small file in the network folder (it lasts only where that disk does).
   const founding = createFounding({ dir: foundingDir ?? folder ?? DEFAULT_DIR, db: database, durable: available && !memory, now, log });
 
+  // The store is opened on first use. A failure is not remembered: the next request tries again (Neon wakes from sleep a moment after the first query, and a brief outage should not close the
+  // community until the next restart).
   let ready = null;
   const open = () => {
     if (!available) return Promise.reject(Object.assign(new Error(reason), { status: 503, code: 'network_unavailable' }));
     ready ??= (async () => {
-      const store = memory ? memoryStore() : await openStore({ dir: folder });
+      const store = storage === 'memory' ? memoryStore() : storage === 'database' ? await openDatabaseStore({ db: database, log }) : await openStore({ dir: folder });
       return { store, auth: createAuth({ store, now, limits }) };
-    })();
+    })().catch((err) => { ready = null; throw err; });
     return ready;
   };
 
-  return { available, reason, open, events, jobs, jobSync, investors, founding, database, databaseProblem, now, dir: memory ? null : folder };
+  return { available, reason, storage, open, events, jobs, jobSync, investors, founding, database, databaseProblem, now, dir: storage === 'disk' ? folder : null };
 }

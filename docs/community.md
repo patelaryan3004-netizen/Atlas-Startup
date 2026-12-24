@@ -4,9 +4,9 @@ The page at `/home` (also `/community`) is the Community: a place to find people
 
 ## What is live today, and what is not
 
-The members' side of the site (accounts, posts, profiles, projects, introductions) needs somewhere to keep what people write. Render's free disk is erased on every restart, so the server answers `network_unavailable` and **the Community is closed there** (see [network.md](network.md): it opens when `NETWORK_DATA_DIR` names a disk that survives restarts). So:
+The members' side of the site (accounts, posts, profiles, projects, introductions) needs somewhere to keep what people write. Render's free disk is erased on every restart, so the community is kept in the free Neon Postgres database instead (see [network.md](network.md)): **it is open wherever `DATABASE_URL` names a working database**, and closed (the API answers `network_unavailable`, the pages say it is not open yet) where there is neither a database nor a disk that survives restarts. So:
 
-| | Today (closed) | Once a durable disk is attached |
+| | While it is closed | Once it has somewhere to keep things (a database or a durable disk) |
 |---|---|---|
 | The question and the eight choices, the three columns, the sections | live | live |
 | Products, new companies, founders named on public pages, investors, collections, hiring companies, roles, events | live, from the directory, the hiring desk and the events list | the same |
