@@ -65,12 +65,17 @@ const SEARCH_HINT = 'Search by name, firm or investment interest';
 const SEARCH_HINT_NARROW = 'Search investors…';
 
 const withCount = (label, count) => (count == null ? label : `${label} (${count})`);
-const readScope = () => { try { return new URLSearchParams(window.location.search).get('scope') === 'global' ? 'global' : 'au'; } catch (e) { return 'au'; } };
-// The scope is kept in the address without adding a step to the history (and without disturbing the marker an open panel leaves there).
-function writeScope(scope) {
+const readParam = (name) => { try { return new URLSearchParams(window.location.search).get(name); } catch (e) { return null; } };
+const readScope = () => (readParam('scope') === 'global' ? 'global' : 'au');
+// A link can arrive with the stage already chosen (a collection on the Community page: "Pre-seed or Seed") and with who is listed (firms only), so the list it opens
+// is the one its number counted. Only plain words are taken from the address; the server matches them exactly.
+const readStage = () => { const v = readParam('stage') ?? ''; return /^[\w +,-]{1,80}$/.test(v) ? v : ''; };
+const readKind = () => { const v = readParam('kind'); return v === 'person' || v === 'firm' ? v : 'all'; };
+// What is chosen is kept in the address without adding a step to the history (and without disturbing the marker an open panel leaves there): the scope, the stage and who is listed.
+function writeQuery(values) {
   try {
     const url = new URL(window.location.href);
-    if (scope === 'global') url.searchParams.set('scope', 'global'); else url.searchParams.delete('scope');
+    for (const [key, value] of Object.entries(values)) { if (value) url.searchParams.set(key, value); else url.searchParams.delete(key); }
     window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`);
   } catch (e) { /* a locked-down browser: the page still works */ }
 }
@@ -133,10 +138,11 @@ export default function InvestorDirectory({
 }) {
   const [meta, setMeta] = useState(null);
   const [metaFailed, setMetaFailed] = useState(false);
-  const [filters, setFilters] = useState(EMPTY);
-  const [applied, setApplied] = useState(EMPTY);
+  const [start] = useState(() => ({ ...EMPTY, stage: readStage() })); // one object for both, so a link's stage is asked once (filters === applied means nothing is pending)
+  const [filters, setFilters] = useState(start);
+  const [applied, setApplied] = useState(start);
   const [scope, setScope] = useState(readScope);
-  const [kind, setKind] = useState('all');
+  const [kind, setKind] = useState(readKind);
   const [sort, setSort] = useState(SORTS[0][0]);
   const [view, setView] = useState(VIEWS[0].id);
   const [page, setPage] = useState({ items: [], count: 0, hasMore: false });
@@ -158,7 +164,7 @@ export default function InvestorDirectory({
     return () => ctrl.abort();
   }, [scope, attempt]);
 
-  useEffect(() => { writeScope(scope); }, [scope]);
+  useEffect(() => { writeQuery({ scope: scope === 'global' ? 'global' : '', stage: applied.stage, kind: kind === 'all' ? '' : kind }); }, [scope, applied.stage, kind]);
 
   // A dropdown applies at once; text being typed waits for a short pause, so a word is one request.
   useEffect(() => {

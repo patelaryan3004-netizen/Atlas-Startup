@@ -29,7 +29,9 @@ export function ProfileBody({ member, posts = [], mine = false, onEdit, onPostRe
   const saves = useSavedKind('member');
   const { member: me, open, taxonomy } = useSession();
   const [asking, setAsking] = useState(false);
-  const links = [['Website', member.links.website], ['LinkedIn or professional profile', member.links.professional_profile], ['GitHub', member.links.github], ['Portfolio', member.links.portfolio]].filter(([, url]) => url);
+  // Once the request is sent the dialog closes: say so on the page (as the Community page does), or the button just sits there as if nothing happened.
+  const [asked, setAsked] = useState(false);
+  const links =[['Website', member.links.website], ['LinkedIn or professional profile', member.links.professional_profile], ['GitHub', member.links.github], ['Portfolio', member.links.portfolio]].filter(([, url]) => url);
   const skillLabel = (id) => taxonomy?.skills?.find((x) => x.id === id)?.label ?? id;
   const looking = (member.looking_for ?? []).map((id) => INTENTS.find((i) => i.id === id)?.label ?? id);
   const past = member.past ?? [];
@@ -49,7 +51,9 @@ export function ProfileBody({ member, posts = [], mine = false, onEdit, onPostRe
             <button type="button" className="btn btn-secondary" onClick={onEdit}><PencilIcon size={18} />Edit profile</button>
           ) : (
             <>
-              {open === true && member.listed && <button type="button" className="btn btn-primary" onClick={() => (me ? setAsking(true) : openAuth({ mode: 'signup', reason: 'ask for an introduction' }))}>Ask for an introduction</button>}
+              {open === true && member.listed && (asked
+                ? <p className="mp-note" role="status">Asked. They will see it in their introductions.</p>
+                : <button type="button" className="btn btn-primary" onClick={() => (me ? setAsking(true) : openAuth({ mode: 'signup', reason: 'ask for an introduction' }))}>Ask for an introduction</button>)}
             <button type="button" className="btn btn-secondary" aria-pressed={saves.has(member.id)} onClick={() => saves.toggle(member.id)}>
               <BookmarkIcon size={18} fill={saves.has(member.id) ? 'currentColor' : 'none'} />{saves.has(member.id) ? 'Saved' : 'Save'}
             </button>
@@ -131,7 +135,7 @@ export function ProfileBody({ member, posts = [], mine = false, onEdit, onPostRe
       )}
 
       <p className="home-fine">This profile is what {mine ? 'you have' : 'the member has'} written. Still Early has not checked it, and a profile is not a reference, an endorsement or a promise of an introduction.</p>
-      {asking && <IntroDialog target={member} why={[]} onClose={() => setAsking(false)} onSent={() => setAsking(false)} />}
+      {asking && <IntroDialog target={member} why={[]} onClose={() => setAsking(false)} onSent={() => { setAsked(true); setAsking(false); }} />}
     </article>
   );
 }

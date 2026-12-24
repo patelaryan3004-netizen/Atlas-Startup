@@ -27,7 +27,7 @@ function Byline({ author, created, edited, status }) {
       <MemberAvatar name={author.name} />
       <div className="pc-who">
         <span className="pc-line">{person}</span>
-        <span className="pc-sub">
+        <span className="pc-byline">
           {[author.role, author.city].filter(Boolean).join(' · ')}
           {(author.role || author.city) && ' · '}
           <time dateTime={created} title={fullDate(created)}>{timeAgo(created)}</time>
@@ -102,7 +102,7 @@ function Reply({ reply, onChange, onRemove, onReport }) {
       {editing ? (
         <Editor initial={reply.body} max={MAX_REPLY} label="Edit your reply" onCancel={() => setEditing(false)} onSave={async ({ body }) => { const { reply: next } = await editReply(reply.id, body); onChange(next); setEditing(false); }} />
       ) : (
-        <p className="pc-body">{reply.body}</p>
+        <p className="pc-text">{reply.body}</p>
       )}
       {deleting ? (
         <div className="pc-confirm" role="alertdialog" aria-label="Delete this reply?">
@@ -189,7 +189,7 @@ export default function PostCard({ post: initial, onRemoved }) {
           onSave={async (fields) => { const { post: next } = await editPost(post.id, fields); setPost((p) => ({ ...p, ...next, liked: p.liked })); setEditing(false); }}
         />
       ) : (
-        <p className="pc-body">{post.body}</p>
+        <p className="pc-text">{post.body}</p>
       )}
 
       {deleting ? (

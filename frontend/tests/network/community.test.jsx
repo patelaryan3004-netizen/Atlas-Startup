@@ -135,7 +135,7 @@ describe('while the Community is closed: what is live, and what is honest', () =
     expect(rail.getByText('8')).toBeInTheDocument();
     expect(dir.fetchCounts).toHaveBeenCalledWith([{ sector: 'Fintech' }, { city: 'Melbourne', maturity: 'Early' }, { sector: 'AI & Data' }], expect.anything());
     expect(collectionHref(COLLECTIONS[0])).toBe('/discover?sector=Fintech');
-    expect(collectionHref(COLLECTIONS[3])).toBe('/investors?stage=Pre-seed%2CSeed');
+    expect(collectionHref(COLLECTIONS[3])).toBe('/investors?kind=firm&stage=Pre-seed%2CSeed');
     expect(COLLECTIONS.map((c) => c.title)).toEqual(['Australian fintech startups to discover', 'Emerging Melbourne founders', 'Australian AI companies', 'Investors backing early-stage founders']);
     expect(COLLECTIONS.every((c) => /\S/.test(c.rule))).toBe(true);
   });
@@ -209,6 +209,27 @@ describe('when the Community is open', () => {
     await userEvent.click(card.getByRole('button', { name: 'I’m interested' }));
     expect(net.setInterest).toHaveBeenCalledWith('p_1', true);
     expect(await card.findByRole('button', { name: /You are interested/ })).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('asks before deleting a project: one tap on Delete deletes nothing, Keep it puts the buttons back, and only the second Delete removes it', async () => {
+    opened();
+    const mine = project({ mine: true, owner: { id: 'm_ada', name: 'Ada Example', initials: 'AE', role: 'Founder', city: 'Melbourne' } });
+    net.fetchProjects.mockResolvedValue({ results: [mine], total: 1 });
+    window.history.replaceState(null, '', '/home?section=projects');
+    await signedIn();
+    render(<Page />);
+    const card = within(await screen.findByRole('article', { name: 'Project: Open tide data' }));
+    await userEvent.click(card.getByRole('button', { name: 'Delete' }));
+    expect(net.deleteProject).not.toHaveBeenCalled(); // on a phone Delete sits next to Close: a slip must not cost the project
+    const sure = within(card.getByRole('alertdialog', { name: 'Delete this project?' }));
+    expect(sure.getByText(/This cannot be undone/)).toBeInTheDocument();
+    await userEvent.click(sure.getByRole('button', { name: 'Keep it' }));
+    expect(net.deleteProject).not.toHaveBeenCalled();
+    expect(card.queryByRole('alertdialog')).not.toBeInTheDocument();
+    net.deleteProject.mockResolvedValue({});
+    await userEvent.click(card.getByRole('button', { name: 'Delete' })); // the owner's own buttons are back
+    await userEvent.click(within(card.getByRole('alertdialog')).getByRole('button', { name: 'Delete' }));
+    await waitFor(() => expect(net.deleteProject).toHaveBeenCalledWith('p_1'));
   });
 
   it('says honestly that no project has been shared, rather than showing one that is made up', async () => {
