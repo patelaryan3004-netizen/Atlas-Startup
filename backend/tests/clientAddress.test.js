@@ -6,9 +6,10 @@ import { createNetwork } from '../src/network/index.js';
 import { addressKey, clientKey, trustedHops, watchProxyChain } from '../src/middleware/clientAddress.js';
 import { postLimit } from '../src/middleware/limits.js';
 
-// Render puts two proxies in front of the server (Cloudflare, then its own): a request arrives with X-Forwarded-For = "<anything the visitor wrote>, <the visitor>, <Cloudflare's server>".
-// supertest is the last hop (127.0.0.1), the way Render's own proxy is for the real server.
-const chain = (visitor, edge = '104.16.0.1', forged = '') => `${forged ? `${forged}, ` : ''}${visitor}, ${edge}`;
+// In front of the server Render has Cloudflare and then its own proxies: a request arrives with X-Forwarded-For =
+// "<anything the visitor wrote>, <the visitor>, <Cloudflare's server>, <a Render proxy>" (the shape measured on the live site).
+// supertest is the last hop (127.0.0.1), the way Render's innermost proxy is for the real server.
+const chain = (visitor, edge = '104.16.0.1', forged = '', inner = '10.19.7.4') => `${forged ? `${forged}, ` : ''}${visitor}, ${edge}, ${inner}`;
 
 afterEach(() => vi.unstubAllEnvs());
 
@@ -35,28 +36,29 @@ describe('which address is the visitor', () => {
     expect(clientKey({})).toBe('unknown');
   });
 
-  it('trusts two proxies on Render, none elsewhere, and lets TRUST_PROXY_HOPS decide when it is set to something sensible', () => {
-    expect(trustedHops({ RENDER: 'true' })).toBe(2);
+  it('trusts three proxies on Render, none elsewhere, and lets TRUST_PROXY_HOPS decide when it is set to something sensible', () => {
+    expect(trustedHops({ RENDER: 'true' })).toBe(3);
     expect(trustedHops({})).toBe(0);
-    expect(trustedHops({ RENDER: 'true', TRUST_PROXY_HOPS: '3' })).toBe(3);
+    expect(trustedHops({ RENDER: 'true', TRUST_PROXY_HOPS: '4' })).toBe(4);
     expect(trustedHops({ TRUST_PROXY_HOPS: '1' })).toBe(1);
     expect(trustedHops({ RENDER: 'true', TRUST_PROXY_HOPS: '0' })).toBe(0);
-    for (const bad of ['two', '-1', '9', '1.5', ' ']) expect(trustedHops({ RENDER: 'true', TRUST_PROXY_HOPS: bad })).toBe(2);
+    for (const bad of ['two', '-1', '9', '1.5', ' ']) expect(trustedHops({ RENDER: 'true', TRUST_PROXY_HOPS: bad })).toBe(3);
   });
 });
 
-describe('the limits on a real server behind two proxies', () => {
+describe('the limits on a real server behind Cloudflare and Render\'s proxies', () => {
   const onRender = (limits = { signups: 1000, logins: 8 }) => {
     vi.stubEnv('RENDER', 'true');
     return createApp({ network: createNetwork({ memory: true, limits }) });
   };
   const signIn = (app, email, forwarded) => request(app).post('/api/auth/signin').set('X-Forwarded-For', forwarded).send({ email, password: 'not-the-password-123' });
 
-  it('gives one visitor eight wrong passwords, even when their requests come through different Cloudflare servers', async () => {
+  it('gives one visitor eight wrong passwords, even when their requests come through different Cloudflare servers and Render proxies', async () => {
     const app = onRender();
     const edges = ['104.16.0.1', '172.69.2.2', '162.158.9.9'];
+    const inner = ['10.19.7.4', '10.19.8.9', '10.20.1.1'];
     const seen = [];
-    for (let i = 0; i < 12; i += 1) seen.push((await signIn(app, 'someone@example.com', chain('203.0.113.7', edges[i % 3]))).status);
+    for (let i = 0; i < 12; i += 1) seen.push((await signIn(app, 'someone@example.com', chain('203.0.113.7', edges[i % 3], '', inner[(i + 1) % 3]))).status);
     expect(seen).toEqual([401, 401, 401, 401, 401, 401, 401, 401, 429, 429, 429, 429]); // eight, then refused whichever server the next one comes through
   });
 
@@ -104,14 +106,27 @@ describe('the limits on a real server behind two proxies', () => {
     expect((await request(app).get('/api/admin/network/summary').set('X-Forwarded-For', chain('198.51.100.9')).set('x-admin-key', 'the-real-admin-key-for-this-test')).status).toBe(200);
   });
 
-  it('shows what it used to do: with one trusted hop the limits count Cloudflare\'s servers, so one visitor got a new allowance for each of them', async () => {
+  const spread = async (hops) => {
     vi.stubEnv('RENDER', 'true');
-    vi.stubEnv('TRUST_PROXY_HOPS', '1');
+    vi.stubEnv('TRUST_PROXY_HOPS', String(hops));
     const app = createApp({ network: createNetwork({ memory: true, limits: { signups: 1000, logins: 8 } }) });
-    const edges = ['104.16.0.1', '172.69.2.2', '162.158.9.9'];
+    const edges = ['104.16.0.1', '172.69.2.2', '162.158.9.9', '108.162.1.1', '141.101.3.3'];
+    const inner = ['10.19.7.4', '10.19.8.9', '10.20.1.1'];
     let through = 0;
-    for (let i = 0; i < 40; i += 1) if ((await signIn(app, 'someone@example.com', chain('203.0.113.7', edges[i % 3]))).status === 401) through += 1;
-    expect(through).toBe(24); // three Cloudflare servers, eight each: the number measured on the live site before this change (it should be 8)
+    for (let i = 0; i < 60; i += 1) if ((await signIn(app, 'someone@example.com', chain('203.0.113.7', edges[i % 5], '', inner[i % 3]))).status === 401) through += 1;
+    return through;
+  };
+
+  it('shows what the first setting did: with one trusted hop the limits counted one of Render\'s proxies, so one visitor got a new allowance for each', async () => {
+    expect(await spread(1)).toBe(24); // three proxies, eight each: the number measured on the live site before any change (it should be 8)
+  });
+
+  it('shows what the second guess did: with two trusted hops the limits counted Cloudflare\'s servers, still several allowances for one visitor', async () => {
+    expect(await spread(2)).toBe(40); // five servers, eight each: more than eight again (measured on the live site: five or more)
+  });
+
+  it('counts exactly one allowance with three trusted hops, the number on Render', async () => {
+    expect(await spread(3)).toBe(8);
   });
 
   it('is unchanged on a computer with no proxy in front: the address is the connection\'s own, and a header cannot change it', async () => {
@@ -139,14 +154,14 @@ describe('the watch on the proxy chain', () => {
   const run = (hops, req) => { const lines = []; const next = vi.fn(); const mw = watchProxyChain({ hops, log: (l) => lines.push(l) }); mw({ get: (h) => req.headers?.[h], ip: req.ip }, {}, next); return { lines, next, mw }; };
 
   it('stays quiet while the address read from the chain is the one Cloudflare names', () => {
-    expect(run(2, { ip: '203.0.113.7', headers: { 'cf-connecting-ip': '203.0.113.7' } }).lines).toEqual([]);
-    expect(run(2, { ip: '2001:db8:abcd:12::1', headers: { 'cf-connecting-ip': '2001:db8:abcd:12:aaaa::5' } }).lines).toEqual([]); // same connection
-    expect(run(2, { ip: '203.0.113.7', headers: {} }).lines).toEqual([]); // no Cloudflare header (a health check from inside Render)
+    expect(run(3, { ip: '203.0.113.7', headers: { 'cf-connecting-ip': '203.0.113.7' } }).lines).toEqual([]);
+    expect(run(3, { ip: '2001:db8:abcd:12::1', headers: { 'cf-connecting-ip': '2001:db8:abcd:12:aaaa::5' } }).lines).toEqual([]); // same connection
+    expect(run(3, { ip: '203.0.113.7', headers: {} }).lines).toEqual([]); // no Cloudflare header (a health check from inside Render)
     expect(run(0, { ip: '127.0.0.1', headers: { 'cf-connecting-ip': '203.0.113.7' } }).lines).toEqual([]); // no proxy configured: nothing to check
   });
 
   it('says so once, with no address in it, when they differ, and never blocks the request', () => {
-    const { lines, next, mw } = run(2, { ip: '104.16.0.1', headers: { 'cf-connecting-ip': '203.0.113.7' } });
+    const { lines, next, mw } = run(3, { ip: '104.16.0.1', headers: { 'cf-connecting-ip': '203.0.113.7' } });
     expect(next).toHaveBeenCalledOnce();
     expect(lines).toHaveLength(1);
     expect(lines[0]).toMatch(/TRUST_PROXY_HOPS/);

@@ -61,8 +61,8 @@ export function createApp({
     next();
   });
   app.use(express.json({ limit: '100kb' }));
-  // Behind Render the visitor's request passes Cloudflare and then Render's own proxy: two hops, so the address the limits count is the visitor's
-  // and not Cloudflare's (see middleware/clientAddress.js). TRUST_PROXY_HOPS overrides the count if Render ever changes it.
+  // Behind Render the visitor's request passes Cloudflare and then Render's own proxies: three hops, so the address the limits count is the visitor's
+  // and not a proxy's (see middleware/clientAddress.js, which has the measurements). TRUST_PROXY_HOPS overrides the count if Render ever changes it.
   const hops = trustedHops();
   if (hops > 0) { app.set('trust proxy', hops); app.use(watchProxyChain({ hops })); }
 
