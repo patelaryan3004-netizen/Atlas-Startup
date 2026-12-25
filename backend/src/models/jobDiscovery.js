@@ -12,9 +12,9 @@
 //                       { id, kind, name, status, seen_on[{ firm, url, title, at }], first_seen_at, last_seen_at, note, profile? (what the network's company page says) }
 //   job_health.json     one row per refresh: the sync's own account of itself (boards read, failed, roles open, new, closed, duplicates), newest last, trimmed to the last 120 rows.
 import { ISO_RE, isStr } from './company.js';
-import { SOURCE_PROVIDERS } from './jobSync.js';
+import { SOURCE_PROVIDERS, VC_PREFIX } from './jobSync.js';
 
-export const COVERAGE_OUTCOMES = ['board', 'unsupported_provider', 'careers_page_only', 'no_careers_found', 'unreadable', 'board_unreadable', 'no_website'];
+export const COVERAGE_OUTCOMES = ['board', 'unsupported_provider', 'careers_page_only', 'no_careers_found', 'unreadable', 'board_unreadable', 'no_website', 'no_openings'];
 // Outcomes that need a person, or a reader that does not exist yet.
 export const REVIEW_OUTCOMES = new Set(['unsupported_provider', 'careers_page_only', 'no_careers_found', 'unreadable', 'board_unreadable']);
 // portfolio_page / public_list: an official portfolio page (jobsync/portfolio.js) read weekly for the companies it names; the public board leaves these rows out.
@@ -40,7 +40,7 @@ const isUrl = (v) => v == null || /^https:\/\/\S+$/.test(v);
 
 export function validateJobCoverage(ds) {
   const errors = [];
-  const companies = new Set((ds.companies ?? []).map((c) => c.id));
+  const companies = new Set([...(ds.companies ?? []).map((c) => c.id), ...(ds.investors ?? []).map((i) => `${VC_PREFIX}${i.id}`)]);
   const sourceIds = new Set((ds.job_sources ?? []).map((s) => s.id));
   const seen = new Set();
   for (const r of ds.job_coverage ?? []) {

@@ -12,10 +12,13 @@
 import { SUPPORTED } from './providers.js';
 import { FetchPolicyError } from '../discovery/http.js';
 import { canonicalUrl } from './canonical.js';
+import { stripTags, decodeEntities } from '../discovery/html.js';
 import { readPlace } from './locations.js';
 import { earlyCareerSignals } from './signals.js';
+import { readListing, excerptOf } from './pageJobs.js';
 
 // What a feed's description says about who the role is for, as a few small facts (signals.js); the text itself is not kept.
+const plain = (html) => (typeof html === 'string' ? stripTags(decodeEntities(html)) : '');
 const signalsFrom = (...parts) => earlyCareerSignals(parts.filter((p) => typeof p === 'string').join(' '));
 
 export class SyncError extends Error {
@@ -162,6 +165,7 @@ export const PROVIDERS = {
           out.postings.push({
             external_id: id, title, apply_url: apply, canonical_url: canonicalUrl(apply), labels, workplaceType: text(j.workplaceType),
             employment: text(c.commitment), team: text(c.team ?? c.department), posted_at: postedAt(j.createdAt, now),
+            excerpt: excerptOf(j.descriptionPlain),
             salary: j.salaryRange ? salaryOf({ min: j.salaryRange.min, max: j.salaryRange.max, currency: j.salaryRange.currency, period: j.salaryRange.interval }) : null, experience: null,
             signals: signalsFrom(j.descriptionPlain, j.additionalPlain, ...(Array.isArray(j.lists) ? j.lists.map((l) => `${l?.text ?? ''} ${l?.content ?? ''}`) : [])),
           });
@@ -193,7 +197,7 @@ export const PROVIDERS = {
         out.postings.push({
           external_id: id, title, apply_url: apply, canonical_url: canonicalUrl(apply), labels: [...new Set(places.filter(Boolean))], workplaceType: j.telecommuting === true ? 'remote' : null,
           employment: text(j.employment_type), team: text(j.department), posted_at: postedAt(j.published_on ?? j.created_at, now),
-          signals: signalsFrom(j.description),
+          signals: signalsFrom(j.description), excerpt: excerptOf(plain(j.description)),
         });
       }
       return { complete: true, ...out };
@@ -224,7 +228,7 @@ export const PROVIDERS = {
         out.postings.push({
           external_id: id, title, apply_url: apply, canonical_url: canonicalUrl(apply), labels: labels.filter(Boolean), workplaceType: text(j.workplaceType, 30),
           employment: kindOf(j.employmentType), team: text(j.team ?? j.department), posted_at: postedAt(j.publishedAt, now), experience: null,
-          signals: signalsFrom(j.descriptionPlain, j.descriptionHtml),
+          signals: signalsFrom(j.descriptionPlain, j.descriptionHtml), excerpt: excerptOf(j.descriptionPlain ?? plain(j.descriptionHtml)),
           salary: pay ? salaryOf({ min: pay.minValue, max: pay.maxValue, currency: pay.currencyCode, period: pay.interval, text: j.compensation?.compensationTierSummary }) : null,
         });
       }
@@ -305,7 +309,7 @@ export const PROVIDERS = {
         out.postings.push({
           external_id: id, title, apply_url: apply, canonical_url: canonicalUrl(apply), labels: place ? [place] : [], workplaceType: text(j.workplace_type, 20),
           employment: kindOf(j.employment_type_text), team: text(j.job?.department?.name), posted_at: null, experience: null,
-          signals: signalsFrom(j.description, j.key_responsibilities, j.skills_knowledge_expertise),
+          signals: signalsFrom(j.description, j.key_responsibilities, j.skills_knowledge_expertise), excerpt: excerptOf(plain(j.description)),
           salary: j.compensation_visible === true ? salaryOf({ min: j.compensation_minimum, max: j.compensation_maximum, currency: j.compensation_currency, period: j.compensation_frequency, text: j.compensation }) : null,
         });
       }
@@ -390,6 +394,67 @@ export const PROVIDERS = {
       return { complete: true, ...out };
     },
   },
+  // Workday's public career site asks its own job list with a POST (the request the page itself makes). The token is "<tenant>.<wdN>.<site>". Only the roles Workday's own country filter
+  // places in Australia are asked for.
+  workday: {
+    name: 'Workday', hosts: ['myworkdayjobs.com'],
+    page: (token) => { const [tenant, wd, ...site] = token.split('.'); return `https://${tenant}.${wd}.myworkdayjobs.com/${site.join('.')}`; },
+    async read(source, { fetcher, now, allowed, maxPages = 50 }) {
+      const [tenant, wd, ...rest] = source.token.split('.');
+      const site = rest.join('.');
+      const api = `https://${tenant}.${wd}.myworkdayjobs.com/wday/cxs/${tenant}/${encodeURIComponent(site)}/jobs`;
+      const PAGE = 20;
+      const ask = async (appliedFacets, offset) => {
+        let res;
+        try { res = await fetcher.get(api, { accept: 'application/json', allow: ['application/json'], body: JSON.stringify({ appliedFacets, limit: PAGE, offset, searchText: '' }) }); } catch (err) { throw toSyncError(err, fetcher, api); }
+        let body;
+        try { body = JSON.parse(res.text); } catch (e) { throw new SyncError('malformed', 'The Workday list did not return JSON'); }
+        if (!Array.isArray(body?.jobPostings)) throw new SyncError('malformed', 'The Workday list has no postings');
+        return body;
+      };
+      const first = await ask({}, 0);
+      // The facet (whatever this tenant calls it) that holds "Australia" as a value.
+      let facet = null;
+      const walk = (list, parent) => { for (const f of list ?? []) { if (f.values) walk(f.values, f.facetParameter ?? parent); else if (/^australia$/i.test(f.descriptor ?? '') && f.id && parent && !facet) facet = { [parent]: [f.id] }; } };
+      walk(first.facets, null);
+      const out = { postings: [], seen: new Set(), skipped: [], pages: 1 };
+      if (!facet && first.total > 0 && !(first.facets ?? []).length) throw new SyncError('incomplete', 'Workday gave no location filter to ask for Australian roles with');
+      if (!facet) return { complete: true, ...out };
+      let total = null;
+      for (let page = 0; page < maxPages; page += 1) {
+        const body = await ask(facet, page * PAGE);
+        out.pages += 1;
+        total ??= body.total;
+        for (const j of body.jobPostings) {
+          const path = String(j?.externalPath ?? '');
+          if (!path.startsWith('/')) continue;
+          const id = String(j.bulletFields?.[0] ?? path.split('/').at(-1));
+          if (out.seen.has(id)) continue;
+          out.seen.add(id);
+          const apply = applyLink(`https://${tenant}.${wd}.myworkdayjobs.com/en-US/${site}${path}`, allowed);
+          const title = text(j.title, 200);
+          if (!title || !apply) { out.skipped.push({ id, reason: !title ? 'no title' : 'the link is not the employer\'s' }); continue; }
+          const where = text(j.locationsText);
+          // "3 Locations" names no place; the country filter is Workday's own statement that one of them is in Australia.
+          const labels = [where && !/^\d+ locations?$/i.test(where) ? `${where}, Australia` : 'Australia'];
+          out.postings.push({ external_id: id, title, apply_url: apply, canonical_url: canonicalUrl(apply), labels, workplaceType: null, employment: text(j.timeType), team: null, posted_at: null });
+        }
+        if (body.jobPostings.length < PAGE || out.seen.size >= total) return { complete: true, ...out };
+      }
+      throw new SyncError('incomplete', `The Workday site lists more than ${maxPages * PAGE} Australian roles: not all were read`);
+    },
+  },
+  // The company's own listing page (pageJobs.js), for a company with no feed the sync reads.
+  careerspage: {
+    name: 'Careers page', hosts: [],
+    page: () => null,
+    async read(source, { fetcher, now }) {
+      try {
+        const read = await readListing(source.board_url, { fetcher, now, home: source.company_website ?? '', employer: source.company_name ?? '', known: source.known_urls ?? [] });
+        return read;
+      } catch (err) { throw err?.code === 'too_many_jobs' ? new SyncError('incomplete', err.message, { transient: false }) : toSyncError(err, fetcher, source.board_url); }
+    },
+  },
 };
 
 export { SUPPORTED };
@@ -409,10 +474,10 @@ export async function readSource(source, { fetcher, now = Date.now(), companyWeb
   let attempt = 0;
   for (;;) {
     try {
-      const read = await provider.read(source, { fetcher, now, allowed });
+      const read = await provider.read({ company_website: companyWebsite, ...source }, { fetcher, now, allowed });
       return { ...read, attempts: attempt + 1 };
     } catch (err) {
-      const e = err instanceof SyncError ? err : toSyncError(err, fetcher, provider.page(source.token));
+      const e = err instanceof SyncError ? err : toSyncError(err, fetcher, provider.page(source.token) ?? source.board_url);
       const waitMs = e.code === 'rate_limited' ? (e.retryAfterSeconds ?? 5) * 1000 : backoffMs * (attempt + 1);
       if (!e.transient || attempt >= retries || waitMs > maxWaitMs) { e.attempts = attempt + 1; throw e; }
       attempt += 1;

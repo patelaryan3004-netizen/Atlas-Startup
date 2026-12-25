@@ -1,6 +1,6 @@
 # The job sync: keeping the hiring desk current
 
-The hiring desk (`/jobs`, see [hiring-desk.md](hiring-desk.md)) shows roles read from **employers' own public job boards**. This is the part that finds those boards and reads them. It is the scheduler's seventh job, `jobsync`, and it runs
+The hiring desk (`/jobs`, see [hiring-desk.md](hiring-desk.md)) shows roles read from **employers' own job boards and careers pages**. This is the part that finds them and reads them (see also [careers-engine.md](careers-engine.md)). It is the scheduler's seventh job, `jobsync`, and it runs
 **twice a day, at 8:10 am and 8:10 pm Melbourne time**, without anyone adding a role by hand, without the website open, and **without any call to a language model or other paid service**: it is HTTP reads of public pages and feeds, and arithmetic.
 
 It describes its own timing honestly: **a role appears after the next successful refresh, not the moment the employer posts it.** Nothing here is instant.
@@ -13,12 +13,12 @@ It describes its own timing honestly: **a role appears after the next successful
 | **network** | Reads a job network's board (Innovation Bay): its 20-job sample, and this refresh's slice of its company list (each company once a week, a page every 10 s), matched against the directory: leads for the startups we do not hold, a look at the website of a company we hold that is hiring and has no board read. Never stores a role. See [innovation-bay.md](innovation-bay.md). | `network.js` |
 | **portfolio** | Reads the official portfolio pages of nine venture firms and accelerators once a week, takes the companies on them that nothing has seen, reads each one's own website with the directory's engine (on a scratch copy), and makes a lead of each Australian-looking startup we do not hold. Never stores a role. See [company-discovery.md](company-discovery.md). | `portfolio.js` |
 | **confirm** | A board a venture firm's board named for a company we hold is asked of the **employer**: approved only if its own feed lists the job that was shown and the board is the company's. | `confirm.js` |
-| **discover** | Looks at the own website of the companies due (each company without a board once a week, by rotation; never-looked-at at once) for a job board. A board its page links to, whose feed answers with a whole list, is approved and read at once. Everything else is written down for review. | `discover.js`, `discoverRun.js` |
 | **boards** | Reads every approved employer board that is due, **whole**, and brings `jobs.json` in line with what each employer lists: new roles, changed roles, roles gone. | `scheduler/jobs/jobsync.js`, `engine.js`, `adapters.js` |
+| **discover** | Looks at the own website of every company and venture firm that has no board read: most looks are light (the careers page, or the homepage), the whole walk of the site is repeated after 7 days or when something new appears. A job board, or roles listed on the page itself, are approved and read. Everything else is written down for review. Runs after **boards**. | `discover.js`, `pageJobs.js`, `discoverRun.js` |
 | **dedupe** | Shows one role once when two boards list it. | `dedupe.js` |
 | **health** | Writes one row for the whole refresh to `job_health.json`. | `health.js` |
 
-A step that fails says so and the next step runs; no step can undo another's work. A refresh has a budget of 1,500 requests and 20 minutes (`--max-requests`, `--max-minutes`); when one is reached it stops *starting* work, finishes what is in flight, and what was
+A step that fails says so and the next step runs; no step can undo another's work. A refresh has a budget of 20,000 requests and 25 minutes (`--max-requests`, `--max-minutes`); when one is reached it stops *starting* work, finishes what is in flight, and what was
 left stays due for the next refresh.
 
 ## Whose job board is read, and how it is found
@@ -37,9 +37,8 @@ agent, a size cap, a timeout, no access control bypassed). The result is written
 | `unreadable` | the website would not answer, or refuses robots | yes |
 | `no_website` | the record has no website | no |
 
-**How often.** A company with no board is looked at **once a week**, by *rotation* rather than a stored clock: a week is 14 half-day blocks, and each block takes the companies whose id falls in it (`rotationBucket`). So nothing about the schedule has to be saved between
-refreshes (a refresh that commits nothing loses no progress), a company never looked at is looked at at once, and a refresh's requests are about a fourteenth of the week's. A company **with** a working board is not looked at again, unless its board has failed three times in a
-row (then its page is read again to see whether the link moved). A second refresh in the same half-day asks nothing of a company looked at in the last six hours.
+**How often.** A company with no board is looked at **in every refresh** (unless it was looked at in the last six hours). Most looks are light: the careers page found last time, or the homepage. The whole walk of the site is repeated after `FULL_SCAN_DAYS` (7), or at once
+when a light look finds something new. A company **with** a working board is read by the boards step; its site is not looked at again unless the board fails three times in a row.
 
 **Nothing is guessed.** A board is approved only when (a) the company's own page links to it, or (b) the employer's own feed lists a job a venture board showed and the board is the company's (below), or (c) a careers page that draws its jobs by script was read in a browser (below).
 A token is never invented or tried. A board someone only *named* is a `review` row of `job_sources.json`: never read.
@@ -59,8 +58,8 @@ A plain page read cannot see a board a page draws by script. Two ways in, both t
 
 | | |
 |---|---|
-| Reads (10) | the provider's **public postings feed**, over GET: Greenhouse (`boards-api.greenhouse.io`), Lever (`api.lever.co`), Workable (the widget feed, by subdomain or account id), **Ashby** (`api.ashbyhq.com/posting-api`, with the pay the employer publishes), **Recruitee** (`<company>.recruitee.com/api/offers`), **Breezy** (`<company>.breezy.hr/json`), **Pinpoint** (`<company>.pinpointhq.com/postings.json`), **BambooHR** (`<company>.bamboohr.com/careers/list`), **Teamtailor** (the board's `jobs.rss`) and **Rippling** (`api.rippling.com/platform/api/ats/v1/board/<name>/jobs`). Each was chosen by how many Australian companies in the directory use it and checked live. |
-| Does **not** read | **SmartRecruiters** (`api.smartrecruiters.com/robots.txt` says `Disallow: /` to every robot but LinkedIn's), **Workday** (its list is served to a POST request; no GET feed confirmed), **Notion pages** (a document, not a feed), Employment Hero Hire, ELMO, SAP SuccessFactors, JazzHR (no public feed the sync can read has been confirmed). Their companies are on the unsupported list with that reason; none is worked around. |
+| Reads | **companies' own careers pages** (`careerspage`: the structured data or the plain HTML of the page), **Workday** (the public list its careers site asks for, filtered to Australia), and the provider's **public postings feed** over GET: Greenhouse (`boards-api.greenhouse.io`), Lever (`api.lever.co`), Workable (the widget feed, by subdomain or account id), **Ashby** (`api.ashbyhq.com/posting-api`, with the pay the employer publishes), **Recruitee** (`<company>.recruitee.com/api/offers`), **Breezy** (`<company>.breezy.hr/json`), **Pinpoint** (`<company>.pinpointhq.com/postings.json`), **BambooHR** (`<company>.bamboohr.com/careers/list`), **Teamtailor** (the board's `jobs.rss`) and **Rippling** (`api.rippling.com/platform/api/ats/v1/board/<name>/jobs`). Each was chosen by how many Australian companies in the directory use it and checked live. |
+| Does **not** read | **SmartRecruiters** (`api.smartrecruiters.com/robots.txt` says `Disallow: /` to every robot but LinkedIn's), **Notion pages** (a document, not a feed), Employment Hero Hire, ELMO, SAP SuccessFactors, JazzHR (no public feed the sync can read has been confirmed). Their companies are on the unsupported list with that reason; none is worked around. |
 | Does not read | any competitor's listings, LinkedIn, a search page, a page that needs a login (the fetcher refuses them), or Getro's and Consider's search APIs (below). |
 | Each company decides | Pinpoint boards publish their own `robots.txt`; one company's disallows its feed, so it is refused for that company and recorded as `board_unreadable`. |
 | One exception to say out loud | Ashby's API host answers **401 on `/robots.txt`** (no rules, not "no"). RFC 9309 reads a 4xx there as "no rules", and the project otherwise reads it as "closed". `PUBLIC_API_HOSTS` (`providers.js`) lists that one host, Ashby's documented public job-posting API, and the fetcher option (`noRulesWhenRobotsForbiddenHosts`) is off for everything else. It never applies to a company's own site, to a robots.txt that is there and says no, or to a 429 or 5xx. **Delete `api.ashbyhq.com` from that list to switch it off.** |
@@ -125,7 +124,7 @@ and shows up as needing a person after three failures. The fetcher also leaves a
 ## The schedule: 8:10 am and 8:10 pm, Melbourne time
 
 **Method: GitHub Actions** ([`jobs-sync.workflow.yml`](jobs-sync.workflow.yml)), because the hosting cannot do it: Render's free web service sleeps and **erases its disk on every deploy**, and the Vercel site is static (its cron is, on the Hobby plan, once a day at most). GitHub Actions
-minutes are free on a public repository. **Nothing is scheduled today**: the workflow is not installed, not enabled, and has never run.
+minutes are free on a public repository. The workflow is installed as `.github/workflows/jobs-sync.yml` on `main` and runs while the repository variable `JOBSYNC_ENABLED` is `true`.
 
 ```yaml
 schedule:
@@ -140,9 +139,9 @@ GitHub's workflow syntax takes an IANA `timezone` beside `cron`, so this is 8:10
 - **nothing**: no commit at all (the dates that moved are not worth one);
 - and one **heartbeat** a day, when nothing else has been committed for 20 hours: a commit and a redeploy, so the page's "last read" stamp is true. The stamp says the refresh is late only after 40 hours.
 So the repository sees a commit when something changed, and a redeploy at most when a visitor could see it, plus one a day. (Failure counts and a board's first empty answer are committed too: the next refresh must remember them for "three failures in a row" and "empty twice" to be reachable.)
-The weekly look at companies keeps no state, so skipping a commit loses no progress.
+A skipped commit loses only the light looks' dates, so no company is missed.
 
-**To turn it on** (needs the owner; the credential on this machine cannot add a workflow file):
+**To install it again** (needs the owner; the credential on this machine cannot change a workflow file):
 1. In GitHub, open the repository, **Add file → Create new file**, name it `.github/workflows/jobs-sync.yml`, paste the contents of `docs/jobs-sync.workflow.yml`, and commit.
 2. **Settings → Secrets and variables → Actions → Variables → New repository variable**: `JOBSYNC_ENABLED` = `true`.
 3. **Actions → Job board refresh → Run workflow** (choose `force: true` the first time), and read the log before trusting the timer.
@@ -192,8 +191,8 @@ that approves each board), `job_coverage.json`, `job_vc_boards.json`, `job_leads
 
 ## What it costs
 
-**$0 a month.** GitHub Actions on a public repository is free; Render and Vercel stay on their free plans (a deploy is about 30 seconds and then a cold start; the refresh causes at most a few a day); no paid API is called. A refresh is about a hundred to a thousand requests spread over
-many hosts (one per host per 1.5 s) and 5 to 20 minutes; 40 minutes is the workflow's hard stop. The cleaner design, if the owner ever buys it, is Render Starter with a persistent disk, where the same `tick --job jobsync` runs in the server's own cron and nothing is committed or
+**$0 a month.** GitHub Actions on a public repository is free; Render and Vercel stay on their free plans (a deploy is about 30 seconds and then a cold start; the refresh causes at most a few a day); no paid API is called. A full refresh is a few thousand requests spread over
+many hosts (one per host per 1.5 s) and about 18 minutes; 40 minutes is the workflow's hard stop. The cleaner design, if the owner ever buys it, is Render Starter with a persistent disk, where the same `tick --job jobsync` runs in the server's own cron and nothing is committed or
 redeployed: the code does not change, only where it runs. **Nothing was bought, and nothing should be without the owner's say-so.**
 
 ## What it will never do

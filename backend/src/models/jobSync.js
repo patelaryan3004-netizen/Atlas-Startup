@@ -13,7 +13,7 @@ import { ISO_RE, isStr } from './company.js';
 // A venture firm can be the employer of a role: its id is the investor's id with this in front, so it can never be a company's id (jobsync/employers.js).
 export const VC_PREFIX = 'vc-';
 export const SOURCE_STATUSES = ['approved', 'review', 'paused'];
-export const SOURCE_PROVIDERS = ['greenhouse', 'lever', 'workable', 'ashby', 'recruitee', 'smartrecruiters', 'breezy', 'pinpoint', 'bamboohr', 'teamtailor', 'rippling'];
+export const SOURCE_PROVIDERS = ['greenhouse', 'lever', 'workable', 'ashby', 'recruitee', 'smartrecruiters', 'breezy', 'pinpoint', 'bamboohr', 'teamtailor', 'rippling', 'workday', 'careerspage'];
 
 const when = (v) => v == null || ISO_RE.test(v);
 

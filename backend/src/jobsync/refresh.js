@@ -7,9 +7,9 @@
 //             directory: leads for the ones we do not hold. Never stores a role. portfolio.js
 //   confirm   a board a venture firm's board named for a company we hold is asked of the EMPLOYER: approved only if its own feed lists the job that was shown and the board is the company's.
 //             confirm.js
-//   discover  the companies due for a look at their own website for a job board (each company without one, once a week, by rotation; never-looked-at at once): a board found is approved, the
-//             rest is written down for review. discover.js
 //   boards    every approved employer board that is due, read whole, into jobs.json: a new role, a changed one, one gone. jobs/jobsync.js, engine.js
+//   discover  every company and venture firm without a board: its own website is looked at for one, or for roles listed on its own page; what is found is read at once, the rest is
+//             written down with why. discover.js, pageJobs.js
 //   dedupe    the same role listed by two boards, shown once. dedupe.js
 //   health    one row for the whole refresh. health.js
 //
@@ -30,7 +30,7 @@ import { vcEmployerId } from './employers.js';
 import { dedupeRoles } from './dedupe.js';
 import { buildHealthRow, pushHealth } from './health.js';
 
-export const STEPS = ['vc', 'network', 'portfolio', 'confirm', 'discover', 'boards', 'dedupe', 'health'];
+export const STEPS = ['vc', 'network', 'portfolio', 'confirm', 'boards', 'discover', 'dedupe', 'health'];
 
 async function runVc(ctx, budget) {
   const { dir, now = Date.now, fetcher, lock, force = false } = ctx;
@@ -206,6 +206,9 @@ export async function runJobRefresh(ctx, { budget, limit, only = null, steps = S
       if (confirmed.approved.length) notes.push(`${confirmed.approved.length} venture-named board(s) confirmed through the employer`);
     } catch (err) { details.confirm = { error: err.message }; notes.push(`confirming boards failed: ${err.message}`); }
   }
+  const out = want.has('boards')
+    ? await runJobSync(ctx, { budget, limit, only })
+    : { due: 0, processed: 0, changed: 0, failed: 0, deferred: 0, requests: 0, summary: '', details: null, error: null };
   if (want.has('discover') && full) {
     try {
       discovery = await runDiscovery({ dir, fetcher: ctx.fetcher, now, limit: discoveryLimit, concurrency: discoveryConcurrency, shouldStop: () => budget?.shouldStop() ?? false });
@@ -214,9 +217,6 @@ export async function runJobRefresh(ctx, { budget, limit, only = null, steps = S
     } catch (err) { details.discovery = { error: err.message }; notes.push(`board discovery failed: ${err.message}`); }
   }
 
-  const out = want.has('boards')
-    ? await runJobSync(ctx, { budget, limit, only })
-    : { due: 0, processed: 0, changed: 0, failed: 0, deferred: 0, requests: 0, summary: '', details: null, error: null };
   out.details = { ...(out.details ?? {}), ...details };
 
   let dedupe = { removed: 0, released: 0, hidden: 0, groups: 0 };

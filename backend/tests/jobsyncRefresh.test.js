@@ -168,18 +168,13 @@ describe('finding a company\'s job board from its own website', () => {
     expect(r.verified).toEqual([]);
   });
 
-  it('records a company on a provider the sync does not read, by name: SmartRecruiters (robots says no) and Workday (no GET feed)', async () => {
+  it('records a company on a provider the sync does not read, by name: SmartRecruiters (robots says no)', async () => {
     const sr = make({ 'https://acme.com.au/': html(HOME), 'https://acme.com.au/careers': html('<a href="https://jobs.smartrecruiters.com/AcmeRobotics">Jobs</a>') });
     const a = await discoverCompany(acme, { fetcher: sr.fetcher, now: () => NOW });
     expect(a).toMatchObject({ outcome: 'unsupported_provider', review: true });
     expect(a.boards[0]).toMatchObject({ provider: 'smartrecruiters', token: 'AcmeRobotics', supported: false });
     expect(a.boards[0].reason).toMatch(/Disallow/);
     expect(sr.w.calls.some((u) => /api\.smartrecruiters\.com\/v1/.test(u))).toBe(false); // never asked
-
-    const bamboo = make({ 'https://acme.com.au/': html(HOME), 'https://acme.com.au/careers': html('<a href="https://acme.wd3.myworkdayjobs.com/Careers">Jobs</a>') });
-    const b = await discoverCompany(acme, { fetcher: bamboo.fetcher, now: () => NOW });
-    expect(b).toMatchObject({ outcome: 'unsupported_provider', review: true });
-    expect(b.boards[0]).toMatchObject({ provider: 'workday', supported: false });
   });
 
   it('says a board that is linked but would not answer is for review, and never approves it', async () => {
@@ -276,7 +271,7 @@ describe('the venture firms\' job boards', () => {
       'https://acme.getro.com/jobs': getroPage([getroJob('Zeller', 'AE', ['Sydney, NSW, Australia'], 'https://jobs.lever.co/zeller/1')]),
     });
     const { row } = await checkFirm(firm, { fetcher, now: () => NOW });
-    expect(row.own_vacancies).toMatch(/acmevc\.wd3\.myworkdayjobs\.com/);
+    expect(row.own_vacancies).toMatch(/Workday board \(acmevc\.wd3\.Careers\)/);
     expect(row.own_vacancies).not.toMatch(/lever/i);
   });
 
@@ -570,24 +565,16 @@ describe('finding a board on one of those providers from the company\'s own page
   });
 });
 
-// ---------- the weekly look at companies without a feed ----------
+// ---------- every company without a feed, every refresh ----------
 
-describe('a company without a feed is looked at once a week, by rotation, and a company with one is not looked at again', () => {
+describe('a company without a feed is looked at in every refresh, and a company with one is not looked at again', () => {
   const companies = Array.from({ length: 200 }, (_, i) => ({ id: `co-${i}`, name: `Co ${i}`, website: `https://co${i}.example` }));
   const looked = (ids, at = '2026-10-01T00:00:00.000Z') => ids.map((id) => ({ company_id: id, checked_at: at, outcome: 'no_careers_found', review: true, boards: [], source_ids: [] }));
   const open = () => false;
   const T0 = Date.parse('2026-11-03T00:00:00Z');
-  // The first instant at or after T0 that is in this company's own half-day block.
-  const inBlock = (id) => T0 + ((rotationBucket(id) - (blockOf(T0) % 14) + 14) % 14) * BLOCK_MS;
-
-  it('takes every such company exactly once in the fourteen half-day blocks of a week, whatever day it starts', () => {
+  it('takes every such company in every refresh', () => {
     const ds = { companies, job_coverage: looked(companies.map((c) => c.id)), job_sources: [], job_sync_state: [] };
-    const times = new Map();
-    for (let b = 0; b < 14; b += 1) for (const c of dueForDiscovery(ds, { now: T0 + b * BLOCK_MS, limit: 1000, isInactive: open }).planned) times.set(c.id, (times.get(c.id) ?? 0) + 1);
-    expect(times.size).toBe(200);
-    expect([...times.values()].every((n) => n === 1)).toBe(true);
-    // a block's share is a fraction of the week, so a refresh's requests are a fraction of the week's
-    expect(dueForDiscovery(ds, { now: T0, limit: 1000, isInactive: open }).due).toBeLessThan(40);
+    for (const at of [T0, T0 + BLOCK_MS, T0 + 9 * BLOCK_MS]) expect(dueForDiscovery(ds, { now: at, limit: 1000, isInactive: open }).due).toBe(200);
   });
 
   it('looks at a company never looked at at once, never again at one with a working board, and again at one whose board has failed three times', () => {
@@ -598,14 +585,14 @@ describe('a company without a feed is looked at once a week, by rotation, and a 
       job_sync_state: [{ source_id: 'boarded-lever-jobs', consecutive_failures: 0 }, { source_id: 'broken-lever-jobs', consecutive_failures: 3 }],
     };
     const planned = (now) => dueForDiscovery(ds, { now, limit: 10, isInactive: (c) => c.id === 'closed' }).planned.map((c) => c.id);
-    expect(planned(inBlock('boarded'))).toContain('new');
-    expect(planned(inBlock('boarded'))).not.toContain('boarded');
-    expect(planned(inBlock('broken'))).toContain('broken');
-    expect(planned(inBlock('closed'))).not.toContain('closed');
+    expect(planned(T0)).toContain('new');
+    expect(planned(T0)).not.toContain('boarded');
+    expect(planned(T0)).toContain('broken');
+    expect(planned(T0)).not.toContain('closed');
   });
 
-  it('asks nothing of a company looked at in the last six hours, even in its own block', () => {
-    const now = inBlock('x');
+  it('asks nothing of a company looked at in the last six hours', () => {
+    const now = T0;
     const ds = (at) => ({ companies: [{ id: 'x' }], job_coverage: looked(['x'], new Date(at).toISOString()), job_sources: [], job_sync_state: [] });
     expect(dueForDiscovery(ds(now - 3600000), { now, limit: 5, isInactive: open }).due).toBe(0);
     expect(dueForDiscovery(ds(now - 7 * 86400000), { now, limit: 5, isInactive: open }).due).toBe(1);

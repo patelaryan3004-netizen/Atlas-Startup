@@ -3,12 +3,11 @@
 //
 // Each reads the provider's own PUBLIC postings feed over GET, through the project's one compliant fetcher (robots.txt first). A feed whose robots.txt says no for a given company (Pinpoint lets
 // each company decide) is refused for that company and said so; nothing here works around it.
-export const SUPPORTED = Object.freeze(['greenhouse', 'lever', 'workable', 'ashby', 'recruitee', 'breezy', 'pinpoint', 'bamboohr', 'teamtailor', 'rippling']);
+export const SUPPORTED = Object.freeze(['greenhouse', 'lever', 'workable', 'ashby', 'recruitee', 'breezy', 'pinpoint', 'bamboohr', 'teamtailor', 'rippling', 'workday', 'careerspage']);
 
 // Providers whose boards the careers-page reader recognises and the sync does NOT read, and why. Said on the coverage view; never worked around.
 export const UNSUPPORTED_REASONS = Object.freeze({
   smartrecruiters: 'its postings API (api.smartrecruiters.com) says Disallow: / to every robot in its robots.txt, so it is not read',
-  workday: 'no public feed the sync can ask for with GET has been confirmed (Workday lists jobs through a POST request)',
   notion: 'a Notion page is a document, not a job feed',
   'a-notion-page': 'a Notion page is a document, not a job feed',
   'employment-hero': 'no public jobs feed the sync can read has been confirmed',

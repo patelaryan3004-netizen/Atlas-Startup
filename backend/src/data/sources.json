@@ -18277,5 +18277,680 @@
     "publisher": "airtree",
     "retrieved_at": "2026-12-24T16:30:29.458Z",
     "note": "Named by airtree's job board; the employer's own rippling feed lists the same job (\"Enterprise Technology Engineer\")."
+  },
+  {
+    "id": "vc-antler-careerspage-jobs",
+    "kind": "investor_website",
+    "url": "https://antler.applytojob.com/apply",
+    "title": "Careers page",
+    "publisher": "antler.co",
+    "retrieved_at": "2026-12-25T04:55:47.362Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://antler.applytojob.com/apply."
+  },
+  {
+    "id": "block-earner-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://blockearner.com.au/careers/",
+    "title": "Careers page",
+    "publisher": "blockearner.com.au",
+    "retrieved_at": "2026-12-25T04:55:50.970Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://blockearner.com.au/careers/."
+  },
+  {
+    "id": "deteqt-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://deteqt.tech/open-roles",
+    "title": "Careers page",
+    "publisher": "deteqt.tech",
+    "retrieved_at": "2026-12-25T04:55:55.240Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://deteqt.tech/open-roles."
+  },
+  {
+    "id": "legal-ready-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://www.legalready.ai/careers/",
+    "title": "Careers page",
+    "publisher": "legalready.ai",
+    "retrieved_at": "2026-12-25T04:56:01.514Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://www.legalready.ai/careers/."
+  },
+  {
+    "id": "shiftcare-workable-jobs",
+    "kind": "company_website",
+    "url": "https://apply.workable.com/469749/",
+    "title": "Workable job board",
+    "publisher": "shiftcare.com",
+    "retrieved_at": "2026-12-25T04:56:05.499Z",
+    "note": "The company's Workable job board, which its careers page links to, read through the board's public feed. Linked from https://shiftcare.com/careers."
+  },
+  {
+    "id": "pay-com-au-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://pay.com.au/careers/",
+    "title": "Careers page",
+    "publisher": "pay.com.au",
+    "retrieved_at": "2026-12-25T04:56:06.212Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://pay.com.au/careers/."
+  },
+  {
+    "id": "powertec-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://power-tec.com.au/jobs/",
+    "title": "Careers page",
+    "publisher": "power-tec.com.au",
+    "retrieved_at": "2026-12-25T04:56:15.045Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://power-tec.com.au/jobs/."
+  },
+  {
+    "id": "breaker-industries-ashby-jobs",
+    "kind": "company_website",
+    "url": "https://jobs.ashbyhq.com/breaker",
+    "title": "Ashby job board",
+    "publisher": "breakerindustries.com",
+    "retrieved_at": "2026-12-25T04:56:17.021Z",
+    "note": "The company's Ashby job board, which its careers page links to, read through the board's public feed. Linked from https://breakerindustries.com/."
+  },
+  {
+    "id": "myriota-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://myriota.com/careers-and-culture/",
+    "title": "Careers page",
+    "publisher": "myriota.com",
+    "retrieved_at": "2026-12-25T04:56:21.167Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://myriota.com/careers-and-culture/."
+  },
+  {
+    "id": "flowgo-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://flowgoai.com/careers",
+    "title": "Careers page",
+    "publisher": "flowgoai.com",
+    "retrieved_at": "2026-12-25T04:56:30.307Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://flowgoai.com/careers."
+  },
+  {
+    "id": "relevance-ai-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://relevanceai.com/partners",
+    "title": "Careers page",
+    "publisher": "relevanceai.com",
+    "retrieved_at": "2026-12-25T04:56:46.249Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://relevanceai.com/partners."
+  },
+  {
+    "id": "expert360-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://expert360.com/company/careers",
+    "title": "Careers page",
+    "publisher": "expert360.com",
+    "retrieved_at": "2026-12-25T04:57:04.552Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://expert360.com/company/careers."
+  },
+  {
+    "id": "gilmour-space-technologies-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://www.gspace.com/career",
+    "title": "Careers page",
+    "publisher": "gspacetech.com",
+    "retrieved_at": "2026-12-25T04:57:10.776Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://www.gspace.com/career."
+  },
+  {
+    "id": "forward-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://www.useforward.co/careers",
+    "title": "Careers page",
+    "publisher": "useforward.co",
+    "retrieved_at": "2026-12-25T04:57:11.259Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://www.useforward.co/careers."
+  },
+  {
+    "id": "trace-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://www.our-trace.com/we-are-hiring",
+    "title": "Careers page",
+    "publisher": "our-trace.com",
+    "retrieved_at": "2026-12-25T04:57:27.940Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://www.our-trace.com/we-are-hiring."
+  },
+  {
+    "id": "novalith-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://novalith.com.au/careers",
+    "title": "Careers page",
+    "publisher": "novalith.com.au",
+    "retrieved_at": "2026-12-25T04:57:30.010Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://novalith.com.au/careers."
+  },
+  {
+    "id": "archer-materials-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://www.archerx.com.au/careers",
+    "title": "Careers page",
+    "publisher": "archerx.com.au",
+    "retrieved_at": "2026-12-25T04:57:31.654Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://www.archerx.com.au/careers."
+  },
+  {
+    "id": "yellow-canary-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://www.yellowcanary.com.au/careers/roles",
+    "title": "Careers page",
+    "publisher": "yellowcanary.com.au",
+    "retrieved_at": "2026-12-25T04:57:35.999Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://www.yellowcanary.com.au/careers/roles."
+  },
+  {
+    "id": "fiskil-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://www.fiskil.com/careers",
+    "title": "Careers page",
+    "publisher": "fiskil.com",
+    "retrieved_at": "2026-12-25T04:57:47.914Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://www.fiskil.com/careers."
+  },
+  {
+    "id": "swarmfarm-robotics-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://www.swarmfarm.com/about/careers",
+    "title": "Careers page",
+    "publisher": "swarmfarm.com",
+    "retrieved_at": "2026-12-25T04:57:56.162Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://www.swarmfarm.com/about/careers."
+  },
+  {
+    "id": "marmalade-payments-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://www.marmalade.com.au/careers",
+    "title": "Careers page",
+    "publisher": "marmalade.com.au",
+    "retrieved_at": "2026-12-25T04:58:00.132Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://www.marmalade.com.au/careers."
+  },
+  {
+    "id": "pentana-solutions-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://careers.pentanasolutions.com/jobs/3577-full-stack-engineer-hilversum",
+    "title": "Careers page",
+    "publisher": "pentanasolutions.com",
+    "retrieved_at": "2026-12-25T04:58:01.783Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://careers.pentanasolutions.com/jobs/3577-full-stack-engineer-hilversum."
+  },
+  {
+    "id": "frankieone-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://careers.frankieone.com/jobs",
+    "title": "Careers page",
+    "publisher": "frankieone.com",
+    "retrieved_at": "2026-12-25T04:58:06.907Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://careers.frankieone.com/jobs."
+  },
+  {
+    "id": "sensen-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://sensen.ai/company/careers/",
+    "title": "Careers page",
+    "publisher": "sensen.ai",
+    "retrieved_at": "2026-12-25T04:58:25.829Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://sensen.ai/company/careers/."
+  },
+  {
+    "id": "scratch-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://www.scratchpetfood.com.au/careers/",
+    "title": "Careers page",
+    "publisher": "scratchpetfood.com.au",
+    "retrieved_at": "2026-12-25T04:58:28.183Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://www.scratchpetfood.com.au/careers/."
+  },
+  {
+    "id": "roborigger-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://www.roborigger.com.au/careers",
+    "title": "Careers page",
+    "publisher": "roborigger.com.au",
+    "retrieved_at": "2026-12-25T04:58:36.143Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://www.roborigger.com.au/careers."
+  },
+  {
+    "id": "pronto-software-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://www.pronto.net/about-pronto-software/careers/",
+    "title": "Careers page",
+    "publisher": "pronto.net",
+    "retrieved_at": "2026-12-25T04:58:37.125Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://www.pronto.net/about-pronto-software/careers/."
+  },
+  {
+    "id": "safety-champion-software-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://www.safetychampion.com.au/careers/",
+    "title": "Careers page",
+    "publisher": "safetychampion.com.au",
+    "retrieved_at": "2026-12-25T04:58:39.261Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://www.safetychampion.com.au/careers/."
+  },
+  {
+    "id": "visory-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://www.visory.com.au/careers",
+    "title": "Careers page",
+    "publisher": "visory.com.au",
+    "retrieved_at": "2026-12-25T04:58:39.850Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://www.visory.com.au/careers."
+  },
+  {
+    "id": "pageup-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://pupcareers.pageuppeople.com/jobs/search",
+    "title": "Careers page",
+    "publisher": "pageuppeople.com",
+    "retrieved_at": "2026-12-25T04:58:45.365Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://pupcareers.pageuppeople.com/jobs/search."
+  },
+  {
+    "id": "aus-bios-labs-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://www.ausbioslabs.com/careers",
+    "title": "Careers page",
+    "publisher": "ausbioslabs.com",
+    "retrieved_at": "2026-12-25T04:59:10.525Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://www.ausbioslabs.com/careers."
+  },
+  {
+    "id": "arlula-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://www.arlula.com/careers",
+    "title": "Careers page",
+    "publisher": "arlula.com",
+    "retrieved_at": "2026-12-25T04:59:14.747Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://www.arlula.com/careers."
+  },
+  {
+    "id": "glamcorner-workable-jobs",
+    "kind": "company_website",
+    "url": "https://apply.workable.com/257295/",
+    "title": "Workable job board",
+    "publisher": "glamcorner.com.au",
+    "retrieved_at": "2026-12-25T04:59:18.178Z",
+    "note": "The company's Workable job board, which its careers page links to, read through the board's public feed. Linked from https://www.glamcorner.com.au/opportunities."
+  },
+  {
+    "id": "geomoby-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://geomoby.com/careers/",
+    "title": "Careers page",
+    "publisher": "geomoby.com",
+    "retrieved_at": "2026-12-25T04:59:22.099Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://geomoby.com/careers/."
+  },
+  {
+    "id": "icetana-ai-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://www.icetana.ai/careers",
+    "title": "Careers page",
+    "publisher": "icetana.ai",
+    "retrieved_at": "2026-12-25T04:59:34.213Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://www.icetana.ai/careers."
+  },
+  {
+    "id": "nextdc-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://www.nextdc.com/careers",
+    "title": "Careers page",
+    "publisher": "nextdc.com",
+    "retrieved_at": "2026-12-25T04:59:37.294Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://www.nextdc.com/careers."
+  },
+  {
+    "id": "magentus-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://www.magentus.com/careers/",
+    "title": "Careers page",
+    "publisher": "magentus.com",
+    "retrieved_at": "2026-12-25T04:59:52.218Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://www.magentus.com/careers/."
+  },
+  {
+    "id": "prospa-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://www.prospa.com/about-us/careers",
+    "title": "Careers page",
+    "publisher": "prospa.com",
+    "retrieved_at": "2026-12-25T05:00:24.011Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://www.prospa.com/about-us/careers."
+  },
+  {
+    "id": "everlab-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://careers.everlab.com.au/jobs",
+    "title": "Careers page",
+    "publisher": "everlab.com.au",
+    "retrieved_at": "2026-12-25T05:00:28.174Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://careers.everlab.com.au/jobs."
+  },
+  {
+    "id": "chirp-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://www.trychirp.com/careers",
+    "title": "Careers page",
+    "publisher": "trychirp.com",
+    "retrieved_at": "2026-12-25T05:00:32.496Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://www.trychirp.com/careers."
+  },
+  {
+    "id": "operata-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://operata.com/careers",
+    "title": "Careers page",
+    "publisher": "operata.com",
+    "retrieved_at": "2026-12-25T05:00:43.309Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://operata.com/careers."
+  },
+  {
+    "id": "vexev-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://www.vexev.com/work-with-us",
+    "title": "Careers page",
+    "publisher": "vexev.com",
+    "retrieved_at": "2026-12-25T05:00:47.933Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://www.vexev.com/work-with-us."
+  },
+  {
+    "id": "shaype-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://www.shaype.com/careers/technical-product-owner-northern-ireland-jd",
+    "title": "Careers page",
+    "publisher": "shaype.com",
+    "retrieved_at": "2026-12-25T05:00:54.140Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://www.shaype.com/careers/technical-product-owner-northern-ireland-jd."
+  },
+  {
+    "id": "cluey-learning-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://clueylearning.com.au/about/careers/",
+    "title": "Careers page",
+    "publisher": "clueylearning.com.au",
+    "retrieved_at": "2026-12-25T05:01:01.536Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://clueylearning.com.au/about/careers/."
+  },
+  {
+    "id": "droneshield-greenhouse-jobs",
+    "kind": "company_website",
+    "url": "https://boards.greenhouse.io/droneshield",
+    "title": "Greenhouse job board",
+    "publisher": "droneshield.com",
+    "retrieved_at": "2026-12-25T05:01:08.770Z",
+    "note": "The company's Greenhouse job board, which its careers page links to, read through the board's public feed. Linked from https://www.droneshield.com/open-positions."
+  },
+  {
+    "id": "nintex-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://www.nintex.com/careers/jobs/",
+    "title": "Careers page",
+    "publisher": "nintex.com",
+    "retrieved_at": "2026-12-25T05:01:10.310Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://www.nintex.com/careers/jobs/."
+  },
+  {
+    "id": "zscaler-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://www.zscaler.com/careers",
+    "title": "Careers page",
+    "publisher": "zscaler.com",
+    "retrieved_at": "2026-12-25T05:01:13.830Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://www.zscaler.com/careers."
+  },
+  {
+    "id": "justfund-greenhouse-jobs",
+    "kind": "company_website",
+    "url": "https://boards.greenhouse.io/justfund_careers",
+    "title": "Greenhouse job board",
+    "publisher": "justfund.com.au",
+    "retrieved_at": "2026-12-25T05:01:19.415Z",
+    "note": "The company's Greenhouse job board, which its careers page links to, read through the board's public feed. Linked from https://justfund.com.au/careers-page/."
+  },
+  {
+    "id": "superstat-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://www.superstatsport.com/careers",
+    "title": "Careers page",
+    "publisher": "superstatsport.com",
+    "retrieved_at": "2026-12-25T05:01:28.610Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://www.superstatsport.com/careers."
+  },
+  {
+    "id": "darwinium-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://www.darwinium.com/careers",
+    "title": "Careers page",
+    "publisher": "darwinium.com",
+    "retrieved_at": "2026-12-25T05:01:48.005Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://www.darwinium.com/careers."
+  },
+  {
+    "id": "elcom-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://www.elcom.com.au/why-elcom/careers",
+    "title": "Careers page",
+    "publisher": "elcom.com.au",
+    "retrieved_at": "2026-12-25T05:01:48.731Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://www.elcom.com.au/why-elcom/careers."
+  },
+  {
+    "id": "janison-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://www.janison.com/about/careers/",
+    "title": "Careers page",
+    "publisher": "janison.com",
+    "retrieved_at": "2026-12-25T05:01:50.022Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://www.janison.com/about/careers/."
+  },
+  {
+    "id": "fastlane-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://www.fastlane.ai/careers",
+    "title": "Careers page",
+    "publisher": "usefastlane.ai",
+    "retrieved_at": "2026-12-25T05:01:52.501Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://www.fastlane.ai/careers."
+  },
+  {
+    "id": "moodle-bamboohr-jobs",
+    "kind": "company_website",
+    "url": "https://moodle.bamboohr.com/careers",
+    "title": "BambooHR job board",
+    "publisher": "moodle.com",
+    "retrieved_at": "2026-12-25T05:01:53.607Z",
+    "note": "The company's BambooHR job board, which its careers page links to, read through the board's public feed. Linked from https://moodle.com/careers/."
+  },
+  {
+    "id": "mathspace-workable-jobs",
+    "kind": "company_website",
+    "url": "https://apply.workable.com/mathspace/",
+    "title": "Workable job board",
+    "publisher": "mathspace.co",
+    "retrieved_at": "2026-12-25T05:01:54.211Z",
+    "note": "The company's Workable job board, which its careers page links to, read through the board's public feed. Linked from https://apply.workable.com/mathspace/j/115A926E81."
+  },
+  {
+    "id": "tank-stream-labs-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://www.tankstreamlabs.com/careers",
+    "title": "Careers page",
+    "publisher": "tankstreamlabs.com",
+    "retrieved_at": "2026-12-25T05:02:00.410Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://www.tankstreamlabs.com/careers."
+  },
+  {
+    "id": "syncrowin-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://syncrowin.com.au/careers",
+    "title": "Careers page",
+    "publisher": "syncrowin.com.au",
+    "retrieved_at": "2026-12-25T05:02:06.072Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://syncrowin.com.au/careers."
+  },
+  {
+    "id": "waterman-workspaces-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://www.waterman.com.au/careers/",
+    "title": "Careers page",
+    "publisher": "waterman.com.au",
+    "retrieved_at": "2026-12-25T05:02:08.865Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://www.waterman.com.au/careers/."
+  },
+  {
+    "id": "ligr-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://www.ligrsystems.com/careers",
+    "title": "Careers page",
+    "publisher": "ligrsystems.com",
+    "retrieved_at": "2026-12-25T05:02:09.482Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://www.ligrsystems.com/careers."
+  },
+  {
+    "id": "archa-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://www.archa.com.au/careers",
+    "title": "Careers page",
+    "publisher": "archa.com.au",
+    "retrieved_at": "2026-12-25T05:02:18.046Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://www.archa.com.au/careers."
+  },
+  {
+    "id": "independent-reserve-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://jobs.independentreserve.com/jobs/e962d524-e8f5-4983-9e10-9e9515cfd047",
+    "title": "Careers page",
+    "publisher": "independentreserve.com",
+    "retrieved_at": "2026-12-25T05:02:25.452Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://jobs.independentreserve.com/jobs/e962d524-e8f5-4983-9e10-9e9515cfd047."
+  },
+  {
+    "id": "kimia-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://kimia.ai/about",
+    "title": "Careers page",
+    "publisher": "kimia.ai",
+    "retrieved_at": "2026-12-25T05:02:36.321Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://kimia.ai/about."
+  },
+  {
+    "id": "restoke-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://www.restoke.ai/careers",
+    "title": "Careers page",
+    "publisher": "restoke.ai",
+    "retrieved_at": "2026-12-25T05:02:40.014Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://www.restoke.ai/careers."
+  },
+  {
+    "id": "duck-creek-technologies-workday-jobs",
+    "kind": "company_website",
+    "url": "https://duckcreek.wd1.myworkdayjobs.com/duckcreekcareers",
+    "title": "Workday job board",
+    "publisher": "duckcreek.com",
+    "retrieved_at": "2026-12-25T05:02:42.246Z",
+    "note": "The company's Workday job board, which its careers page links to, read through the board's public feed. Linked from https://www.duckcreek.com/careers/."
+  },
+  {
+    "id": "propeller-aero-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://www.propelleraero.com/careers/",
+    "title": "Careers page",
+    "publisher": "propelleraero.com",
+    "retrieved_at": "2026-12-25T05:02:46.883Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://www.propelleraero.com/careers/."
+  },
+  {
+    "id": "bare-lever-jobs",
+    "kind": "company_website",
+    "url": "https://jobs.lever.co/bare-funeral-group",
+    "title": "Lever job board",
+    "publisher": "barecremation.com.au",
+    "retrieved_at": "2026-12-25T05:02:50.592Z",
+    "note": "The company's Lever job board, which its careers page links to, read through the board's public feed. Linked from https://bare.com.au/jobs."
+  },
+  {
+    "id": "earlywork-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://www.earlywork.co/careers",
+    "title": "Careers page",
+    "publisher": "earlywork.co",
+    "retrieved_at": "2026-12-25T05:02:55.148Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://www.earlywork.co/careers."
+  },
+  {
+    "id": "indebted-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://www.indebted.co/careers",
+    "title": "Careers page",
+    "publisher": "indebted.co",
+    "retrieved_at": "2026-12-25T05:02:55.620Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://www.indebted.co/careers."
+  },
+  {
+    "id": "me-and-u-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://www.meandu.com/careers",
+    "title": "Careers page",
+    "publisher": "meandu.com",
+    "retrieved_at": "2026-12-25T05:03:01.975Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://www.meandu.com/careers."
+  },
+  {
+    "id": "wisetech-global-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://wisetechglobal.com/careers/students-and-graduates/",
+    "title": "Careers page",
+    "publisher": "wisetechglobal.com",
+    "retrieved_at": "2026-12-25T05:03:17.078Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://wisetechglobal.com/careers/students-and-graduates/."
+  },
+  {
+    "id": "wotso-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://wotso.com/careers/",
+    "title": "Careers page",
+    "publisher": "wotso.com",
+    "retrieved_at": "2026-12-25T05:03:19.865Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://wotso.com/careers/."
+  },
+  {
+    "id": "suse-workday-jobs",
+    "kind": "company_website",
+    "url": "https://suse.wd3.myworkdayjobs.com/Jobsatsuse",
+    "title": "Workday job board",
+    "publisher": "suse.com",
+    "retrieved_at": "2026-12-25T05:03:30.910Z",
+    "note": "The company's Workday job board, which its careers page links to, read through the board's public feed. Linked from https://www.suse.com/careers/."
+  },
+  {
+    "id": "koala-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://careers.koala.com/jobs",
+    "title": "Careers page",
+    "publisher": "au.koala.com",
+    "retrieved_at": "2026-12-25T05:03:43.439Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://careers.koala.com/jobs."
+  },
+  {
+    "id": "eftsure-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://careers.eftsure.com/jobs",
+    "title": "Careers page",
+    "publisher": "eftsure.com",
+    "retrieved_at": "2026-12-25T05:03:58.058Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://careers.eftsure.com/jobs."
+  },
+  {
+    "id": "rapid7-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://careers.rapid7.com/jobs/search",
+    "title": "Careers page",
+    "publisher": "rapid7.com",
+    "retrieved_at": "2026-12-25T05:03:59.430Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://careers.rapid7.com/jobs/search."
   }
 ]

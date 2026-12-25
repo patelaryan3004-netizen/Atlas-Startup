@@ -143,6 +143,28 @@
     "added_at": "2026-11-19T13:55:17.763Z"
   },
   {
+    "id": "archa-careerspage-jobs",
+    "company_id": "archa",
+    "provider": "careerspage",
+    "token": "archa",
+    "board_url": "https://www.archa.com.au/careers",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"archa-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T05:02:18.046Z"
+  },
+  {
+    "id": "archer-materials-careerspage-jobs",
+    "company_id": "archer-materials",
+    "provider": "careerspage",
+    "token": "archer-materials",
+    "board_url": "https://www.archerx.com.au/careers",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"archer-materials-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T04:57:31.654Z"
+  },
+  {
     "id": "archistar-workable-jobs",
     "company_id": "archistar",
     "provider": "workable",
@@ -163,6 +185,17 @@
     "basis": "The company's own careers page links to this board (sources.json \"arkeus-rippling-jobs\", read 2026-11-19).",
     "note": "",
     "added_at": "2026-11-19T16:13:14.054Z"
+  },
+  {
+    "id": "arlula-careerspage-jobs",
+    "company_id": "arlula",
+    "provider": "careerspage",
+    "token": "arlula",
+    "board_url": "https://www.arlula.com/careers",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"arlula-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T04:59:14.747Z"
   },
   {
     "id": "askable-teamtailor-jobs",
@@ -220,6 +253,17 @@
     "added_at": "2026-11-13T02:27:35.633Z"
   },
   {
+    "id": "aus-bios-labs-careerspage-jobs",
+    "company_id": "aus-bios-labs",
+    "provider": "careerspage",
+    "token": "aus-bios-labs",
+    "board_url": "https://www.ausbioslabs.com/careers",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"aus-bios-labs-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T04:59:10.525Z"
+  },
+  {
     "id": "avolution-bamboohr-jobs",
     "company_id": "avolution",
     "provider": "bamboohr",
@@ -229,6 +273,17 @@
     "basis": "The company's own careers page links to this board (sources.json \"avolution-bamboohr-jobs\", read 2026-12-15).",
     "note": "",
     "added_at": "2026-12-15T06:36:51.675Z"
+  },
+  {
+    "id": "bare-lever-jobs",
+    "company_id": "bare",
+    "provider": "lever",
+    "token": "bare-funeral-group",
+    "board_url": "https://jobs.lever.co/bare-funeral-group",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"bare-lever-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T05:02:50.592Z"
   },
   {
     "id": "bellroy-greenhouse-jobs",
@@ -273,6 +328,28 @@
     "basis": "Confirmed through the employer on 2026-11-25: blackbird's job board showed \"Business Operations Lead\", the company's own lever feed lists that same job, and the board's name \"blinq\" is the company's name.",
     "note": "",
     "added_at": "2026-11-25T19:15:13.567Z"
+  },
+  {
+    "id": "block-earner-careerspage-jobs",
+    "company_id": "block-earner",
+    "provider": "careerspage",
+    "token": "block-earner",
+    "board_url": "https://blockearner.com.au/careers/",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"block-earner-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T04:55:50.970Z"
+  },
+  {
+    "id": "breaker-industries-ashby-jobs",
+    "company_id": "breaker-industries",
+    "provider": "ashby",
+    "token": "breaker",
+    "board_url": "https://jobs.ashbyhq.com/breaker",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"breaker-industries-ashby-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T04:56:17.021Z"
   },
   {
     "id": "bugcrowd-greenhouse-review",
@@ -386,6 +463,17 @@
     "added_at": "2026-11-19T13:56:40.272Z"
   },
   {
+    "id": "chirp-careerspage-jobs",
+    "company_id": "chirp",
+    "provider": "careerspage",
+    "token": "chirp",
+    "board_url": "https://www.trychirp.com/careers",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"chirp-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T05:00:32.496Z"
+  },
+  {
     "id": "civica-workable-jobs",
     "company_id": "civica",
     "provider": "workable",
@@ -395,6 +483,17 @@
     "basis": "The company's own careers page links to this board (sources.json \"civica-workable-jobs\", read 2026-11-19).",
     "note": "",
     "added_at": "2026-11-19T13:56:57.717Z"
+  },
+  {
+    "id": "cluey-learning-careerspage-jobs",
+    "company_id": "cluey-learning",
+    "provider": "careerspage",
+    "token": "cluey-learning",
+    "board_url": "https://clueylearning.com.au/about/careers/",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"cluey-learning-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T05:01:01.536Z"
   },
   {
     "id": "coates-group-lever-jobs",
@@ -514,6 +613,17 @@
     "added_at": "2026-12-22T13:46:03.659Z"
   },
   {
+    "id": "darwinium-careerspage-jobs",
+    "company_id": "darwinium",
+    "provider": "careerspage",
+    "token": "darwinium",
+    "board_url": "https://www.darwinium.com/careers",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"darwinium-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T05:01:48.005Z"
+  },
+  {
     "id": "deputy-lever-jobs",
     "company_id": "deputy",
     "provider": "lever",
@@ -523,6 +633,17 @@
     "basis": "Deputy's own careers page (https://www.deputy.com/au/careers) draws its \"Current job openings\" widget from this Lever board: both roles it shows link to jobs.lever.co/deputy/…, and the board's public feed lists exactly those two (read in a browser 2026-11-13; sources.json \"deputy-lever-jobs\").",
     "note": "",
     "added_at": "2026-11-13T04:28:05.700Z"
+  },
+  {
+    "id": "deteqt-careerspage-jobs",
+    "company_id": "deteqt",
+    "provider": "careerspage",
+    "token": "deteqt",
+    "board_url": "https://deteqt.tech/open-roles",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"deteqt-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T04:55:55.240Z"
   },
   {
     "id": "dovetail-ashby-jobs",
@@ -536,6 +657,39 @@
     "added_at": "2026-11-19T13:57:56.374Z"
   },
   {
+    "id": "droneshield-greenhouse-jobs",
+    "company_id": "droneshield",
+    "provider": "greenhouse",
+    "token": "droneshield",
+    "board_url": "https://boards.greenhouse.io/droneshield",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"droneshield-greenhouse-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T05:01:08.770Z"
+  },
+  {
+    "id": "duck-creek-technologies-workday-jobs",
+    "company_id": "duck-creek-technologies",
+    "provider": "workday",
+    "token": "duckcreek.wd1.duckcreekcareers",
+    "board_url": "https://duckcreek.wd1.myworkdayjobs.com/duckcreekcareers",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"duck-creek-technologies-workday-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T05:02:42.246Z"
+  },
+  {
+    "id": "earlywork-careerspage-jobs",
+    "company_id": "earlywork",
+    "provider": "careerspage",
+    "token": "earlywork",
+    "board_url": "https://www.earlywork.co/careers",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"earlywork-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T05:02:55.148Z"
+  },
+  {
     "id": "edrolo-breezy-jobs",
     "company_id": "edrolo",
     "provider": "breezy",
@@ -547,6 +701,17 @@
     "added_at": "2026-11-19T16:13:36.287Z"
   },
   {
+    "id": "eftsure-careerspage-jobs",
+    "company_id": "eftsure",
+    "provider": "careerspage",
+    "token": "eftsure",
+    "board_url": "https://careers.eftsure.com/jobs",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"eftsure-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T05:03:58.058Z"
+  },
+  {
     "id": "eidosmedia-bamboohr-jobs",
     "company_id": "eidosmedia",
     "provider": "bamboohr",
@@ -556,6 +721,17 @@
     "basis": "The company's own careers page links to this board (sources.json \"eidosmedia-bamboohr-jobs\", read 2026-11-25).",
     "note": "",
     "added_at": "2026-11-25T19:15:43.279Z"
+  },
+  {
+    "id": "elcom-careerspage-jobs",
+    "company_id": "elcom",
+    "provider": "careerspage",
+    "token": "elcom",
+    "board_url": "https://www.elcom.com.au/why-elcom/careers",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"elcom-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T05:01:48.731Z"
   },
   {
     "id": "emesent-lever-jobs",
@@ -591,6 +767,50 @@
     "added_at": "2026-11-19T13:54:04.997Z"
   },
   {
+    "id": "everlab-careerspage-jobs",
+    "company_id": "everlab",
+    "provider": "careerspage",
+    "token": "everlab",
+    "board_url": "https://careers.everlab.com.au/jobs",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"everlab-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T05:00:28.174Z"
+  },
+  {
+    "id": "expert360-careerspage-jobs",
+    "company_id": "expert360",
+    "provider": "careerspage",
+    "token": "expert360",
+    "board_url": "https://expert360.com/company/careers",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"expert360-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T04:57:04.552Z"
+  },
+  {
+    "id": "fastlane-careerspage-jobs",
+    "company_id": "fastlane",
+    "provider": "careerspage",
+    "token": "fastlane",
+    "board_url": "https://www.fastlane.ai/careers",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"fastlane-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T05:01:52.501Z"
+  },
+  {
+    "id": "fiskil-careerspage-jobs",
+    "company_id": "fiskil",
+    "provider": "careerspage",
+    "token": "fiskil",
+    "board_url": "https://www.fiskil.com/careers",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"fiskil-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T04:57:47.914Z"
+  },
+  {
     "id": "flexport-greenhouse-jobs",
     "company_id": "flexport",
     "provider": "greenhouse",
@@ -602,6 +822,39 @@
     "added_at": "2026-11-19T13:59:09.878Z"
   },
   {
+    "id": "flowgo-careerspage-jobs",
+    "company_id": "flowgo",
+    "provider": "careerspage",
+    "token": "flowgo",
+    "board_url": "https://flowgoai.com/careers",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"flowgo-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T04:56:30.307Z"
+  },
+  {
+    "id": "forward-careerspage-jobs",
+    "company_id": "forward",
+    "provider": "careerspage",
+    "token": "forward",
+    "board_url": "https://www.useforward.co/careers",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"forward-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T04:57:11.259Z"
+  },
+  {
+    "id": "frankieone-careerspage-jobs",
+    "company_id": "frankieone",
+    "provider": "careerspage",
+    "token": "frankieone",
+    "board_url": "https://careers.frankieone.com/jobs",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"frankieone-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T04:58:06.907Z"
+  },
+  {
     "id": "gentrack-pinpoint-jobs",
     "company_id": "gentrack",
     "provider": "pinpoint",
@@ -611,6 +864,39 @@
     "basis": "The company's own careers page links to this board (sources.json \"gentrack-pinpoint-jobs\", read 2026-11-19).",
     "note": "",
     "added_at": "2026-11-19T16:13:43.368Z"
+  },
+  {
+    "id": "geomoby-careerspage-jobs",
+    "company_id": "geomoby",
+    "provider": "careerspage",
+    "token": "geomoby",
+    "board_url": "https://geomoby.com/careers/",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"geomoby-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T04:59:22.099Z"
+  },
+  {
+    "id": "gilmour-space-technologies-careerspage-jobs",
+    "company_id": "gilmour-space-technologies",
+    "provider": "careerspage",
+    "token": "gilmour-space-technologies",
+    "board_url": "https://www.gspace.com/career",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"gilmour-space-technologies-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T04:57:10.776Z"
+  },
+  {
+    "id": "glamcorner-workable-jobs",
+    "company_id": "glamcorner",
+    "provider": "workable",
+    "token": "257295",
+    "board_url": "https://apply.workable.com/257295/",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"glamcorner-workable-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T04:59:18.178Z"
   },
   {
     "id": "go1-greenhouse-jobs",
@@ -698,6 +984,17 @@
     "added_at": "2026-11-19T14:00:08.003Z"
   },
   {
+    "id": "icetana-ai-careerspage-jobs",
+    "company_id": "icetana-ai",
+    "provider": "careerspage",
+    "token": "icetana-ai",
+    "board_url": "https://www.icetana.ai/careers",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"icetana-ai-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T04:59:34.213Z"
+  },
+  {
     "id": "immutable-lever-jobs",
     "company_id": "immutable",
     "provider": "lever",
@@ -718,6 +1015,28 @@
     "basis": "Confirmed through the employer on 2026-12-24: airtree's job board showed \"Enterprise Technology Engineer\", the company's own rippling feed lists that same job, and the board's name \"immutable\" is the company's name.",
     "note": "",
     "added_at": "2026-12-24T16:30:29.458Z"
+  },
+  {
+    "id": "indebted-careerspage-jobs",
+    "company_id": "indebted",
+    "provider": "careerspage",
+    "token": "indebted",
+    "board_url": "https://www.indebted.co/careers",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"indebted-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T05:02:55.620Z"
+  },
+  {
+    "id": "independent-reserve-careerspage-jobs",
+    "company_id": "independent-reserve",
+    "provider": "careerspage",
+    "token": "independent-reserve",
+    "board_url": "https://jobs.independentreserve.com/jobs/e962d524-e8f5-4983-9e10-9e9515cfd047",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"independent-reserve-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T05:02:25.452Z"
   },
   {
     "id": "investorhub-pinpoint-jobs",
@@ -753,6 +1072,28 @@
     "added_at": "2026-11-22T17:12:15.435Z"
   },
   {
+    "id": "janison-careerspage-jobs",
+    "company_id": "janison",
+    "provider": "careerspage",
+    "token": "janison",
+    "board_url": "https://www.janison.com/about/careers/",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"janison-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T05:01:50.022Z"
+  },
+  {
+    "id": "justfund-greenhouse-jobs",
+    "company_id": "justfund",
+    "provider": "greenhouse",
+    "token": "justfund_careers",
+    "board_url": "https://boards.greenhouse.io/justfund_careers",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"justfund-greenhouse-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T05:01:19.415Z"
+  },
+  {
     "id": "kantoko-ashby-jobs",
     "company_id": "kantoko",
     "provider": "ashby",
@@ -786,6 +1127,28 @@
     "added_at": "2026-11-13T02:27:35.633Z"
   },
   {
+    "id": "kimia-careerspage-jobs",
+    "company_id": "kimia",
+    "provider": "careerspage",
+    "token": "kimia",
+    "board_url": "https://kimia.ai/about",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"kimia-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T05:02:36.321Z"
+  },
+  {
+    "id": "koala-careerspage-jobs",
+    "company_id": "koala",
+    "provider": "careerspage",
+    "token": "koala",
+    "board_url": "https://careers.koala.com/jobs",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"koala-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T05:03:43.439Z"
+  },
+  {
     "id": "kolmeo-bamboohr-jobs",
     "company_id": "kolmeo",
     "provider": "bamboohr",
@@ -817,6 +1180,28 @@
     "basis": "The company's own careers page links to this board (sources.json \"learnosity-workable-jobs\", read 2026-11-19).",
     "note": "",
     "added_at": "2026-11-19T14:01:19.329Z"
+  },
+  {
+    "id": "legal-ready-careerspage-jobs",
+    "company_id": "legal-ready",
+    "provider": "careerspage",
+    "token": "legal-ready",
+    "board_url": "https://www.legalready.ai/careers/",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"legal-ready-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T04:56:01.514Z"
+  },
+  {
+    "id": "ligr-careerspage-jobs",
+    "company_id": "ligr",
+    "provider": "careerspage",
+    "token": "ligr",
+    "board_url": "https://www.ligrsystems.com/careers",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"ligr-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T05:02:09.482Z"
   },
   {
     "id": "lorikeet-ashby-jobs",
@@ -874,6 +1259,17 @@
     "added_at": "2026-11-19T16:13:55.031Z"
   },
   {
+    "id": "magentus-careerspage-jobs",
+    "company_id": "magentus",
+    "provider": "careerspage",
+    "token": "magentus",
+    "board_url": "https://www.magentus.com/careers/",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"magentus-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T04:59:52.218Z"
+  },
+  {
     "id": "marketplacer-bamboohr-jobs",
     "company_id": "marketplacer",
     "provider": "bamboohr",
@@ -894,6 +1290,39 @@
     "basis": "The company's own careers page links to this board (sources.json \"marloo-ashby-jobs\", read 2026-11-19).",
     "note": "",
     "added_at": "2026-11-19T14:01:55.685Z"
+  },
+  {
+    "id": "marmalade-payments-careerspage-jobs",
+    "company_id": "marmalade-payments",
+    "provider": "careerspage",
+    "token": "marmalade-payments",
+    "board_url": "https://www.marmalade.com.au/careers",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"marmalade-payments-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T04:58:00.132Z"
+  },
+  {
+    "id": "mathspace-workable-jobs",
+    "company_id": "mathspace",
+    "provider": "workable",
+    "token": "mathspace",
+    "board_url": "https://apply.workable.com/mathspace/",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"mathspace-workable-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T05:01:54.211Z"
+  },
+  {
+    "id": "me-and-u-careerspage-jobs",
+    "company_id": "me-and-u",
+    "provider": "careerspage",
+    "token": "me-and-u",
+    "board_url": "https://www.meandu.com/careers",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"me-and-u-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T05:03:01.975Z"
   },
   {
     "id": "merchantspring-workable-jobs",
@@ -918,6 +1347,17 @@
     "added_at": "2026-11-19T14:02:18.065Z"
   },
   {
+    "id": "moodle-bamboohr-jobs",
+    "company_id": "moodle",
+    "provider": "bamboohr",
+    "token": "moodle",
+    "board_url": "https://moodle.bamboohr.com/careers",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"moodle-bamboohr-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T05:01:53.607Z"
+  },
+  {
     "id": "morse-micro-ashby-jobs",
     "company_id": "morse-micro",
     "provider": "ashby",
@@ -940,6 +1380,17 @@
     "added_at": "2026-11-19T14:02:33.518Z"
   },
   {
+    "id": "myriota-careerspage-jobs",
+    "company_id": "myriota",
+    "provider": "careerspage",
+    "token": "myriota",
+    "board_url": "https://myriota.com/careers-and-culture/",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"myriota-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T04:56:21.167Z"
+  },
+  {
     "id": "neara-ashby-jobs",
     "company_id": "neara",
     "provider": "ashby",
@@ -951,6 +1402,28 @@
     "added_at": "2026-11-19T14:02:32.717Z"
   },
   {
+    "id": "nextdc-careerspage-jobs",
+    "company_id": "nextdc",
+    "provider": "careerspage",
+    "token": "nextdc",
+    "board_url": "https://www.nextdc.com/careers",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"nextdc-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T04:59:37.294Z"
+  },
+  {
+    "id": "nintex-careerspage-jobs",
+    "company_id": "nintex",
+    "provider": "careerspage",
+    "token": "nintex",
+    "board_url": "https://www.nintex.com/careers/jobs/",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"nintex-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T05:01:10.310Z"
+  },
+  {
     "id": "nomad-atomics-workable-jobs",
     "company_id": "nomad-atomics",
     "provider": "workable",
@@ -960,6 +1433,61 @@
     "basis": "The company's own careers page links to this board (sources.json \"nomad-atomics-workable-jobs\", read 2026-11-19).",
     "note": "",
     "added_at": "2026-11-19T14:02:46.037Z"
+  },
+  {
+    "id": "novalith-careerspage-jobs",
+    "company_id": "novalith",
+    "provider": "careerspage",
+    "token": "novalith",
+    "board_url": "https://novalith.com.au/careers",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"novalith-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T04:57:30.010Z"
+  },
+  {
+    "id": "operata-careerspage-jobs",
+    "company_id": "operata",
+    "provider": "careerspage",
+    "token": "operata",
+    "board_url": "https://operata.com/careers",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"operata-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T05:00:43.309Z"
+  },
+  {
+    "id": "pageup-careerspage-jobs",
+    "company_id": "pageup",
+    "provider": "careerspage",
+    "token": "pageup",
+    "board_url": "https://pupcareers.pageuppeople.com/jobs/search",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"pageup-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T04:58:45.365Z"
+  },
+  {
+    "id": "pay-com-au-careerspage-jobs",
+    "company_id": "pay-com-au",
+    "provider": "careerspage",
+    "token": "pay-com-au",
+    "board_url": "https://pay.com.au/careers/",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"pay-com-au-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T04:56:06.212Z"
+  },
+  {
+    "id": "pentana-solutions-careerspage-jobs",
+    "company_id": "pentana-solutions",
+    "provider": "careerspage",
+    "token": "pentana-solutions",
+    "board_url": "https://careers.pentanasolutions.com/jobs/3577-full-stack-engineer-hilversum",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"pentana-solutions-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T04:58:01.783Z"
   },
   {
     "id": "pet-circle-teamtailor-jobs",
@@ -982,6 +1510,50 @@
     "basis": "Confirmed from the company's own careers page, read in a browser (it links to this board); see scripts/jobsync-confirmed.json.",
     "note": "",
     "added_at": "2026-11-19T16:49:20.747Z"
+  },
+  {
+    "id": "powertec-careerspage-jobs",
+    "company_id": "powertec",
+    "provider": "careerspage",
+    "token": "powertec",
+    "board_url": "https://power-tec.com.au/jobs/",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"powertec-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T04:56:15.045Z"
+  },
+  {
+    "id": "pronto-software-careerspage-jobs",
+    "company_id": "pronto-software",
+    "provider": "careerspage",
+    "token": "pronto-software",
+    "board_url": "https://www.pronto.net/about-pronto-software/careers/",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"pronto-software-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T04:58:37.125Z"
+  },
+  {
+    "id": "propeller-aero-careerspage-jobs",
+    "company_id": "propeller-aero",
+    "provider": "careerspage",
+    "token": "propeller-aero",
+    "board_url": "https://www.propelleraero.com/careers/",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"propeller-aero-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T05:02:46.883Z"
+  },
+  {
+    "id": "prospa-careerspage-jobs",
+    "company_id": "prospa",
+    "provider": "careerspage",
+    "token": "prospa",
+    "board_url": "https://www.prospa.com/about-us/careers",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"prospa-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T05:00:24.011Z"
   },
   {
     "id": "prospection-bamboohr-jobs",
@@ -1039,6 +1611,17 @@
     "added_at": "2026-11-19T16:13:14.054Z"
   },
   {
+    "id": "rapid7-careerspage-jobs",
+    "company_id": "rapid7",
+    "provider": "careerspage",
+    "token": "rapid7",
+    "board_url": "https://careers.rapid7.com/jobs/search",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"rapid7-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T05:03:59.430Z"
+  },
+  {
     "id": "recordpoint-lever-jobs",
     "company_id": "recordpoint",
     "provider": "lever",
@@ -1061,6 +1644,39 @@
     "added_at": "2026-11-19T14:04:52.009Z"
   },
   {
+    "id": "relevance-ai-careerspage-jobs",
+    "company_id": "relevance-ai",
+    "provider": "careerspage",
+    "token": "relevance-ai",
+    "board_url": "https://relevanceai.com/partners",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"relevance-ai-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T04:56:46.249Z"
+  },
+  {
+    "id": "restoke-careerspage-jobs",
+    "company_id": "restoke",
+    "provider": "careerspage",
+    "token": "restoke",
+    "board_url": "https://www.restoke.ai/careers",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"restoke-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T05:02:40.014Z"
+  },
+  {
+    "id": "roborigger-careerspage-jobs",
+    "company_id": "roborigger",
+    "provider": "careerspage",
+    "token": "roborigger",
+    "board_url": "https://www.roborigger.com.au/careers",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"roborigger-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T04:58:36.143Z"
+  },
+  {
     "id": "rokt-workable-jobs",
     "company_id": "rokt",
     "provider": "workable",
@@ -1081,6 +1697,17 @@
     "basis": "The company's own careers page links to this board (sources.json \"roller-greenhouse-jobs\", read 2026-10-13).",
     "note": "",
     "added_at": "2026-11-13T02:27:35.633Z"
+  },
+  {
+    "id": "safety-champion-software-careerspage-jobs",
+    "company_id": "safety-champion-software",
+    "provider": "careerspage",
+    "token": "safety-champion-software",
+    "board_url": "https://www.safetychampion.com.au/careers/",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"safety-champion-software-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T04:58:39.261Z"
   },
   {
     "id": "safetyculture-ashby-jobs",
@@ -1116,6 +1743,17 @@
     "added_at": "2026-11-19T16:14:14.314Z"
   },
   {
+    "id": "scratch-careerspage-jobs",
+    "company_id": "scratch",
+    "provider": "careerspage",
+    "token": "scratch",
+    "board_url": "https://www.scratchpetfood.com.au/careers/",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"scratch-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T04:58:28.183Z"
+  },
+  {
     "id": "secure-code-warrior-lever-jobs",
     "company_id": "secure-code-warrior",
     "provider": "lever",
@@ -1125,6 +1763,39 @@
     "basis": "Confirmed through the employer on 2026-11-19: airtree's job board showed \"Channel Manager, North America Midwest (with LATAM Partner Coverage)\", the company's own lever feed lists that same job, and the board's name \"securecodewarrior\" is the company's name.",
     "note": "",
     "added_at": "2026-11-19T16:23:11.310Z"
+  },
+  {
+    "id": "sensen-careerspage-jobs",
+    "company_id": "sensen",
+    "provider": "careerspage",
+    "token": "sensen",
+    "board_url": "https://sensen.ai/company/careers/",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"sensen-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T04:58:25.829Z"
+  },
+  {
+    "id": "shaype-careerspage-jobs",
+    "company_id": "shaype",
+    "provider": "careerspage",
+    "token": "shaype",
+    "board_url": "https://www.shaype.com/careers/technical-product-owner-northern-ireland-jd",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"shaype-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T05:00:54.140Z"
+  },
+  {
+    "id": "shiftcare-workable-jobs",
+    "company_id": "shiftcare",
+    "provider": "workable",
+    "token": "469749",
+    "board_url": "https://apply.workable.com/469749/",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"shiftcare-workable-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T04:56:05.499Z"
   },
   {
     "id": "shippit-bamboohr-jobs",
@@ -1182,6 +1853,39 @@
     "added_at": "2026-11-19T14:06:33.608Z"
   },
   {
+    "id": "superstat-careerspage-jobs",
+    "company_id": "superstat",
+    "provider": "careerspage",
+    "token": "superstat",
+    "board_url": "https://www.superstatsport.com/careers",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"superstat-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T05:01:28.610Z"
+  },
+  {
+    "id": "suse-workday-jobs",
+    "company_id": "suse",
+    "provider": "workday",
+    "token": "suse.wd3.Jobsatsuse",
+    "board_url": "https://suse.wd3.myworkdayjobs.com/Jobsatsuse",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"suse-workday-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T05:03:30.910Z"
+  },
+  {
+    "id": "swarmfarm-robotics-careerspage-jobs",
+    "company_id": "swarmfarm-robotics",
+    "provider": "careerspage",
+    "token": "swarmfarm-robotics",
+    "board_url": "https://www.swarmfarm.com/about/careers",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"swarmfarm-robotics-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T04:57:56.162Z"
+  },
+  {
     "id": "syenta-ashby-jobs",
     "company_id": "syenta",
     "provider": "ashby",
@@ -1191,6 +1895,17 @@
     "basis": "The company's own careers page links to this board (sources.json \"syenta-ashby-jobs\", read 2026-11-19).",
     "note": "",
     "added_at": "2026-11-19T14:06:45.103Z"
+  },
+  {
+    "id": "syncrowin-careerspage-jobs",
+    "company_id": "syncrowin",
+    "provider": "careerspage",
+    "token": "syncrowin",
+    "board_url": "https://syncrowin.com.au/careers",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"syncrowin-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T05:02:06.072Z"
   },
   {
     "id": "tally-group-bamboohr-jobs",
@@ -1204,6 +1919,17 @@
     "added_at": "2026-11-21T16:51:50.202Z"
   },
   {
+    "id": "tank-stream-labs-careerspage-jobs",
+    "company_id": "tank-stream-labs",
+    "provider": "careerspage",
+    "token": "tank-stream-labs",
+    "board_url": "https://www.tankstreamlabs.com/careers",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"tank-stream-labs-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T05:02:00.410Z"
+  },
+  {
     "id": "total-synergy-rippling-jobs",
     "company_id": "total-synergy",
     "provider": "rippling",
@@ -1213,6 +1939,17 @@
     "basis": "The company's own careers page links to this board (sources.json \"total-synergy-rippling-jobs\", read 2026-11-19).",
     "note": "",
     "added_at": "2026-11-19T16:14:13.472Z"
+  },
+  {
+    "id": "trace-careerspage-jobs",
+    "company_id": "trace",
+    "provider": "careerspage",
+    "token": "trace",
+    "board_url": "https://www.our-trace.com/we-are-hiring",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"trace-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T04:57:27.940Z"
   },
   {
     "id": "traild-lever-jobs",
@@ -1248,6 +1985,17 @@
     "added_at": "2026-11-19T16:14:18.641Z"
   },
   {
+    "id": "vc-antler-careerspage-jobs",
+    "company_id": "vc-antler",
+    "provider": "careerspage",
+    "token": "vc-antler",
+    "board_url": "https://antler.applytojob.com/apply",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"vc-antler-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T04:55:47.362Z"
+  },
+  {
     "id": "vc-investible-rippling-jobs",
     "company_id": "vc-investible",
     "provider": "rippling",
@@ -1257,6 +2005,17 @@
     "basis": "The company's own careers page links to this board (sources.json \"vc-investible-rippling-jobs\", read 2026-11-19).",
     "note": "",
     "added_at": "2026-11-19T16:28:36.420Z"
+  },
+  {
+    "id": "vexev-careerspage-jobs",
+    "company_id": "vexev",
+    "provider": "careerspage",
+    "token": "vexev",
+    "board_url": "https://www.vexev.com/work-with-us",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"vexev-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T05:00:47.933Z"
   },
   {
     "id": "vgw-greenhouse-jobs",
@@ -1281,6 +2040,17 @@
     "added_at": "2026-11-13T02:27:35.633Z"
   },
   {
+    "id": "visory-careerspage-jobs",
+    "company_id": "visory",
+    "provider": "careerspage",
+    "token": "visory",
+    "board_url": "https://www.visory.com.au/careers",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"visory-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T04:58:39.850Z"
+  },
+  {
     "id": "vow-ashby-jobs",
     "company_id": "vow",
     "provider": "ashby",
@@ -1290,6 +2060,17 @@
     "basis": "The company's own careers page links to this board (sources.json \"vow-ashby-jobs\", read 2026-11-19).",
     "note": "",
     "added_at": "2026-11-19T14:08:08.901Z"
+  },
+  {
+    "id": "waterman-workspaces-careerspage-jobs",
+    "company_id": "waterman-workspaces",
+    "provider": "careerspage",
+    "token": "waterman-workspaces",
+    "board_url": "https://www.waterman.com.au/careers/",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"waterman-workspaces-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T05:02:08.865Z"
   },
   {
     "id": "who-gives-a-crap-greenhouse-review",
@@ -1327,6 +2108,28 @@
     "added_at": "2026-11-19T16:13:15.167Z"
   },
   {
+    "id": "wisetech-global-careerspage-jobs",
+    "company_id": "wisetech-global",
+    "provider": "careerspage",
+    "token": "wisetech-global",
+    "board_url": "https://wisetechglobal.com/careers/students-and-graduates/",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"wisetech-global-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T05:03:17.078Z"
+  },
+  {
+    "id": "wotso-careerspage-jobs",
+    "company_id": "wotso",
+    "provider": "careerspage",
+    "token": "wotso",
+    "board_url": "https://wotso.com/careers/",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"wotso-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T05:03:19.865Z"
+  },
+  {
     "id": "xero-ashby-jobs",
     "company_id": "xero",
     "provider": "ashby",
@@ -1336,6 +2139,17 @@
     "basis": "Confirmed through the employer on 2026-12-18: accel's job board showed \"Head of Integrated Marketing\", the company's own ashby feed lists that same job, and the board's name \"xero\" is the company's name.",
     "note": "",
     "added_at": "2026-12-18T15:47:43.867Z"
+  },
+  {
+    "id": "yellow-canary-careerspage-jobs",
+    "company_id": "yellow-canary",
+    "provider": "careerspage",
+    "token": "yellow-canary",
+    "board_url": "https://www.yellowcanary.com.au/careers/roles",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"yellow-canary-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T04:57:35.999Z"
   },
   {
     "id": "zeller-lever-jobs",
@@ -1386,5 +2200,16 @@
       }
     ],
     "checked_at": "2026-12-19T15:02:39.967Z"
+  },
+  {
+    "id": "zscaler-careerspage-jobs",
+    "company_id": "zscaler",
+    "provider": "careerspage",
+    "token": "zscaler",
+    "board_url": "https://www.zscaler.com/careers",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"zscaler-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T05:01:13.830Z"
   }
 ]

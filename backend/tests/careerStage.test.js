@@ -125,14 +125,16 @@ describe('what a description says about who the role is for', () => {
     expect(earlyCareerSignals(undefined)).toBeNull();
     expect(earlyCareerSignals('No prior experience with our tools is needed, but you should have 6 years of experience in the field overall, more words.')).toMatchObject({ years_min: 6 });
   });
-  it('is read from the feeds that carry a description, and kept as facts, not as text', async () => {
+  it('is read from the feeds that carry a description, and kept as facts, with only a short excerpt of the text', async () => {
     const lever = [{ id: 'a1', text: 'Operations Associate', hostedUrl: 'https://jobs.lever.co/acme/a1', createdAt: Date.parse('2026-08-04T00:00:00Z'), categories: { location: 'Sydney', team: 'Ops', commitment: 'Full-time' },
       descriptionPlain: 'Join us as an associate. We welcome recent graduates and you need 0-2 years of experience. A long enough description for the reader.' }];
     const w = scriptedWeb({ 'https://api.lever.co/v0/postings/acme?mode=json&limit=50&skip=0': { status: 200, body: JSON.stringify(lever), headers: { 'content-type': 'application/json' } } });
     const fetcher = createFetcher({ fetchImpl: w.fetchImpl, resolveHost: async () => ['93.184.216.34'], sleep: async () => {}, now: () => NOW });
     const read = await readSource({ id: 'acme-lever-jobs', company_id: 'acme', provider: 'lever', token: 'acme' }, { fetcher, now: NOW, companyWebsite: 'https://acme.com.au', sleep: async () => {} });
     expect(read.postings[0].signals).toEqual({ years_min: 0, years_max: 2, graduate_welcome: true, early_career: true });
-    expect(JSON.stringify(read.postings[0])).not.toMatch(/long enough description/);
+    // The only text kept is the opening excerpt the role's page shows, capped; the full description is never stored.
+    expect(read.postings[0].excerpt.length).toBeLessThanOrEqual(601);
+    expect(Object.keys(read.postings[0]).filter((k) => /description/i.test(k))).toEqual([]);
   });
 });
 

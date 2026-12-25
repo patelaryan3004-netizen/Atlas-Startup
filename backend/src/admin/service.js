@@ -30,6 +30,7 @@ import {
 import { INVESTOR_ISSUES } from '../models/investorReview.js';
 import { requireRole } from './roles.js';
 import { createJobRunner } from './jobs.js';
+import { coverageReport } from '../jobsync/coverageReport.js';
 import { HttpError, BadRequestError, NotFoundError, ConflictError } from './errors.js';
 
 const ID_RE = /^[a-z0-9][a-z0-9-]{0,119}$/;
@@ -124,6 +125,7 @@ export function createAdminService({ dir, now = Date.now, fetcherFactory = () =>
     suggestions: (actor, page = {}) => read(actor, (ds) => listSuggestions(ds, page)),
     queue: (actor) => read(actor, (ds) => queuePanel(ds, now())),
     imports: (actor) => read(actor, (ds) => importsPanel(ds)),
+    hiringCoverage: (actor) => read(actor, (ds) => coverageReport(ds, { now: now() })),
     scheduler: (actor) => read(actor, (ds) => schedulerPanel(ds, now())),
     audit: (actor, filters) => read(actor, (ds) => auditPage(ds, filters)),
     job: (actor) => { requireRole(actor, 'read'); return jobs.current(); },

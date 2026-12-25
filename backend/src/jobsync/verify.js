@@ -6,6 +6,7 @@ import { employerMap } from './employers.js';
 import { workPlaces } from './locations.js';
 import { allowedHosts, PROVIDERS } from './adapters.js';
 import { duplicateKey } from './dedupe.js';
+import { BOARD_HOSTS } from './pageJobs.js';
 import { canonicalUrl } from './canonical.js';
 import { FetchPolicyError } from '../discovery/http.js';
 
@@ -80,7 +81,9 @@ export function verifyData(ds, { now = Date.now() } = {}) {
     if (j.provider && PROVIDERS[j.provider]) {
       const site = employers.get(j.company_id)?.website ?? '';
       const host = hostOf(u);
-      if (!allowedHosts(j.provider, site).some((h) => host === h || host.endsWith(`.${h}`))) bad('link', j.id, `the application address (${host}) is neither ${j.provider}'s nor the company's own`);
+      // A role read off a careers page may be on that page's own address (a company's second domain) or on a hosted board the page hands applications to.
+      const listing = j.provider === 'careerspage' ? [...BOARD_HOSTS, hostOf((ds.job_sources ?? []).find((s) => s.id === j.source_id)?.board_url ?? '').replace(/^www\./, '')].filter(Boolean) : [];
+      if (![...allowedHosts(j.provider, site), ...listing].some((h) => host === h || host.endsWith(`.${h}`))) bad('link', j.id, `the application address (${host}) is neither ${j.provider}'s nor the company's own`);
     }
   }
 

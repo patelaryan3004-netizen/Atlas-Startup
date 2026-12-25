@@ -66,11 +66,11 @@ export function regionOf(location) {
 const BOARDS = [
   [/greenhouse\.io/, 'Greenhouse'], [/lever\.co/, 'Lever'], [/ashbyhq\.com/, 'Ashby'], [/workable\.com/, 'Workable'], [/recruitee\.com/, 'Recruitee'],
   [/smartrecruiters\.com/, 'SmartRecruiters'], [/bamboohr\.com/, 'BambooHR'], [/teamtailor\.com/, 'Teamtailor'], [/pinpointhq\.com/, 'Pinpoint'],
-  [/rippling\.com/, 'Rippling'], [/breezy\.hr/, 'Breezy'],
+  [/rippling\.com/, 'Rippling'], [/breezy\.hr/, 'Breezy'], [/myworkdayjobs\.com/, 'Workday'],
 ];
 const boardOf = (url) => { try { const host = new URL(url).hostname; return BOARDS.find(([re]) => re.test(host))?.[1] ?? null; } catch (e) { return null; } };
 const hostOf = (url) => { try { return new URL(url).hostname.replace(/^www\./, ''); } catch (e) { return null; } };
-const PROVIDER_NAMES = { greenhouse: 'Greenhouse', lever: 'Lever', workable: 'Workable', ashby: 'Ashby', recruitee: 'Recruitee', smartrecruiters: 'SmartRecruiters', breezy: 'Breezy', pinpoint: 'Pinpoint', bamboohr: 'BambooHR', teamtailor: 'Teamtailor', rippling: 'Rippling' };
+const PROVIDER_NAMES = { greenhouse: 'Greenhouse', lever: 'Lever', workable: 'Workable', ashby: 'Ashby', recruitee: 'Recruitee', smartrecruiters: 'SmartRecruiters', breezy: 'Breezy', pinpoint: 'Pinpoint', bamboohr: 'BambooHR', teamtailor: 'Teamtailor', rippling: 'Rippling', workday: 'Workday', careerspage: 'Company careers page' };
 
 const dayOf = (iso) => String(iso ?? '').slice(0, 10);
 export const daysSince = (iso, now) => Math.floor((now - Date.parse(iso)) / 86400000);
@@ -120,7 +120,7 @@ export function presentJob(job, card, now = Date.now(), health = null) {
     status: job.status, posted_at: job.posted_at ?? null,
     // What the hiring desk is built on: the work places the employer advertised, the three dates apart, and what the sync last said about the role's board.
     work: { places: where.places.map(({ label, au, city }) => ({ label, au, city })), cities: where.cities, remote_au: where.remoteAu, remote_evidence: where.evidence, arrangement: where.arrangement },
-    team: job.team ?? null, first_seen_at: job.first_seen_at ?? null, last_confirmed_at: lastConfirmed, lifecycle: job.status,
+    team: job.team ?? null, excerpt: job.excerpt ?? null, first_seen_at: job.first_seen_at ?? null, last_confirmed_at: lastConfirmed, lifecycle: job.status,
     confirmation: job.status === 'open' ? confirmationOf(job, now) : null,
     provider: job.provider ?? null, provider_name: job.provider ? PROVIDER_NAMES[job.provider] ?? job.provider : null,
     source_health: health ? { last_success_at: health.last_success_at ?? null, last_attempt_at: health.last_attempt_at ?? null, failing: (health.consecutive_failures ?? 0) > 0, error: health.last_error?.code ?? null } : null,
