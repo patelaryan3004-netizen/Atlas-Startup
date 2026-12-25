@@ -18,6 +18,7 @@ export function boardOf(url) {
   if (/(^|\.)lever\.co$/.test(host) && first) return { provider: 'lever', token: first };
   if (host === 'apply.workable.com' && first) return { provider: 'workable', token: first };
   if (host === 'jobs.ashbyhq.com' && first) return { provider: 'ashby', token: first };
+  if (/\.wd\d+\.myworkdayjobs\.com$/.test(host)) { const site = u.pathname.split('/').filter(Boolean).find((x) => !/^[a-z]{2}-[A-Z]{2}$/.test(x)); if (site && site !== 'wday') return { provider: 'workday', token: `${host.split('.')[0]}.${host.split('.')[1]}.${site}` }; }
   if (/\.recruitee\.com$/.test(host)) return { provider: 'recruitee', token: host.split('.')[0] };
   if (/smartrecruiters\.com$/.test(host) && first) return { provider: 'smartrecruiters', token: first };
   const tenant = host.split('.')[0];
@@ -40,7 +41,8 @@ export function buildCatalogue(ds, { review = [], at = new Date().toISOString() 
   for (const s of ds.sources ?? []) {
     const m = SOURCE_ID.exec(s.id);
     if (!m || !companies.has(m[1])) continue;
-    const board = boardOf(s.url);
+    // A company's own listing page is its own board: the address is the company's, and the token is the company's id.
+    const board = m[2] === 'careerspage' ? { provider: 'careerspage', token: m[1] } : boardOf(s.url);
     if (!board || board.provider !== m[2]) continue;
     const prior = kept.get(s.id);
     rows.push({

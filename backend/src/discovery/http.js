@@ -168,7 +168,7 @@ export function createFetcher({
 
   // One request, never following a redirect itself. The single robots.txt read per
   // site is not paced, so it does not delay the first page.
-  async function single(url, accept, minMs, { paced = true, headers = {} } = {}) {
+  async function single(url, accept, minMs, { paced = true, headers = {}, body = null } = {}) {
     const u = checkUrl(url);
     if (coolingDown.has(u.hostname)) refuse('rate_limited', `${u.hostname} asked us to slow down; leaving it alone for this run`, url);
     let addresses;
@@ -177,7 +177,7 @@ export function createFetcher({
     if (paced) await pace(u.hostname, minMs);
     log.requests.push({ url });
     try {
-      return await fetchImpl(u.href, { method: 'GET', redirect: 'manual', headers: { ...headers, 'user-agent': userAgent, accept }, signal: AbortSignal.timeout(timeoutMs) });
+      return await fetchImpl(u.href, { method: body == null ? 'GET' : 'POST', ...(body == null ? {} : { body }), redirect: 'manual', headers: { ...headers, ...(body == null ? {} : { 'content-type': 'application/json' }), 'user-agent': userAgent, accept }, signal: AbortSignal.timeout(timeoutMs) });
     } catch (err) {
       return refuse(err.name === 'TimeoutError' ? 'timeout' : 'network_error', err.message, url);
     }
@@ -242,7 +242,7 @@ export function createFetcher({
   // along a redirect to another site, and never as a cookie or a replacement user agent.
   // binary: the body is a picture (or another file that is not text): it comes back as `body`, a Buffer, under the same rules and the same size cap.
   // maxBytes: a larger cap for this one request (a provider's feed that carries every job's full description), never larger than 25 MB.
-  async function get(url, { accept = 'text/html,application/xhtml+xml;q=0.9', allow = ['text/html', 'application/xhtml+xml'], headers = {}, binary = false, maxBytes: cap = null } = {}) {
+  async function get(url, { accept = 'text/html,application/xhtml+xml;q=0.9', allow = ['text/html', 'application/xhtml+xml'], headers = {}, binary = false, maxBytes: cap = null, body = null } = {}) {
     const limit = Number.isFinite(cap) && cap > maxBytes ? Math.min(cap, 25000000) : maxBytes;
     let current = url;
     const firstOrigin = (() => { try { return new URL(url).origin; } catch { return null; } })();
@@ -257,8 +257,9 @@ export function createFetcher({
         const delay = crawlDelay(entry.robots, productToken);
         if (delay != null) minMs = Math.min(maxDelayMs, Math.max(minMs, delay * 1000));
       }
-      const res = await single(current, accept, minMs, { headers: u.origin === firstOrigin ? extra : {} });
+      const res = await single(current, accept, minMs, { headers: u.origin === firstOrigin ? extra : {}, body });
       if ([301, 302, 303, 307, 308].includes(res.status)) {
+        if (body != null) refuse('http_error', `HTTP ${res.status}: a posted query is not followed elsewhere`, current);
         const location = res.headers.get('location');
         if (!location) refuse('http_error', `HTTP ${res.status} without a location`, current);
         current = new URL(location, current).href;

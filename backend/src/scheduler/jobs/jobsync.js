@@ -52,7 +52,9 @@ export async function runJobSync(ctx, { budget, limit = DEFAULT_MAX_BOARDS, only
     let read = null;
     let failure = null;
     try {
-      read = await readSource(source, { fetcher, now: now(), companyWebsite: websites.get(source.company_id) ?? '', ...readOptions });
+      // A listing page is told which roles are held from it, so one that drops off the listing is asked for at its own address before it is let go.
+      const known = source.provider === 'careerspage' ? ds.jobs.filter((j) => j.source_id === source.id && j.status === 'open').map((j) => j.apply_url) : undefined;
+      read = await readSource(known ? { ...source, known_urls: known, company_name: employerMap(ds).get(source.company_id)?.name } : source, { fetcher, now: now(), companyWebsite: websites.get(source.company_id) ?? '', ...readOptions });
     } catch (err) {
       failure = err instanceof SyncError ? err : new SyncError('network', String(err?.message ?? err).slice(0, 200));
     }
