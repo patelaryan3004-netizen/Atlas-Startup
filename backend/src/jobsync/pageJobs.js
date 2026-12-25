@@ -33,7 +33,7 @@ const NEVER = /\/(?:blog|news|insights|articles?|resources|case-stud|customers?|
 // A role's page named for it: /job-video-editor, /careers-senior-designer.
 const JOB_SLUG = /\/(?:job|role|vacancy|position|hiring)-[a-z0-9-]{4,}\/?$/i;
 // Hosted job boards a careers page hands applications to: a role's page may be on one of these as well as on the company's own site.
-const BOARD_HOSTS = ['workable.com', 'lever.co', 'greenhouse.io', 'ashbyhq.com', 'applytojob.com', 'bamboohr.com', 'teamtailor.com', 'recruitee.com', 'livehire.com', 'jobadder.com', 'elmotalent.com.au', 'employmenthero.com', 'zohorecruit.com', 'zohorecruit.com.au', 'personio.com', 'personio.de', 'breezy.hr', 'myworkdayjobs.com', 'hirehive.com', 'jobvite.com', 'icims.com', 'successfactors.com', 'pinpointhq.com'];
+export const BOARD_HOSTS = ['workable.com', 'lever.co', 'greenhouse.io', 'ashbyhq.com', 'applytojob.com', 'bamboohr.com', 'teamtailor.com', 'recruitee.com', 'livehire.com', 'jobadder.com', 'elmotalent.com.au', 'employmenthero.com', 'zohorecruit.com', 'zohorecruit.com.au', 'personio.com', 'personio.de', 'breezy.hr', 'myworkdayjobs.com', 'hirehive.com', 'jobvite.com', 'icims.com', 'successfactors.com', 'pinpointhq.com'];
 const FILE = /\.(?:png|jpe?g|gif|svg|webp|zip|mp4|css|js|ico|docx?|xlsx?)(?:$|\?)/i;
 
 export const CLOSED_TEXT = /\b(?:(?:this )?(?:position|role|job|vacancy) (?:has been|is now|is) (?:filled|closed)|no longer (?:accepting applications|available|open|hiring)|applications? (?:for this (?:role|position) )?(?:are |is |have |has )?(?:now )?closed)\b/i;
