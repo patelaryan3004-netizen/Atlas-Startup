@@ -5,7 +5,7 @@ import { SUPPORTED, UNSUPPORTED_REASONS } from '../jobsync/providers.js';
 import { CITIES } from '../jobsync/locations.js';
 import { isStartupLeadWaiting } from '../models/jobDiscovery.js';
 
-const PAGE_LIMIT = 600; // a board of a few hundred roles is one small answer; a bigger one would be paged
+const PAGE_LIMIT = 3000; // every open role is in this one answer (about 2 KB a role); past this it would have to be paged
 const LAPSED_LIMIT = 400;
 
 const latest = (values) => values.filter(Boolean).sort().at(-1) ?? null;

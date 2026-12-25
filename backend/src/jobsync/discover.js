@@ -300,6 +300,12 @@ export async function discoverCompany(company, { fetcher, now = Date.now, readOp
   } else row.listing = verified.some((v) => v.listed > 0) ? 'jobs' : 'none_stated';
   row.ats = [...row.boards, ...survey.others].find((b) => b.provider !== 'careers_page')?.provider ?? null;
 
+  // A light look reads one page: a job board the full look found elsewhere on the site is still there as far as we know.
+  if (site.light && !verified.length && !row.boards.length && ['unsupported_provider', 'board_unreadable'].includes(prior?.outcome)) {
+    Object.assign(row, { boards: prior.boards, ats: prior.ats, listing: prior.listing, careers_url: prior.careers_url });
+    return { ...done(prior.outcome, prior.note), verified: [] };
+  }
+
   if (verified.length) return { ...done('board', verified[0].provider === 'careerspage' ? `${verified[0].listed} role(s) read from the company's own page ${verified[0].url}.` : `The company's own page links to ${verified.map((v) => `${ALL_PROVIDERS.find((p) => p.id === v.provider)?.name ?? v.provider} (${v.listed} listed)`).join(', ')}.`), verified };
   const readable = row.boards.filter((b) => b.supported);
   if (row.listing === 'none_stated') return { ...done('no_openings', `Its careers page (${row.careers_url}) says there are no open roles.`), verified: [] };

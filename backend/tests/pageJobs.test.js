@@ -2,6 +2,7 @@
 import { describe, it, expect } from 'vitest';
 import { readListing, readJobPage, looksLikeRoleTitle, inlineRoles } from '../src/jobsync/pageJobs.js';
 import { FetchPolicyError } from '../src/discovery/http.js';
+import { discoverCompany } from '../src/jobsync/discover.js';
 import { coverageReport, coverageCsv } from '../src/jobsync/coverageReport.js';
 
 const NOW = Date.parse('2026-12-25T00:00:00Z');
@@ -70,6 +71,17 @@ describe('reading a listing page', () => {
     const gone = await read({ [LIST]: page('<p>Jobs</p>') }, { known: [held] });
     expect(gone.postings).toEqual([]);
     expect(readJobPage(roleHtml('Engineer', '<p>This position has been filled.</p>'), held, { now: NOW })).toBeNull();
+  });
+});
+
+describe('a light look between full ones', () => {
+  const company = { id: 'acme', name: 'Acme', website: 'https://acme.com.au' };
+  const prior = { full_scan_at: '2026-12-24T00:00:00.000Z', careers_url: LIST, outcome: 'unsupported_provider', note: 'on SmartRecruiters', boards: [{ provider: 'smartrecruiters', supported: false }], ats: 'smartrecruiters', listing: 'unclear' };
+  it('asks only for the careers page, and keeps what the full look found elsewhere on the site', async () => {
+    const fetcher = fetcherFor({ [LIST]: page('<p>Come and work with us.</p>') });
+    const r = await discoverCompany(company, { fetcher, now: () => NOW, prior });
+    expect([...new Set(fetcher.calls)]).toEqual([LIST]);
+    expect(r).toMatchObject({ outcome: 'unsupported_provider', ats: 'smartrecruiters', full_scan_at: prior.full_scan_at });
   });
 });
 
