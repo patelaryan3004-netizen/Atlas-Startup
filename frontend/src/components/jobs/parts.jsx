@@ -174,6 +174,13 @@ export function RoleDetail({ role, now, saved, onToggle, onClose }) {
           <Fact label="Last confirmed">{role.last_confirmed_at ? `${fullDay(role.last_confirmed_at)}${confirmedDay === 'today' ? ' (today)' : ''}` : ''}</Fact>
         </dl>
 
+        {role.excerpt && (
+          <>
+            <h3 className="jd-h3">From the employer&rsquo;s listing</h3>
+            <p className="jd-why">{role.excerpt}</p>
+          </>
+        )}
+
         <p className="jd-why">{role.why_listed}</p>
 
         <div className="jd-detail-foot">
@@ -214,7 +221,7 @@ export function Coverage({ sync, onClose }) {
         <button type="button" className="modal-close" aria-label="Close" onClick={onClose}><CloseIcon size={20} /></button>
         <h2 id={titleId} className="jd-detail-title">Feed coverage</h2>
         <p className="jd-why">
-          Still Early refreshes the board twice a day, at 8:10 am and 8:10 pm Melbourne time, by reading each employer&rsquo;s own public job board. A new role appears after the next successful refresh, not the moment
+          Still Early refreshes the board twice a day, at 8:10 am and 8:10 pm Melbourne time, by reading each employer&rsquo;s own job board or careers page. A new role appears after the next successful refresh, not the moment
           the employer posts it, and a failed read never closes a role.
           {dir ? ` Every company in the directory has been looked at for a job board: ${dir.with_board.toLocaleString('en-AU')} of ${dir.looked_at.toLocaleString('en-AU')} ${dir.with_board === 1 ? 'has' : 'have'} one the refresh reads. The rest are listed below by why, and the board never says it covers them.` : ' This is not every company in the directory: only the boards below are read.'}
         </p>
@@ -229,7 +236,7 @@ export function Coverage({ sync, onClose }) {
           {(sync?.covered ?? []).map((b) => (
             <li key={`${b.company}-${b.provider}`}>
               <span>{b.company}</span>
-              <span className="jd-cov-meta">{b.provider} · {b.roles} open {b.roles === 1 ? 'role' : 'roles'}{b.failing ? ' · could not be read at the last check' : b.last_success_at ? '' : ' · not read yet'}</span>
+              <span className="jd-cov-meta">{b.provider === 'careerspage' ? 'careers page' : b.provider} · {b.roles} open {b.roles === 1 ? 'role' : 'roles'}{b.failing ? ' · could not be read at the last check' : b.last_success_at ? '' : ' · not read yet'}</span>
             </li>
           ))}
         </ul>

@@ -251,6 +251,7 @@ const LOADERS = {
   queue: () => api.get('/api/queue'),
   imports: () => api.get('/api/imports'),
   scheduler: () => api.get('/api/scheduler'),
+  hiring: () => api.get('/api/hiring-coverage'),
   audit: () => api.get(`/api/audit?limit=${S.ui.auditLimit}&${auditQuery()}`),
   job: () => api.get('/api/job'),
 };
@@ -272,7 +273,7 @@ async function load(name, { quiet = false } = {}) {
   render(name);
 }
 const refresh = (...names) => Promise.all(names.map((name) => load(name, { quiet: true })));
-const refreshAll = () => refresh('overview', 'candidates', 'conflicts', 'suggestions', 'missing', 'locations', 'investors', 'duplicates', 'queue', 'imports', 'scheduler', 'audit');
+const refreshAll = () => refresh('overview', 'candidates', 'conflicts', 'suggestions', 'missing', 'locations', 'investors', 'duplicates', 'queue', 'imports', 'scheduler', 'hiring', 'audit');
 const slotOf = (name) => S.data[name]?.value ?? null;
 
 // ======================================================================= the page frame
@@ -288,6 +289,7 @@ const SECTIONS = [
   { id: 'queue', nav: 'Enrichment', title: 'Enrichment queue', def: 'Company websites waiting to be read, one at a time. Reading obeys robots.txt and each site’s terms, and never goes near LinkedIn.' },
   { id: 'imports', nav: 'Imports', title: 'Failed imports', def: 'Sources that failed the last time discovery ran, and enrichment tasks that failed. Acknowledge a failure once someone has looked.' },
   { id: 'scheduler', nav: 'Scheduler', title: 'Scheduled refresh', def: 'What keeps the directory current. Six jobs each look at their own kind of fact at their own pace, politely, and write down every run, including the ones that found nothing. This page only shows them.' },
+  { id: 'hiring', nav: 'Hiring', title: 'Hiring coverage', def: 'Every company and venture firm, and whether the twice-daily refresh can see its open roles. Nothing is left off: one that cannot be read says why.' },
   { id: 'audit', nav: 'Audit', title: 'Audit trail', def: 'Every action taken here, newest first, with who did it and why. Rows cannot be edited or deleted.' },
 ];
 
@@ -2437,6 +2439,41 @@ function schedulerRuns(s) {
     })));
 }
 
+// ======================================================================= hiring coverage
+
+const HIRING_TONE = { hiring: 'ok', no_openings: 'muted', no_au_openings: 'muted', check_failing: 'bad', unsupported_ats: 'warn', unreadable_list: 'warn', unreachable: 'bad', no_website: 'warn', not_checked: 'warn' };
+const webLink = (url, label) => (safeHref(url) ? h('a', { href: safeHref(url), target: '_blank', rel: 'noopener noreferrer' }, label) : h('span', { class: 'muted' }, '—'));
+const HIRING_PAGE = 50;
+
+function renderHiring() {
+  const body = $('#body-hiring');
+  if (!body) return;
+  S.ui.hiringStatus ??= 'all'; S.ui.hiringQuery ??= ''; S.ui.hiringShown ??= HIRING_PAGE;
+  keepFocus(body, () => body.replaceChildren(view('hiring', (c) => {
+    const s = c.summary;
+    const facts = [['Companies and firms', s.total], ['Checked', s.checked], ['Careers page found', s.with_careers_page], ['On a job-board provider', s.with_ats], ['With open roles', s.with_open_roles], ['No current openings', s.no_openings], ['Could not be checked', s.not_checkable], ['Need attention', s.needs_attention], ['Open roles', s.active_jobs], ['New since the refresh before last', s.new_jobs], ['Closed roles on record', s.closed_jobs]];
+    const q = S.ui.hiringQuery.toLowerCase();
+    const rows = c.rows.filter((r) => (S.ui.hiringStatus === 'all' || r.status === S.ui.hiringStatus) && (!q || `${r.company} ${r.domain ?? ''} ${r.ats ?? ''}`.toLowerCase().includes(q)));
+    const options = [['all', `All statuses (${n(s.total)})`], ...Object.entries(c.statuses).filter(([k]) => s.by_status[k]).map(([k, label]) => [k, `${label} (${n(s.by_status[k])})`])];
+    const select = h('select', { class: 'select', 'aria-label': 'Show companies by status', 'data-fk': 'hiring-status', on: { change: () => { S.ui.hiringStatus = select.value; S.ui.hiringShown = HIRING_PAGE; renderHiring(); } } },
+      options.map(([v, label]) => h('option', { value: v, selected: v === S.ui.hiringStatus }, label)));
+    const search = textInput({ placeholder: 'Company, domain or provider', 'aria-label': 'Search the coverage table', value: S.ui.hiringQuery, 'data-fk': 'hiring-query' });
+    search.addEventListener('input', debounce(() => { S.ui.hiringQuery = search.value.trim(); S.ui.hiringShown = HIRING_PAGE; renderHiring(); }, 300));
+    const shown = Math.min(S.ui.hiringShown, rows.length);
+    return h('div', {},
+      h('p', {}, s.last_refresh ? `Last refresh: ${fmtDateTime(s.last_refresh)}.` : 'No refresh has been recorded yet.'),
+      grid({ caption: 'Hiring coverage totals', columns: [{ label: 'Measure' }, { label: 'Count', cls: 'num' }], rows: facts.map(([label, value]) => [label, h('span', { class: 'num' }, n(value))]) }),
+      h('div', { class: 'toolbar' }, h('div', {}, select), h('div', { class: 'search' }, icon('search', 16), search), h('p', { class: 'toolbar__note' }, `${n(rows.length)} of ${n(c.rows.length)}`)),
+      rows.length ? grid({
+        caption: 'Hiring coverage by company', wide: true,
+        columns: [{ label: 'Company' }, { label: 'Website' }, { label: 'Careers page' }, { label: 'ATS' }, { label: 'Active jobs', cls: 'num' }, { label: 'Last checked' }, { label: 'Status' }],
+        rows: rows.slice(0, shown).map((r) => [h('div', {}, h('b', {}, r.company), r.kind === 'investor' ? h('div', { class: 'sub' }, 'Venture firm') : null), webLink(r.website, r.domain), webLink(r.careers_url, 'Open'), r.ats ?? '—', h('span', { class: 'num' }, n(r.active_jobs)), whenCell(r.last_checked),
+          h('div', {}, chip(r.status_label, HIRING_TONE[r.status] ?? 'muted', true), r.note ? h('div', { class: 'sub' }, clip(r.note, 140)) : null)]),
+      }) : emptyBox('No company matches.'),
+      pager(shown, rows.length, () => { S.ui.hiringShown += HIRING_PAGE; renderHiring(); }, 'hiring', HIRING_PAGE));
+  })));
+}
+
 // ======================================================================= audit trail
 
 const AUDIT_GROUPS = [['', 'Everything'], ['candidate', 'Candidates'], ['conflict', 'Conflicts'], ['suggestion', 'Suggestions'], ['enrichment', 'Enrichment'], ['import', 'Imports'], ['scheduler', 'Scheduled jobs'], ['company', 'Companies'], ['investor', 'Investors'], ['investment', 'Investments'], ['person', 'People']];
@@ -2494,7 +2531,7 @@ const RENDER = {
   overview: () => { renderTiles(); renderNav(); renderQuality(); renderLocations(); },
   candidates: () => { renderDiscovered(); renderNav(); },
   conflicts: renderConflicts, suggestions: renderSuggestions, missing: renderQuality, duplicates: renderQuality, locations: renderLocations, investors: renderInvestors,
-  queue: renderQueue, job: renderQueue, imports: renderImports, scheduler: () => { renderScheduler(); renderNav(); }, audit: renderAudit,
+  queue: renderQueue, job: renderQueue, imports: renderImports, scheduler: () => { renderScheduler(); renderNav(); }, audit: renderAudit, hiring: renderHiring,
 };
 function render(name) { if (S.me && !S.signedOut) RENDER[name]?.(); }
 
@@ -2543,7 +2580,7 @@ function signOut(notice) {
 let watching = false;
 function start() {
   buildShell();
-  for (const name of ['overview', 'candidates', 'conflicts', 'suggestions', 'missing', 'locations', 'investors', 'duplicates', 'queue', 'imports', 'scheduler', 'audit', 'job']) load(name);
+  for (const name of ['overview', 'candidates', 'conflicts', 'suggestions', 'missing', 'locations', 'investors', 'duplicates', 'queue', 'imports', 'scheduler', 'hiring', 'audit', 'job']) load(name);
   if (!watching) {
     watching = true; // coming back to the tab after a while shows what changed meanwhile
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && S.me && !S.signedOut && Date.now() - (S.refreshedAt ?? 0) > 120000) refreshAll(); });

@@ -120,6 +120,7 @@ export function createAdminApp({ service, authenticator, limiter, securityLog, u
   get('/api/suggestions', (actor, req) => service.suggestions(actor, { field: word(req.query.field), ...pageOf(req) }));
   get('/api/queue', (actor) => service.queue(actor));
   get('/api/imports', (actor) => service.imports(actor));
+  get('/api/hiring-coverage', (actor) => service.hiringCoverage(actor));
   get('/api/scheduler', (actor) => service.scheduler(actor));
   get('/api/job', (actor) => service.job(actor));
   get('/api/audit', (actor, req) => service.audit(actor, {

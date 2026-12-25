@@ -4,6 +4,7 @@
 //   npm run jobsync -- sources [--write]     the catalogue of employer boards: approved ones from sources.json, the pilot's named-but-unconfirmed ones in review
 //   npm run jobsync -- status                where every board stands: last whole read, failures, next try, roles held
 //   npm run jobsync -- read <source-id>      read one board now and show what it WOULD do to the roles; writes nothing
+//   npm run jobsync -- coverage [--status s] [--csv file]   every company and venture firm with its hiring status
 //   npm run jobsync -- board                 the hiring desk's counts, as the API will serve them
 //   npm run jobsync -- discover [--all|--limit N|--company a,b] [--force] [--plan]   find the job board of companies from their own websites (see src/jobsync/discover.js)
 //   npm run jobsync -- network [--all] [--limit N]   read Innovation Bay now: its board's sample and company list (this half-day's slice, or every company with --all), matched against the directory
@@ -17,7 +18,7 @@
 //
 // Add --data <dir> to work on a copy of the data files.
 import path from 'node:path';
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { snapshot, transact } from '../src/models/store.js';
 import { jobSyncFetcher } from '../src/jobsync/fetcher.js';
@@ -26,6 +27,7 @@ import { readSource, SyncError, SUPPORTED } from '../src/jobsync/adapters.js';
 import { applyRead } from '../src/jobsync/engine.js';
 import { buildCatalogue, coverage } from '../src/jobsync/sources.js';
 import { buildBoard } from '../src/network/board.js';
+import { coverageReport, coverageCsv } from '../src/jobsync/coverageReport.js';
 import { execFileSync } from 'node:child_process';
 import { appendFileSync } from 'node:fs';
 import { compareJobs, compareHealth, compareLedgers, worthCommitting } from '../src/jobsync/changes.js';
@@ -114,6 +116,15 @@ export async function main(argv, { out = console.log, now = Date.now, fetcher: i
         out(`${id}: could not be read (${err.code}): ${err.message}`);
         return 2;
       }
+    }
+    case 'coverage': {
+      // Every company and venture firm with its hiring status. --csv <file> writes the table; --status <key> lists those rows.
+      const { ds } = await snapshot(dir, { now });
+      const report = coverageReport(ds, { now: now() });
+      if (typeof flags.csv === 'string') { await writeFile(flags.csv, coverageCsv(report), 'utf8'); out(`wrote ${report.rows.length} row(s) to ${flags.csv}`); }
+      if (typeof flags.status === 'string') for (const r of report.rows.filter((x) => x.status === flags.status)) out(`  ${r.company.padEnd(34)} ${(r.careers_url ?? r.website ?? '').padEnd(60)} ${r.ats ?? ''}`);
+      out(JSON.stringify(report.summary, null, 1));
+      return 0;
     }
     case 'board': {
       const { ds } = await snapshot(dir, { now });
@@ -246,7 +257,7 @@ reason=${verdict.reason}
 `);
       return 0;
     }
-    default: throw new Error(`unknown command "${command}": sources, status, read, board, discover, network, portfolio, leads, confirmed, slot, verify, meaningful`);
+    default: throw new Error(`unknown command "${command}": sources, status, read, coverage, board, discover, network, portfolio, leads, confirmed, slot, verify, meaningful`);
   }
 }
 
