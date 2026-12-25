@@ -1852,5 +1852,37 @@
     "leads_waiting": 143,
     "stopped_for": null,
     "last_success_at": "2026-12-25T05:03:59.430Z"
+  },
+  {
+    "id": "health-20261225055546503",
+    "at": "2026-12-25T05:55:46.503Z",
+    "trigger": "ci",
+    "slot": "2026-12-25 manual",
+    "companies_with_sources": 182,
+    "boards_approved": 183,
+    "boards_polled": 183,
+    "boards_unsupported": 0,
+    "boards_ok": 181,
+    "boards_failed": 3,
+    "boards_held_empty": 0,
+    "boards_needing_attention": [
+      "bivacor-ashby-jobs"
+    ],
+    "open_roles": 567,
+    "open_roles_companies": 109,
+    "new_roles": 0,
+    "closed_roles": 0,
+    "roles_listed_again": 0,
+    "duplicates_removed": 0,
+    "duplicates_hidden": 0,
+    "companies_eligible": 936,
+    "companies_looked_at": 936,
+    "companies_with_board": 181,
+    "companies_for_review": 678,
+    "vc_boards_checked": 15,
+    "vc_boards_readable": 7,
+    "leads_waiting": 143,
+    "stopped_for": null,
+    "last_success_at": "2026-12-25T05:55:45.396Z"
   }
 ]
