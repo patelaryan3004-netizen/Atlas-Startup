@@ -16,7 +16,8 @@ export function boardOf(url) {
   const host = u.hostname.toLowerCase();
   if (/(^|\.)greenhouse\.io$/.test(host) && first) return { provider: 'greenhouse', token: first };
   if (/(^|\.)lever\.co$/.test(host) && first) return { provider: 'lever', token: first };
-  if (host === 'apply.workable.com' && first) return { provider: 'workable', token: first };
+  // /j/<code> is a short link to one job: it names no board.
+  if (host === 'apply.workable.com' && first && first.length > 1) return { provider: 'workable', token: first };
   if (host === 'jobs.ashbyhq.com' && first) return { provider: 'ashby', token: first };
   if (/\.wd\d+\.myworkdayjobs\.com$/.test(host)) { const site = u.pathname.split('/').filter(Boolean).find((x) => !/^[a-z]{2}-[A-Z]{2}$/.test(x)); if (site && site !== 'wday') return { provider: 'workday', token: `${host.split('.')[0]}.${host.split('.')[1]}.${site}` }; }
   if (/\.recruitee\.com$/.test(host)) return { provider: 'recruitee', token: host.split('.')[0] };

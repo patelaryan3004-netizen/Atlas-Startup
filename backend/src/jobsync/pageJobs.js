@@ -11,6 +11,7 @@ import { FetchPolicyError } from '../discovery/http.js';
 import { redactContacts } from '../models/contact.js';
 import { canonicalUrl } from './canonical.js';
 import { earlyCareerSignals } from './signals.js';
+import { isGenericListing } from '../network/jobs.js';
 import { slugify } from '../models/company.js';
 
 export const MAX_JOB_PAGES = 60;
@@ -19,9 +20,11 @@ export const EXCERPT_CHARS = 600;
 
 const ROLE_WORDS = /\b(?:engineer|developer|manager|analyst|designer|scientist|consultant|specialist|co-?ordinator|director|lead|head of|officer|associate|assistant|intern(?:ship)?|graduate|executive|representative|accountant|advis[eo]r|architect|technician|recruiter|marketer|administrator|operator|strategist|researcher|counsel|lawyer|solicitor|nurse|doctor|clinician|therapist|pharmacist|physiotherapist|geologist|electrician|fitter|mechanic|driver|chef|barista|writer|editor|producer|controller|president|partnerships?|account exec(?:utive)?|bdr|sdr|tester|devops|programmer|planner|buyer|supervisor|apprentice|trainee|teacher|tutor|coach|installer|welder|labourer|estimator|surveyor|bookkeeper|paralegal|receptionist|underwriter|broker|trader|chemist|biologist|physicist|metallurgist|drafter|machinist|technologist|sales|marketing|operations|cfo|cto|coo)\b/i;
 const NOT_A_ROLE = /^(?:our|meet|why|how|what|about|the team|join|life at|view|see|read|learn|explore|all|back|apply|careers?|jobs?|open|current|contact|privacy|terms|home|blog|news|log ?in|sign)\b|\?$|\b(?:case study|webinar|whitepaper|report|podcast|story|stories|solutions|services|platform|software for|for (?:business|teams|engineers|developers|managers|sales|marketing))\b/i;
+// A department's name on its own heads a section, not a role.
+const DEPARTMENT_ONLY = /^(?:sales|marketing|operations|partnerships?|engineering|design|product|finance|people|support|growth)(?: (?:&|and) \w+)?$/i;
 export function looksLikeRoleTitle(text) {
   const t = String(text ?? '').trim();
-  return t.length >= 4 && t.length <= 110 && ROLE_WORDS.test(t) && !NOT_A_ROLE.test(t) && t.split(/\s+/).length <= 14;
+  return t.length >= 4 && t.length <= 110 && !DEPARTMENT_ONLY.test(t) && !/\bcareers at\b/i.test(t) && ROLE_WORDS.test(t) && !NOT_A_ROLE.test(t) && t.split(/\s+/).length <= 14;
 }
 
 // Paths that are a role's own page, and ones that never are.
@@ -40,6 +43,7 @@ const APPLY_SIGNAL = /\bapply (?:now|today|here|online|for (?:this|the) (?:role|
 const AU_PLACES = /\b(Sydney|Melbourne|Brisbane|Perth|Adelaide|Canberra|Hobart|Darwin|Gold Coast|Newcastle|Wollongong|Geelong|Sunshine Coast|Townsville|Cairns|Ballarat|Bendigo|Toowoomba|Launceston|New South Wales|Queensland|Western Australia|South Australia|Tasmania|Australia)\b/g;
 const OTHER_PLACES = /\b(San Francisco|New York|London|Singapore|Auckland|Wellington|Manila|Bangalore|Bengaluru|Toronto|Berlin|Austin|Los Angeles|Boston|Chicago|Seattle|Hong Kong|Tokyo|Dubai|United States|United Kingdom|New Zealand|India|Philippines|Vietnam|Europe)\b/g;
 
+const ABROAD_IN_TITLE = /\b(?:Northern Ireland|Belfast|Ireland|United Kingdom|London|United States|North America|Canada|New Zealand|Auckland|NZ|Singapore|India|Philippines|Manila|Vietnam|Europe|Germany|Japan)\b/;
 const clean = (v, max = 200) => (typeof v === 'string' && v.trim() ? decodeEntities(stripTags(v)).replace(/\s+/g, ' ').trim().slice(0, max) : null);
 const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, '').toLowerCase(); } catch (e) { return ''; } };
 const within = (url, hosts) => { const h = hostOf(url); return hosts.some((a) => h === a || h.endsWith(`.${a}`)); };
@@ -65,7 +69,8 @@ const salaryText = (text) => /(?:AUD|A\$|\$)\s?\d{2,3}(?:,\d{3}|\s?[kK])(?:\s*(?
 function placesIn(text) {
   const stated = /\b(?:location|based in|based|office)\s*[:\-–]\s*([^|•\n]{3,80})/i.exec(text)?.[1] ?? '';
   const scope = stated.match(AU_PLACES) || stated.match(OTHER_PLACES) ? stated : text.slice(0, 700);
-  const au = [...new Set(scope.match(AU_PLACES) ?? [])];
+  // In running text a bare "Australia" is usually about the company ("Australia's leading ..."), so only a stated location line makes it the role's place.
+  const au = [...new Set(scope.match(AU_PLACES) ?? [])].filter((p) => scope === stated || p !== 'Australia');
   const other = [...new Set(scope.match(OTHER_PLACES) ?? [])];
   const labels = au.filter((p) => p !== 'Australia').map((p) => `${p}, Australia`);
   if (!labels.length && au.includes('Australia')) labels.push('Australia');
@@ -210,7 +215,10 @@ export async function readListing(listingUrl, { fetcher, now = Date.now(), home 
   const seen = new Set();
   const skipped = [];
   const add = (job, canonical) => {
-    if (!canonical || !theirs(job)) return;
+    if (!canonical || !theirs(job) || isGenericListing(job.title) || /\bcareers at\b/i.test(job.title)) return;
+    // A title that names a place outside Australia is believed over a label that puts the role in Australia.
+    const abroad = job.title.match(ABROAD_IN_TITLE);
+    if (abroad && !job.title.match(AU_PLACES)) job = { ...job, labels: [abroad[0]], workplaceType: null };
     const id = idOf(canonical);
     if (seen.has(id)) return;
     seen.add(id);

@@ -6,7 +6,7 @@ import { SUPPORTED } from './providers.js';
 export const STATUSES = {
   hiring: 'Monitored: open roles',
   no_openings: 'Monitored: no current openings',
-  no_au_openings: 'Monitored: no open roles in Australia',
+  no_au_openings: 'Monitored: roles listed, none stated as in Australia',
   check_failing: 'Monitored: last check failed',
   unsupported_ats: 'Needs attention: job board we cannot read',
   unreadable_list: 'Needs attention: careers page found, roles not readable',

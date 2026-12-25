@@ -46,6 +46,8 @@ describe('shipped data files', () => {
     for (const board of ds.job_sources.filter((b) => b.status === 'approved')) {
       const row = ds.sources.find((s) => s.id === board.id);
       expect(row, `${board.id} has no sources.json row`).toBeTruthy();
+      // A company's own listing page is the board itself: the row must point at the same page.
+      if (board.provider === 'careerspage') { expect(row.url, board.id).toBe(board.board_url); continue; }
       expect(boardOf(row.url)?.token, `${board.id}: its sources.json row names another board`).toBe(board.token);
     }
   });
