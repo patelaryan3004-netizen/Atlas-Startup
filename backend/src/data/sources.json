@@ -18952,5 +18952,41 @@
     "publisher": "rapid7.com",
     "retrieved_at": "2026-12-25T05:03:59.430Z",
     "note": "The company's own listing of its roles, read from the page itself. Linked from https://careers.rapid7.com/jobs/search."
+  },
+  {
+    "id": "cape-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://www.getcape.io/about/careers",
+    "title": "Careers page",
+    "publisher": "getcape.io",
+    "retrieved_at": "2026-12-25T16:42:55.296Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://www.getcape.io/about/careers."
+  },
+  {
+    "id": "skyciv-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://skyciv.com/careers-at-skyciv/",
+    "title": "Careers page",
+    "publisher": "skyciv.com",
+    "retrieved_at": "2026-12-25T16:43:07.412Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://skyciv.com/careers-at-skyciv/."
+  },
+  {
+    "id": "instant-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://instant.one/careers/",
+    "title": "Careers page",
+    "publisher": "instant.one",
+    "retrieved_at": "2026-12-25T16:43:14.894Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://instant.one/careers/."
+  },
+  {
+    "id": "brighte-careerspage-jobs",
+    "kind": "company_website",
+    "url": "https://brighte.com.au/careers/",
+    "title": "Careers page",
+    "publisher": "brighte.com.au",
+    "retrieved_at": "2026-12-25T16:43:20.146Z",
+    "note": "The company's own listing of its roles, read from the page itself. Linked from https://brighte.com.au/careers/."
   }
 ]

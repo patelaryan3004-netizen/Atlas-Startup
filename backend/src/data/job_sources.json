@@ -352,6 +352,17 @@
     "added_at": "2026-12-25T04:56:17.021Z"
   },
   {
+    "id": "brighte-careerspage-jobs",
+    "company_id": "brighte",
+    "provider": "careerspage",
+    "token": "brighte",
+    "board_url": "https://brighte.com.au/careers/",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"brighte-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T16:43:20.146Z"
+  },
+  {
     "id": "bugcrowd-greenhouse-review",
     "company_id": "bugcrowd",
     "provider": "greenhouse",
@@ -439,6 +450,17 @@
       }
     ],
     "checked_at": "2026-12-20T15:20:48.361Z"
+  },
+  {
+    "id": "cape-careerspage-jobs",
+    "company_id": "cape",
+    "provider": "careerspage",
+    "token": "cape",
+    "board_url": "https://www.getcape.io/about/careers",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"cape-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T16:42:55.296Z"
   },
   {
     "id": "carma-pinpoint-jobs",
@@ -1037,6 +1059,17 @@
     "basis": "The company's own careers page links to this board (sources.json \"independent-reserve-careerspage-jobs\", read 2026-12-25).",
     "note": "",
     "added_at": "2026-12-25T05:02:25.452Z"
+  },
+  {
+    "id": "instant-careerspage-jobs",
+    "company_id": "instant",
+    "provider": "careerspage",
+    "token": "instant",
+    "board_url": "https://instant.one/careers/",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"instant-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T16:43:14.894Z"
   },
   {
     "id": "investorhub-pinpoint-jobs",
@@ -1820,6 +1853,17 @@
     "added_at": "2026-11-19T16:23:12.834Z"
   },
   {
+    "id": "skyciv-careerspage-jobs",
+    "company_id": "skyciv",
+    "provider": "careerspage",
+    "token": "skyciv",
+    "board_url": "https://skyciv.com/careers-at-skyciv/",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"skyciv-careerspage-jobs\", read 2026-12-25).",
+    "note": "",
+    "added_at": "2026-12-25T16:43:07.412Z"
+  },
+  {
     "id": "sonder-greenhouse-jobs",
     "company_id": "sonder",
     "provider": "greenhouse",
@@ -2080,7 +2124,7 @@
     "board_url": "https://boards.greenhouse.io/whogivesacrap",
     "status": "review",
     "basis": "Named by AirTree Ventures's job board (Payroll Coordinator (Freelance/Part-time) links to greenhouse board \"whogivesacrap\"). Not yet confirmed from Who Gives a Crap's own careers page or through its own feed, so it is not read.",
-    "note": "2026-12-18: The employer's own feed (11 listed) does not list the job the venture board showed (\"Payroll Coordinator (Freelance/Part-time)\"): it may have closed.",
+    "note": "2026-12-25: The employer's own feed (8 listed) does not list the job the venture board showed (\"Payroll Coordinator (Freelance/Part-time)\"): it may have closed.",
     "added_at": "2026-12-03T11:25:22.762Z",
     "sighted": [
       {
@@ -2094,7 +2138,7 @@
         "title": "Director of Lifecycle Marketing (Fixed Term Contract)"
       }
     ],
-    "checked_at": "2026-12-18T15:47:42.989Z"
+    "checked_at": "2026-12-25T16:29:32.472Z"
   },
   {
     "id": "willow-rippling-jobs",

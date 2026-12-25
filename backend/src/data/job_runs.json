@@ -18108,5 +18108,175 @@
       }
     },
     "error": null
+  },
+  {
+    "id": "jr-20261225162930984-jobsync",
+    "tick_id": "tick-20261225162930714",
+    "job": "jobsync",
+    "trigger": "ci",
+    "by": "github-actions",
+    "mode": null,
+    "dry_run": false,
+    "started_at": "2026-12-25T16:29:30.984Z",
+    "finished_at": "2026-12-25T16:49:44.144Z",
+    "status": "partial",
+    "due": 937,
+    "processed": 935,
+    "changed": 4,
+    "failed": 2,
+    "deferred": 0,
+    "requests": 562,
+    "budget": {
+      "max_requests": 300,
+      "max_sites": 40,
+      "max_minutes": 25,
+      "stopped_for": null
+    },
+    "summary": "179 board(s) read whole, 2 could not be read (roles left as they were); no role changed; 756 company website(s) looked at, 4 new job board(s) found",
+    "details": {
+      "totals": {
+        "added": 0,
+        "updated": 612,
+        "reopened": 0,
+        "adopted": 0,
+        "hidden": 0,
+        "archived": 0,
+        "duplicates": 0,
+        "out_of_scope": 1541,
+        "listed": 2153
+      },
+      "boards_read": 179,
+      "boards": [
+        {
+          "id": "duck-creek-technologies-workday-jobs",
+          "outcome": "failed",
+          "error": "network",
+          "message": "robots.txt could not be read (robots.txt is unavailable (HTTP 429))"
+        },
+        {
+          "id": "suse-workday-jobs",
+          "outcome": "failed",
+          "error": "network",
+          "message": "robots.txt could not be read (robots.txt is unavailable (HTTP 429))"
+        }
+      ],
+      "unsupported": [],
+      "stopped_for": null,
+      "vc": {
+        "due": 0,
+        "checked": 0,
+        "readable": 0,
+        "sighted": 0,
+        "known": 0,
+        "review_boards": 0,
+        "leads": 0,
+        "own_boards": 0,
+        "roles_added": 0,
+        "errors": 0
+      },
+      "network": {
+        "due": 0,
+        "checked": 0,
+        "sighted": 0,
+        "known": 0,
+        "review_boards": 0,
+        "leads": 0,
+        "profiles_read": 0,
+        "in_directory": 0,
+        "hiring_hints": 0,
+        "already_queued": 0,
+        "new_leads": 0,
+        "investor_leads": 0,
+        "settled": 0,
+        "errors": 0,
+        "stopped": null
+      },
+      "portfolio": {
+        "due": 0,
+        "checked": 0,
+        "listed": 0,
+        "new": 0,
+        "read": 0,
+        "errors": 0,
+        "entries": 0,
+        "in_directory": 0,
+        "already_queued": 0,
+        "same_name": 0,
+        "rejected_by_check": 0,
+        "new_leads": 0,
+        "rechecked": 0,
+        "now_australian": 0,
+        "unread": [],
+        "layout_changed": [],
+        "stopped": null
+      },
+      "confirm": {
+        "due": 1,
+        "checked": 1,
+        "approved": [],
+        "kept": 1,
+        "errors": 0
+      },
+      "discovery": {
+        "eligible": 936,
+        "due": 756,
+        "read": 756,
+        "boards": 4,
+        "roles_added": 5,
+        "outcomes": {
+          "no_website": 37,
+          "careers_page_only": 234,
+          "no_openings": 41,
+          "no_careers_found": 350,
+          "unreadable": 64,
+          "board": 4,
+          "unsupported_provider": 15,
+          "board_unreadable": 11
+        },
+        "errors": 0,
+        "stopped": false,
+        "reconciled": 0,
+        "deferred": 0
+      },
+      "dedupe": {
+        "removed": 0,
+        "released": 0,
+        "hidden": 0,
+        "groups": 0
+      },
+      "health": {
+        "id": "health-20261225164943090",
+        "at": "2026-12-25T16:49:43.090Z",
+        "trigger": "ci",
+        "slot": "2026-12-26 manual",
+        "companies_with_sources": 186,
+        "boards_approved": 187,
+        "boards_polled": 187,
+        "boards_unsupported": 0,
+        "boards_ok": 183,
+        "boards_failed": 2,
+        "boards_held_empty": 0,
+        "boards_needing_attention": [
+          "bivacor-ashby-jobs"
+        ],
+        "open_roles": 572,
+        "open_roles_companies": 112,
+        "new_roles": 5,
+        "closed_roles": 0,
+        "roles_listed_again": 0,
+        "duplicates_removed": 0,
+        "duplicates_hidden": 0,
+        "companies_eligible": 936,
+        "companies_looked_at": 936,
+        "companies_with_board": 185,
+        "companies_for_review": 673,
+        "vc_boards_checked": 0,
+        "vc_boards_readable": 7,
+        "leads_waiting": 143,
+        "stopped_for": null,
+        "last_success_at": "2026-12-25T16:43:20.146Z"
+      }
+    },
+    "error": null
   }
 ]
