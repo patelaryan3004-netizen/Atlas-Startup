@@ -18448,5 +18448,181 @@
       }
     },
     "error": null
+  },
+  {
+    "id": "jr-20261226153907456-jobsync",
+    "tick_id": "tick-20261226153907128",
+    "job": "jobsync",
+    "trigger": "ci",
+    "by": "github-actions",
+    "mode": null,
+    "dry_run": false,
+    "started_at": "2026-12-26T15:39:07.456Z",
+    "finished_at": "2026-12-26T16:04:19.319Z",
+    "status": "partial",
+    "due": 948,
+    "processed": 810,
+    "changed": 0,
+    "failed": 3,
+    "deferred": 135,
+    "requests": 593,
+    "budget": {
+      "max_requests": 300,
+      "max_sites": 40,
+      "max_minutes": 25,
+      "stopped_for": null
+    },
+    "summary": "184 board(s) read whole, 3 could not be read (roles left as they were); no role changed; 7 venture board(s) checked; 21 network company page(s) read; 618 company website(s) looked at, 0 new job board(s) found, 135 still due",
+    "details": {
+      "totals": {
+        "added": 0,
+        "updated": 617,
+        "reopened": 0,
+        "adopted": 0,
+        "hidden": 0,
+        "archived": 0,
+        "duplicates": 0,
+        "out_of_scope": 1550,
+        "listed": 2167
+      },
+      "boards_read": 184,
+      "boards": [
+        {
+          "id": "bivacor-ashby-jobs",
+          "outcome": "failed",
+          "error": "gone",
+          "message": "The feed answered 404: the board is not there"
+        },
+        {
+          "id": "safety-champion-software-careerspage-jobs",
+          "outcome": "failed",
+          "error": "refused",
+          "message": "HTTP 403: access-controlled, so not retried or worked around"
+        },
+        {
+          "id": "suse-workday-jobs",
+          "outcome": "failed",
+          "error": "network",
+          "message": "robots.txt could not be read (robots.txt is unavailable (HTTP 429))"
+        }
+      ],
+      "unsupported": [],
+      "stopped_for": null,
+      "vc": {
+        "due": 7,
+        "checked": 7,
+        "readable": 6,
+        "sighted": 120,
+        "known": 57,
+        "review_boards": 0,
+        "leads": 0,
+        "own_boards": 0,
+        "roles_added": 0,
+        "errors": 0
+      },
+      "network": {
+        "due": 1,
+        "checked": 1,
+        "sighted": 20,
+        "known": 10,
+        "review_boards": 0,
+        "leads": 0,
+        "profiles_read": 21,
+        "in_directory": 2,
+        "hiring_hints": 0,
+        "already_queued": 11,
+        "new_leads": 0,
+        "investor_leads": 0,
+        "settled": 0,
+        "errors": 0,
+        "stopped": null
+      },
+      "portfolio": {
+        "due": 0,
+        "checked": 0,
+        "listed": 0,
+        "new": 0,
+        "read": 0,
+        "errors": 0,
+        "entries": 0,
+        "in_directory": 0,
+        "already_queued": 0,
+        "same_name": 0,
+        "rejected_by_check": 0,
+        "new_leads": 0,
+        "rechecked": 0,
+        "now_australian": 0,
+        "unread": [],
+        "layout_changed": [],
+        "stopped": null
+      },
+      "confirm": {
+        "due": 1,
+        "checked": 1,
+        "approved": [],
+        "kept": 1,
+        "errors": 0
+      },
+      "discovery": {
+        "eligible": 936,
+        "due": 753,
+        "read": 618,
+        "boards": 0,
+        "roles_added": 0,
+        "outcomes": {
+          "no_website": 32,
+          "unreadable": 48,
+          "no_careers_found": 287,
+          "careers_page_only": 197,
+          "no_openings": 33,
+          "unsupported_provider": 10,
+          "board_unreadable": 11
+        },
+        "errors": 0,
+        "stopped": true,
+        "reconciled": 0,
+        "deferred": 135
+      },
+      "dedupe": {
+        "removed": 0,
+        "released": 0,
+        "hidden": 0,
+        "groups": 0
+      },
+      "health": {
+        "id": "health-20261226160418110",
+        "at": "2026-12-26T16:04:18.110Z",
+        "trigger": "ci",
+        "slot": "2026-12-27 manual",
+        "companies_with_sources": 186,
+        "boards_approved": 187,
+        "boards_polled": 187,
+        "boards_unsupported": 0,
+        "boards_ok": 184,
+        "boards_failed": 3,
+        "boards_held_empty": 0,
+        "boards_needing_attention": [
+          "bivacor-ashby-jobs",
+          "suse-workday-jobs"
+        ],
+        "open_roles": 572,
+        "open_roles_companies": 112,
+        "new_roles": 0,
+        "closed_roles": 0,
+        "roles_listed_again": 0,
+        "duplicates_removed": 0,
+        "duplicates_hidden": 0,
+        "companies_eligible": 936,
+        "companies_looked_at": 936,
+        "companies_with_board": 185,
+        "companies_for_review": 672,
+        "vc_boards_checked": 7,
+        "vc_boards_readable": 7,
+        "leads_waiting": 143,
+        "stopped_for": "time",
+        "last_success_at": "2026-12-26T15:58:00.867Z"
+      }
+    },
+    "error": null
   }
 ]

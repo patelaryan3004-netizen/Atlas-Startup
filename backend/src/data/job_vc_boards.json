@@ -7,10 +7,10 @@
     "platform": "getro",
     "access": "public_sample",
     "evidence_url": "https://jobs.blackbird.vc/jobs",
-    "checked_at": "2026-12-26T01:05:10.196Z",
+    "checked_at": "2026-12-26T15:39:08.040Z",
     "own_vacancies": "No vacancy list was found on the firm's own pages (a page that lists roles only as text has no feed).",
-    "note": "A Getro board: its page serves the newest 20 of 1598 jobs, worldwide and not filtered by place. The rest need Getro's search API, which its robots.txt asks to arrange with Getro, so it is not read. Used to name companies, never as a source of roles.",
-    "next_check_at": "2026-12-26T12:05:14.270Z"
+    "note": "A Getro board: its page serves the newest 20 of 1597 jobs, worldwide and not filtered by place. The rest need Getro's search API, which its robots.txt asks to arrange with Getro, so it is not read. Used to name companies, never as a source of roles.",
+    "next_check_at": "2026-12-27T02:39:11.949Z"
   },
   {
     "id": "airtree",
@@ -20,10 +20,10 @@
     "platform": "getro",
     "access": "public_sample",
     "evidence_url": "https://jobs.airtree.vc/jobs",
-    "checked_at": "2026-12-26T01:05:14.811Z",
+    "checked_at": "2026-12-26T15:39:12.600Z",
     "own_vacancies": "No vacancy list was found on the firm's own pages (a page that lists roles only as text has no feed).",
-    "note": "A Getro board: its page serves the newest 20 of 1454 jobs, worldwide and not filtered by place. The rest need Getro's search API, which its robots.txt asks to arrange with Getro, so it is not read. Used to name companies, never as a source of roles.",
-    "next_check_at": "2026-12-26T12:05:21.430Z"
+    "note": "A Getro board: its page serves the newest 20 of 1458 jobs, worldwide and not filtered by place. The rest need Getro's search API, which its robots.txt asks to arrange with Getro, so it is not read. Used to name companies, never as a source of roles.",
+    "next_check_at": "2026-12-27T02:39:18.494Z"
   },
   {
     "id": "square-peg",
@@ -33,10 +33,10 @@
     "platform": "getro",
     "access": "public_sample",
     "evidence_url": "https://www.squarepeg.vc/our-story",
-    "checked_at": "2026-12-26T01:05:21.989Z",
+    "checked_at": "2026-12-26T15:39:19.162Z",
     "own_vacancies": "No vacancy list was found on the firm's own pages (a page that lists roles only as text has no feed).",
-    "note": "A Getro board: its page serves the newest 20 of 1173 jobs, worldwide and not filtered by place. The rest need Getro's search API, which its robots.txt asks to arrange with Getro, so it is not read. Used to name companies, never as a source of roles.",
-    "next_check_at": "2026-12-26T12:05:29.283Z"
+    "note": "A Getro board: its page serves the newest 20 of 1172 jobs, worldwide and not filtered by place. The rest need Getro's search API, which its robots.txt asks to arrange with Getro, so it is not read. Used to name companies, never as a source of roles.",
+    "next_check_at": "2026-12-27T02:39:26.005Z"
   },
   {
     "id": "main-sequence",
@@ -72,10 +72,10 @@
     "platform": "unknown",
     "access": "unread",
     "evidence_url": "https://www.startmate.com/",
-    "checked_at": "2026-12-26T01:05:29.800Z",
+    "checked_at": "2026-12-26T15:39:26.626Z",
     "own_vacancies": "No vacancy list was found on the firm's own pages (a page that lists roles only as text has no feed).",
     "note": "The board (https://startmate.getro.com/jobs) was not read: http_error.",
-    "next_check_at": "2026-12-26T13:05:38.427Z"
+    "next_check_at": "2026-12-27T03:39:34.861Z"
   },
   {
     "id": "antler",
@@ -85,10 +85,10 @@
     "platform": "getro",
     "access": "public_sample",
     "evidence_url": "https://careers.antler.co/jobs",
-    "checked_at": "2026-12-26T01:05:38.931Z",
+    "checked_at": "2026-12-26T15:39:35.508Z",
     "own_vacancies": "Its own vacancies are on antler.applytojob.com, which the sync does not read.",
-    "note": "A Getro board: its page serves the newest 20 of 1400 jobs, worldwide and not filtered by place. The rest need Getro's search API, which its robots.txt asks to arrange with Getro, so it is not read. Used to name companies, never as a source of roles.",
-    "next_check_at": "2026-12-26T12:05:42.885Z"
+    "note": "A Getro board: its page serves the newest 20 of 1394 jobs, worldwide and not filtered by place. The rest need Getro's search API, which its robots.txt asks to arrange with Getro, so it is not read. Used to name companies, never as a source of roles.",
+    "next_check_at": "2026-12-27T02:39:39.302Z"
   },
   {
     "id": "oif",
@@ -98,10 +98,10 @@
     "platform": "getro",
     "access": "public_sample",
     "evidence_url": "https://oifvc.getro.com/jobs",
-    "checked_at": "2026-12-26T01:05:43.354Z",
+    "checked_at": "2026-12-26T15:39:39.868Z",
     "own_vacancies": "No vacancy list was found on the firm's own pages (a page that lists roles only as text has no feed).",
     "note": "A Getro board: its page serves the newest 20 of 117 jobs, worldwide and not filtered by place. The rest need Getro's search API, which its robots.txt asks to arrange with Getro, so it is not read. Used to name companies, never as a source of roles.",
-    "next_check_at": "2026-12-26T12:05:49.189Z"
+    "next_check_at": "2026-12-27T02:39:45.188Z"
   },
   {
     "id": "evp",
@@ -159,14 +159,14 @@
     "id": "accel",
     "investor_id": null,
     "name": "Accel",
-    "board_url": "https://careers.google.com/jobs/dist/legal/EEOC_KnowYourRights_10_20.pdf",
-    "platform": "unknown",
-    "access": "unread",
-    "evidence_url": "https://jobs.accel.com/companies/google-2-6e248a84-5b9b-4601-aff7-7c2e9e285b9c/jobs/104078541-market-territory-manager-smb-google-cloud-people-with-disabilities-portuguese-english",
-    "checked_at": "2026-12-26T01:05:49.710Z",
+    "board_url": "https://jobs.accel.com/",
+    "platform": "getro",
+    "access": "public_sample",
+    "evidence_url": "https://jobs.accel.com/companies/lightspeed-2-66ea6e12-7c39-4826-9c09-a08e11eabdb6/jobs/104116344-strategic-payments-partnerships-director",
+    "checked_at": "2026-12-26T15:39:45.815Z",
     "own_vacancies": "No vacancy list was found on the firm's own pages (a page that lists roles only as text has no feed).",
-    "note": "The board (https://careers.google.com/jobs/dist/legal/EEOC_KnowYourRights_10_20.pdf) was not read: blocked_host.",
-    "next_check_at": "2026-12-26T13:05:53.822Z"
+    "note": "A Getro board: its page serves the newest 20 of 42621 jobs, worldwide and not filtered by place. The rest need Getro's search API, which its robots.txt asks to arrange with Getro, so it is not read. Used to name companies, never as a source of roles.",
+    "next_check_at": "2026-12-27T02:39:52.545Z"
   },
   {
     "id": "lightspeed",
@@ -202,11 +202,11 @@
     "platform": "getro",
     "access": "public_sample",
     "evidence_url": "https://jobs.innovationbay.com/jobs",
-    "checked_at": "2026-12-26T01:05:54.463Z",
+    "checked_at": "2026-12-26T15:39:53.340Z",
     "own_vacancies": "",
-    "note": "A Getro network: its page serves the newest 0 of 0 jobs, worldwide and not filtered by place, so it is a sample and never a source of roles. The rest are in Getro's API, which needs a key that Getro issues to the board's owner, and whose robots.txt refuses every other client: no feed is used. Its company list names 411 companies; 21 company pages read in this refresh, each company once a week.",
-    "next_check_at": "2026-12-26T12:05:54.463Z",
-    "profiles_block": 41626
+    "note": "A Getro network: its page serves the newest 20 of 5622 jobs, worldwide and not filtered by place, so it is a sample and never a source of roles. The rest are in Getro's API, which needs a key that Getro issues to the board's owner, and whose robots.txt refuses every other client: no feed is used. Its company list names 411 companies; 21 company pages read in this refresh, each company once a week.",
+    "next_check_at": "2026-12-27T02:39:53.340Z",
+    "profiles_block": 41627
   },
   {
     "id": "portfolio-blackbird-portfolio",

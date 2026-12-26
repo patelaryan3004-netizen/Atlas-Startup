@@ -1949,5 +1949,38 @@
     "leads_waiting": 143,
     "stopped_for": "time",
     "last_success_at": "2026-12-26T01:24:24.723Z"
+  },
+  {
+    "id": "health-20261226160418110",
+    "at": "2026-12-26T16:04:18.110Z",
+    "trigger": "ci",
+    "slot": "2026-12-27 manual",
+    "companies_with_sources": 186,
+    "boards_approved": 187,
+    "boards_polled": 187,
+    "boards_unsupported": 0,
+    "boards_ok": 184,
+    "boards_failed": 3,
+    "boards_held_empty": 0,
+    "boards_needing_attention": [
+      "bivacor-ashby-jobs",
+      "suse-workday-jobs"
+    ],
+    "open_roles": 572,
+    "open_roles_companies": 112,
+    "new_roles": 0,
+    "closed_roles": 0,
+    "roles_listed_again": 0,
+    "duplicates_removed": 0,
+    "duplicates_hidden": 0,
+    "companies_eligible": 936,
+    "companies_looked_at": 936,
+    "companies_with_board": 185,
+    "companies_for_review": 672,
+    "vc_boards_checked": 7,
+    "vc_boards_readable": 7,
+    "leads_waiting": 143,
+    "stopped_for": "time",
+    "last_success_at": "2026-12-26T15:58:00.867Z"
   }
 ]
