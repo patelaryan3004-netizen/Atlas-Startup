@@ -4461,7 +4461,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-12-20T15:19:45.158Z",
+    "last_seen_at": "2026-12-27T16:10:00.838Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://backbonepartners.com.au",
@@ -4481,7 +4481,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/backbone-partners-2",
-      "read_at": "2026-12-20T15:17:54.780Z"
+      "read_at": "2026-12-27T16:08:10.240Z"
     }
   },
   {
@@ -7268,7 +7268,7 @@
       }
     ],
     "first_seen_at": "2026-11-27T18:53:57.842Z",
-    "last_seen_at": "2026-12-26T15:39:18.770Z",
+    "last_seen_at": "2026-12-27T16:03:47.114Z",
     "note": "Named by a venture firm's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   },
   {
@@ -7309,7 +7309,7 @@
       }
     ],
     "first_seen_at": "2026-11-28T17:35:20.751Z",
-    "last_seen_at": "2026-12-26T15:44:04.795Z",
+    "last_seen_at": "2026-12-27T16:10:00.838Z",
     "note": "Named by Innovation Bay's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   },
   {
@@ -7363,10 +7363,16 @@
         "url": "https://apply.workable.com/lyka/j/B9ECFF23D8",
         "title": "Occupational Health & Safety Officer",
         "at": "2026-12-05T02:58:26.306Z"
+      },
+      {
+        "firm": "innovation-bay",
+        "url": "https://apply.workable.com/lyka/j/568E2357BF",
+        "title": "Senior Product Designer",
+        "at": "2026-12-27T16:10:00.838Z"
       }
     ],
     "first_seen_at": "2026-12-05T02:58:26.306Z",
-    "last_seen_at": "2026-12-05T02:58:26.306Z",
+    "last_seen_at": "2026-12-27T16:10:00.838Z",
     "note": "Named by Innovation Bay's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   },
   {
