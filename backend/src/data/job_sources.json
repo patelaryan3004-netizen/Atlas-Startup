@@ -2007,6 +2007,30 @@
     "added_at": "2026-11-19T14:07:50.925Z"
   },
   {
+    "id": "trend-micro-workday-review",
+    "company_id": "trend-micro",
+    "provider": "workday",
+    "token": "trendmicro.wd3.External",
+    "board_url": "https://trendmicro.wd3.myworkdayjobs.com/External",
+    "status": "review",
+    "basis": "Named by Innovation Bay's job board (Senior Technical Support Engineer links to workday board \"trendmicro.wd3.External\"). Not yet confirmed from Trend Micro's own careers page or through its own feed, so it is not read.",
+    "note": "2026-12-28: The employer's feed did not answer (network).",
+    "added_at": "2026-12-28T20:05:00.369Z",
+    "sighted": [
+      {
+        "firm": "innovation-bay",
+        "url": "https://trendmicro.wd3.myworkdayjobs.com/External/job/Tokyo/Technical-Support-Engineer_R0010594-14",
+        "title": "Senior Technical Support Engineer"
+      },
+      {
+        "firm": "innovation-bay",
+        "url": "https://trendmicro.wd3.myworkdayjobs.com/External/job/Taipei/AI-Software-Engineer--TrendAI-IQ-Team-_R0010595",
+        "title": "AI Software Engineer (TrendAI IQ Team)"
+      }
+    ],
+    "checked_at": "2026-12-28T20:05:04.960Z"
+  },
+  {
     "id": "upguard-ashby-jobs",
     "company_id": "upguard",
     "provider": "ashby",
