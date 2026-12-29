@@ -2243,11 +2243,6 @@
     "sighted": [
       {
         "firm": "airtree",
-        "url": "https://apply.workable.com/zoomo/j/1FCE00D9C1",
-        "title": "Mecánico de bicicletas"
-      },
-      {
-        "firm": "airtree",
         "url": "https://apply.workable.com/zoomo/j/311C602431",
         "title": "Lead Mechanic"
       },
@@ -2265,6 +2260,11 @@
         "firm": "airtree",
         "url": "https://apply.workable.com/zoomo/j/A490D5D5E6",
         "title": "Finance Manager"
+      },
+      {
+        "firm": "airtree",
+        "url": "https://apply.workable.com/zoomo/j/DD6073056F",
+        "title": "Operations Associate"
       }
     ],
     "checked_at": "2026-12-26T15:44:06.628Z"
