@@ -65,7 +65,8 @@ describe('Opportunities: the hiring desk', () => {
     expect(card('Perth')).toHaveAccessibleName('Perth, 0 open roles');
     expect(card('Remote AU')).toHaveAccessibleName('Remote AU, 1 open role');
     expect(screen.getByRole('combobox', { name: 'Where the role is worked' })).toHaveDisplayValue('All Australia (5)'); // five roles, not 3 + 2 + 1
-    expect(screen.getByRole('heading', { level: 2, name: /Open roles/ })).toHaveTextContent('5');
+    expect(screen.getByRole('heading', { level: 2, name: 'Open roles' })).toBeInTheDocument();
+    expect(document.querySelector('.jd-status-count')).toHaveTextContent('Showing 5 of 5 open roles');
   });
 
   it('says how the national figure adds up, from the roles: the city counts can total more because one role is open in two cities', async () => {
@@ -84,7 +85,8 @@ describe('Opportunities: the hiring desk', () => {
     const button = await screen.findByRole('button', { name: /2 roles elsewhere in Australia/ });
     expect(screen.getByRole('combobox', { name: 'Where the role is worked' })).toHaveDisplayValue('All Australia (7)');
     await userEvent.click(button);
-    expect(await screen.findByRole('heading', { level: 2, name: /Open roles in Elsewhere in Australia/ })).toHaveTextContent('2');
+    expect(await screen.findByRole('heading', { level: 2, name: /Open roles in Elsewhere in Australia/ })).toBeInTheDocument();
+    expect(document.querySelector('.jd-status-count')).toHaveTextContent('Showing 2 of 7 open roles');
     expect(screen.getByText(/Cairns, Queensland/)).toBeInTheDocument();
     expect(screen.getByText(/Australia, no city given/)).toBeInTheDocument();
   });
@@ -129,19 +131,21 @@ describe('Opportunities: the hiring desk', () => {
     expect(window.location.search).toBe('?company=bellroy');
     expect(screen.getByText('Role m2')).toBeInTheDocument();
     expect(screen.queryByText('Role m1')).not.toBeInTheDocument();
-    expect(within(screen.getByRole('list', { name: 'Active filters' })).getByRole('button', { name: /Bellroy/ })).toBeInTheDocument();
+    expect(within(screen.getByRole('list', { name: 'Filtering by:' })).getByRole('button', { name: /Company: Bellroy/ })).toBeInTheDocument();
     await userEvent.click(index.getByRole('button', { name: /Bellroy/ }));
     expect(screen.getByText('Role m1')).toBeInTheDocument();
   });
 
-  it('each row shows the role, the company, where it is worked, how, and when it was last confirmed: and leaves out what the employer did not say', async () => {
+  it('each card shows the role, the company, where it is worked, how, and when it was last confirmed: and leaves out what the employer did not say', async () => {
     api.fetchJobBoard.mockResolvedValue(deskBoard([melb('m1'), syd('s1')]));
     await openDesk();
     const first = screen.getByText('Role m1').closest('li');
-    expect(within(first).getByText('Zeller · Melbourne · Hybrid')).toBeInTheDocument();
+    expect(within(first).getByText('Zeller')).toBeInTheDocument();
+    expect(within(first).getByText('Melbourne · Hybrid')).toBeInTheDocument();
     expect(within(first).getAllByText('Confirmed today').length).toBeGreaterThan(0);
     const second = screen.getByText('Role s1').closest('li');
-    expect(within(second).getByText('Zeller · Sydney')).toBeInTheDocument(); // no arrangement stated: nothing is written in its place
+    expect(within(second).getByText('Zeller')).toBeInTheDocument();
+    expect(within(second).getByText('Sydney')).toBeInTheDocument(); // no arrangement stated: nothing is written in its place
     expect(screen.queryByText(/Not stated/i)).not.toBeInTheDocument();
   });
 
@@ -229,20 +233,37 @@ describe('Opportunities: the hiring desk', () => {
     render(<JobsBoard chrome={{ go: {} }} />);
     await screen.findByText('Role m2');
     expect(screen.queryByText('Role m1')).not.toBeInTheDocument();
-    expect(within(screen.getByRole('list', { name: 'Active filters' })).getByRole('button', { name: /Sector not supplied/ })).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: /Filters/ }));
-    expect(screen.getByRole('combobox', { name: /Sector/ })).toHaveDisplayValue('Sector not supplied (1)');
+    expect(within(screen.getByRole('list', { name: 'Filtering by:' })).getByRole('button', { name: /Sector not supplied/ })).toBeInTheDocument();
+    expect(screen.getByRole('combobox', { name: 'Sector' })).toHaveDisplayValue('Sector not supplied (1)'); // the sector menu sits in the bar, not behind More filters
   });
 
-  it('puts the secondary filters behind one Filters button and narrows by them', async () => {
+  it('puts the secondary filters behind one More filters button and narrows by them', async () => {
     api.fetchJobBoard.mockResolvedValue(deskBoard([melb('m1', { level: 'senior' }), melb('m2', { level: null, employment_type: 'contract' })]));
     await openDesk();
     expect(screen.queryByLabelText('Experience level')).not.toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: /Filters/ }));
+    await userEvent.click(screen.getByRole('button', { name: /More filters/ }));
     await userEvent.selectOptions(screen.getByLabelText('Experience level'), 'senior');
     expect(screen.queryByText('Role m2')).not.toBeInTheDocument();
     expect(window.location.search).toContain('level=senior');
-    expect(screen.getByRole('button', { name: /Filters\s*1/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /More filters \(1\)/ })).toBeInTheDocument();
+  });
+
+  it('says what is filtering in a bar under the controls, takes one filter off with its chip, and resets them all', async () => {
+    await openDesk();
+    const bar = () => document.querySelector('.jd-status');
+    expect(bar()).toHaveTextContent('Showing 5 of 5 open roles');
+    expect(screen.queryByRole('list', { name: 'Filtering by:' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Reset all' })).not.toBeInTheDocument();
+    await userEvent.click(card('Melbourne'));
+    expect(bar()).toHaveTextContent('Showing 3 of 5 open roles');
+    await userEvent.click(within(screen.getByRole('list', { name: 'Filtering by:' })).getByRole('button', { name: /Place: Melbourne/ }));
+    expect(window.location.search).toBe('');
+    expect(bar()).toHaveTextContent('Showing 5 of 5 open roles');
+    await userEvent.click(card('Sydney'));
+    await userEvent.click(screen.getByRole('button', { name: 'Reset all' }));
+    expect(window.location.search).toBe('');
+    expect(screen.queryByRole('list', { name: 'Filtering by:' })).not.toBeInTheDocument();
+    expect(bar()).toHaveTextContent('Showing 5 of 5 open roles');
   });
 
   it('draws the saved copy that comes with the site first and says so when the live board cannot be reached', async () => {
