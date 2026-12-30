@@ -19804,5 +19804,244 @@
       }
     },
     "error": null
+  },
+  {
+    "id": "jr-20261230015056988-jobsync",
+    "tick_id": "tick-20261230015056657",
+    "job": "jobsync",
+    "trigger": "ci",
+    "by": "github-actions",
+    "mode": null,
+    "dry_run": false,
+    "started_at": "2026-12-30T01:50:56.988Z",
+    "finished_at": "2026-12-30T02:12:52.643Z",
+    "status": "partial",
+    "due": 941,
+    "processed": 937,
+    "changed": 6,
+    "failed": 3,
+    "deferred": 0,
+    "requests": 592,
+    "budget": {
+      "max_requests": 300,
+      "max_sites": 40,
+      "max_minutes": 25,
+      "stopped_for": null
+    },
+    "summary": "183 board(s) read whole, 3 could not be read (roles left as they were), 1 listed nothing and is held for a second read; 3 role(s) new, 2 hidden; 754 company website(s) looked at, 2 new job board(s) found",
+    "details": {
+      "totals": {
+        "added": 3,
+        "updated": 609,
+        "reopened": 0,
+        "adopted": 0,
+        "hidden": 2,
+        "archived": 0,
+        "duplicates": 0,
+        "out_of_scope": 1538,
+        "listed": 2150
+      },
+      "boards_read": 183,
+      "boards": [
+        {
+          "id": "bare-lever-jobs",
+          "outcome": "read",
+          "listed": 11,
+          "added": 0,
+          "updated": 10,
+          "reopened": 0,
+          "adopted": 0,
+          "hidden": 1,
+          "archived": 0,
+          "duplicates": 0,
+          "out_of_scope": 1,
+          "pages": 1
+        },
+        {
+          "id": "bivacor-ashby-jobs",
+          "outcome": "failed",
+          "error": "gone",
+          "message": "The feed answered 404: the board is not there"
+        },
+        {
+          "id": "civica-workable-jobs",
+          "outcome": "read",
+          "listed": 36,
+          "added": 1,
+          "updated": 6,
+          "reopened": 0,
+          "adopted": 0,
+          "hidden": 0,
+          "archived": 0,
+          "duplicates": 0,
+          "out_of_scope": 29,
+          "pages": 1
+        },
+        {
+          "id": "relectrify-workable-jobs",
+          "outcome": "suspicious_empty",
+          "message": "The board listed nothing but 2 open role(s) are held: nothing was changed; the next read decides"
+        },
+        {
+          "id": "safety-champion-software-careerspage-jobs",
+          "outcome": "failed",
+          "error": "refused",
+          "message": "HTTP 403: access-controlled, so not retried or worked around"
+        },
+        {
+          "id": "superstat-careerspage-jobs",
+          "outcome": "read",
+          "listed": 4,
+          "added": 1,
+          "updated": 0,
+          "reopened": 0,
+          "adopted": 0,
+          "hidden": 0,
+          "archived": 0,
+          "duplicates": 0,
+          "out_of_scope": 3,
+          "pages": 5
+        },
+        {
+          "id": "suse-workday-jobs",
+          "outcome": "failed",
+          "error": "network",
+          "message": "robots.txt could not be read (robots.txt is unavailable (HTTP 429))"
+        },
+        {
+          "id": "syenta-ashby-jobs",
+          "outcome": "read",
+          "listed": 20,
+          "added": 1,
+          "updated": 16,
+          "reopened": 0,
+          "adopted": 0,
+          "hidden": 1,
+          "archived": 0,
+          "duplicates": 0,
+          "out_of_scope": 3,
+          "pages": 1
+        }
+      ],
+      "unsupported": [],
+      "stopped_for": null,
+      "vc": {
+        "due": 0,
+        "checked": 0,
+        "readable": 0,
+        "sighted": 0,
+        "known": 0,
+        "review_boards": 0,
+        "leads": 0,
+        "own_boards": 0,
+        "roles_added": 0,
+        "errors": 0
+      },
+      "network": {
+        "due": 0,
+        "checked": 0,
+        "sighted": 0,
+        "known": 0,
+        "review_boards": 0,
+        "leads": 0,
+        "profiles_read": 0,
+        "in_directory": 0,
+        "hiring_hints": 0,
+        "already_queued": 0,
+        "new_leads": 0,
+        "investor_leads": 0,
+        "settled": 0,
+        "errors": 0,
+        "stopped": null
+      },
+      "portfolio": {
+        "due": 0,
+        "checked": 0,
+        "listed": 0,
+        "new": 0,
+        "read": 0,
+        "errors": 0,
+        "entries": 0,
+        "in_directory": 0,
+        "already_queued": 0,
+        "same_name": 0,
+        "rejected_by_check": 0,
+        "new_leads": 0,
+        "rechecked": 0,
+        "now_australian": 0,
+        "unread": [],
+        "layout_changed": [],
+        "stopped": null
+      },
+      "confirm": {
+        "due": 0,
+        "checked": 0,
+        "approved": [],
+        "kept": 0,
+        "errors": 0
+      },
+      "discovery": {
+        "eligible": 936,
+        "due": 754,
+        "read": 754,
+        "boards": 2,
+        "roles_added": 1,
+        "outcomes": {
+          "no_careers_found": 354,
+          "careers_page_only": 233,
+          "no_openings": 40,
+          "unreadable": 63,
+          "no_website": 37,
+          "unsupported_provider": 15,
+          "board_unreadable": 10,
+          "board": 2
+        },
+        "errors": 0,
+        "stopped": false,
+        "reconciled": 0,
+        "deferred": 0
+      },
+      "dedupe": {
+        "removed": 0,
+        "released": 0,
+        "hidden": 0,
+        "groups": 0
+      },
+      "health": {
+        "id": "health-20261230021251376",
+        "at": "2026-12-30T02:12:51.376Z",
+        "trigger": "ci",
+        "slot": "2026-12-30 manual",
+        "companies_with_sources": 188,
+        "boards_approved": 189,
+        "boards_polled": 189,
+        "boards_unsupported": 0,
+        "boards_ok": 185,
+        "boards_failed": 3,
+        "boards_held_empty": 1,
+        "boards_needing_attention": [
+          "bivacor-ashby-jobs",
+          "safety-champion-software-careerspage-jobs",
+          "suse-workday-jobs"
+        ],
+        "open_roles": 571,
+        "open_roles_companies": 114,
+        "new_roles": 4,
+        "closed_roles": 2,
+        "roles_listed_again": 0,
+        "duplicates_removed": 0,
+        "duplicates_hidden": 0,
+        "companies_eligible": 936,
+        "companies_looked_at": 936,
+        "companies_with_board": 187,
+        "companies_for_review": 672,
+        "vc_boards_checked": 0,
+        "vc_boards_readable": 7,
+        "leads_waiting": 144,
+        "stopped_for": null,
+        "last_success_at": "2026-12-30T02:12:14.098Z"
+      }
+    },
+    "error": null
   }
 ]

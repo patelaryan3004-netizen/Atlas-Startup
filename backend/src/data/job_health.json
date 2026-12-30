@@ -2186,5 +2186,39 @@
     "leads_waiting": 144,
     "stopped_for": null,
     "last_success_at": "2026-12-29T17:27:43.424Z"
+  },
+  {
+    "id": "health-20261230021251376",
+    "at": "2026-12-30T02:12:51.376Z",
+    "trigger": "ci",
+    "slot": "2026-12-30 manual",
+    "companies_with_sources": 188,
+    "boards_approved": 189,
+    "boards_polled": 189,
+    "boards_unsupported": 0,
+    "boards_ok": 185,
+    "boards_failed": 3,
+    "boards_held_empty": 1,
+    "boards_needing_attention": [
+      "bivacor-ashby-jobs",
+      "safety-champion-software-careerspage-jobs",
+      "suse-workday-jobs"
+    ],
+    "open_roles": 571,
+    "open_roles_companies": 114,
+    "new_roles": 4,
+    "closed_roles": 2,
+    "roles_listed_again": 0,
+    "duplicates_removed": 0,
+    "duplicates_hidden": 0,
+    "companies_eligible": 936,
+    "companies_looked_at": 936,
+    "companies_with_board": 187,
+    "companies_for_review": 672,
+    "vc_boards_checked": 0,
+    "vc_boards_readable": 7,
+    "leads_waiting": 144,
+    "stopped_for": null,
+    "last_success_at": "2026-12-30T02:12:14.098Z"
   }
 ]

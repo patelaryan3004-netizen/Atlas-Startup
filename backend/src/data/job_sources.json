@@ -1303,6 +1303,17 @@
     "added_at": "2026-12-25T04:59:52.218Z"
   },
   {
+    "id": "manhattan-associates-workday-jobs",
+    "company_id": "manhattan-associates",
+    "provider": "workday",
+    "token": "manh.wd5.External",
+    "board_url": "https://manh.wd5.myworkdayjobs.com/External",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"manhattan-associates-workday-jobs\", read 2026-12-30).",
+    "note": "",
+    "added_at": "2026-12-30T02:12:14.098Z"
+  },
+  {
     "id": "marketplacer-bamboohr-jobs",
     "company_id": "marketplacer",
     "provider": "bamboohr",
@@ -1631,6 +1642,17 @@
     "basis": "The company's own careers page links to this board (sources.json \"qsic-lever-jobs\", read 2026-10-13).",
     "note": "",
     "added_at": "2026-11-13T02:27:35.633Z"
+  },
+  {
+    "id": "qualys-workday-jobs",
+    "company_id": "qualys",
+    "provider": "workday",
+    "token": "qualys.wd5.Careers",
+    "board_url": "https://qualys.wd5.myworkdayjobs.com/Careers",
+    "status": "approved",
+    "basis": "The company's own careers page links to this board (sources.json \"qualys-workday-jobs\", read 2026-12-30).",
+    "note": "",
+    "added_at": "2026-12-30T02:08:01.910Z"
   },
   {
     "id": "quantum-brilliance-bamboohr-jobs",

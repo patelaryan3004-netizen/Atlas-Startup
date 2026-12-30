@@ -18988,5 +18988,23 @@
     "publisher": "brighte.com.au",
     "retrieved_at": "2026-12-25T16:43:20.146Z",
     "note": "The company's own listing of its roles, read from the page itself. Linked from https://brighte.com.au/careers/."
+  },
+  {
+    "id": "qualys-workday-jobs",
+    "kind": "company_website",
+    "url": "https://qualys.wd5.myworkdayjobs.com/Careers",
+    "title": "Workday job board",
+    "publisher": "qualys.com",
+    "retrieved_at": "2026-12-30T02:08:01.910Z",
+    "note": "The company's Workday job board, which its careers page links to, read through the board's public feed. Linked from https://www.qualys.com/careers."
+  },
+  {
+    "id": "manhattan-associates-workday-jobs",
+    "kind": "company_website",
+    "url": "https://manh.wd5.myworkdayjobs.com/External",
+    "title": "Workday job board",
+    "publisher": "manh.com",
+    "retrieved_at": "2026-12-30T02:12:14.098Z",
+    "note": "The company's Workday job board, which its careers page links to, read through the board's public feed. Linked from https://www.manh.com/about-us/careers."
   }
 ]
