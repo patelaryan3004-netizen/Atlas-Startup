@@ -149,6 +149,23 @@ describe('Opportunities: the hiring desk', () => {
     expect(screen.queryByText(/Not stated/i)).not.toBeInTheDocument();
   });
 
+  it('shows the company\'s mark beside its name on each card: its logo from the company\'s own site, and just its initials where it has no website', async () => {
+    api.fetchJobBoard.mockResolvedValue(deskBoard([
+      remote('r1'),
+      melb('m1', { company: { name: 'Bellroy', slug: 'bellroy', city: 'Melbourne', sector: 'Unknown', stage: '', website: '' } }),
+    ]));
+    await openDesk();
+    const withSite = screen.getByText('Role r1').closest('li');
+    const mark = withSite.querySelector('.jd-card-co .jd-mark');
+    expect(mark).toHaveAttribute('aria-hidden', 'true'); // the company is already in the card's name: the mark adds no second reading
+    expect(mark.querySelector('img').getAttribute('src')).toContain('url=http://immutable.com');
+    expect(within(withSite).getByText('Immutable')).toBeInTheDocument();
+    expect(within(withSite).getByRole('button', { name: /Role r1, Immutable/ })).toBeInTheDocument();
+    const noSite = screen.getByText('Role m1').closest('li').querySelector('.jd-card-co .jd-mark');
+    expect(noSite).toHaveTextContent('Be'); // the initials, drawn on a tint
+    expect(noSite.querySelector('img')).toBeNull();
+  });
+
   it('opens a role in full with a clear way to apply on the employer\'s own site, and the dates kept apart', async () => {
     await openDesk();
     await userEvent.click(screen.getByRole('button', { name: /Role m1, Zeller, Melbourne, Hybrid/ }));

@@ -71,7 +71,7 @@ export function PlaceSum({ sum, onElsewhere }) {
   );
 }
 
-// One role as a card: the role, who and where (only what the employer said), when it was last confirmed, an arrow that opens it, and the bookmark.
+// One role as a card: the role, who (with the company's mark) and where (only what the employer said), when it was last confirmed, an arrow that opens it, and the bookmark.
 export function RoleCard({ role, now, saved, onToggle, onOpen, selected }) {
   const stand = standing(role, now);
   const confirmed = confirmedWords(role.last_confirmed_at, now);
@@ -82,7 +82,7 @@ export function RoleCard({ role, now, saved, onToggle, onOpen, selected }) {
     <li className={`jd-card${selected ? ' is-open' : ''}${stand ? ` is-${stand.tone}` : ''}`}>
       <button type="button" className="jd-card-main" onClick={() => onOpen(role)} aria-haspopup="dialog" aria-label={`${role.title}, ${meta.join(', ')}. Open the details`}>
         <span className="jd-card-title">{role.title}</span>
-        <span className="jd-card-co">{company}</span>
+        <span className="jd-card-co"><CompanyMark name={role.company.name} website={role.company.website} size={32} /><span>{company}</span></span>
         {rest.length > 0 && <span className="jd-card-where">{rest.join(' · ')}</span>}
         <span className="jd-card-foot">
           <span className="jd-card-when" title={role.last_confirmed_at ? `Last confirmed ${new Date(role.last_confirmed_at).toLocaleString('en-AU')}` : undefined}>{when}</span>
