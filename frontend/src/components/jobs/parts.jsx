@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { logoUrl, isRealLogo } from '../../logo.js';
 import { initialsOf, tintOf, PLACE_CARDS, confirmedWords, rowMeta, standing, whereWords, ARRANGEMENT_LABELS, TYPE_LABELS, LEVEL_LABELS, salaryText, roundOf } from '../../jobsBoard.js';
-import { BookmarkIcon, ExternalIcon, CloseIcon, ChevronRight } from '../explore/icons.jsx';
+import { BookmarkIcon, ExternalIcon, CloseIcon, ChevronRight, ArrowRight } from '../explore/icons.jsx';
 import { useDialog } from '../../hooks/useDialog.js';
 import { linkProps } from '../brand/nav.js';
 
@@ -71,22 +71,23 @@ export function PlaceSum({ sum, onElsewhere }) {
   );
 }
 
-// One role in the list: the company's mark, the role, who and where (only what the employer said), when it was last confirmed, and the bookmark.
-export function RoleRow({ role, now, saved, onToggle, onOpen, selected }) {
+// One role as a card: the role, who and where (only what the employer said), when it was last confirmed, an arrow that opens it, and the bookmark.
+export function RoleCard({ role, now, saved, onToggle, onOpen, selected }) {
   const stand = standing(role, now);
   const confirmed = confirmedWords(role.last_confirmed_at, now);
   const meta = rowMeta(role);
+  const [company, ...rest] = meta; // rowMeta always begins with the company
   const when = stand ? stand.label : confirmed ? `Confirmed ${confirmed}` : '';
   return (
-    <li className={`jd-row${selected ? ' is-open' : ''}${stand ? ` is-${stand.tone}` : ''}`}>
-      <button type="button" className="jd-row-main" onClick={() => onOpen(role)} aria-haspopup="dialog" aria-label={`${role.title}, ${meta.join(', ')}. Open the details`}>
-        <CompanyMark name={role.company.name} website={role.company.website} />
-        <span className="jd-row-text">
-          <span className="jd-row-title">{role.title}</span>
-          <span className="jd-row-meta">{meta.join(' · ')}</span>
-          <span className="jd-row-when jd-row-when-sm">{when}</span>
+    <li className={`jd-card${selected ? ' is-open' : ''}${stand ? ` is-${stand.tone}` : ''}`}>
+      <button type="button" className="jd-card-main" onClick={() => onOpen(role)} aria-haspopup="dialog" aria-label={`${role.title}, ${meta.join(', ')}. Open the details`}>
+        <span className="jd-card-title">{role.title}</span>
+        <span className="jd-card-co">{company}</span>
+        {rest.length > 0 && <span className="jd-card-where">{rest.join(' · ')}</span>}
+        <span className="jd-card-foot">
+          <span className="jd-card-when" title={role.last_confirmed_at ? `Last confirmed ${new Date(role.last_confirmed_at).toLocaleString('en-AU')}` : undefined}>{when}</span>
+          <span className="jd-card-go" aria-hidden="true"><ArrowRight size={22} /></span>
         </span>
-        <span className="jd-row-when" title={role.last_confirmed_at ? `Last confirmed ${new Date(role.last_confirmed_at).toLocaleString('en-AU')}` : undefined}>{when}</span>
       </button>
       <button
         type="button" className="bm jd-bm" aria-pressed={saved} aria-label={saved ? `Remove ${role.title} at ${role.company.name} from saved` : `Save ${role.title} at ${role.company.name}`}

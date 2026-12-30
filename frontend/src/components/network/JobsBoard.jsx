@@ -2,12 +2,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import SiteHeader from '../brand/SiteHeader.jsx';
 import SectionTabs from '../brand/SectionTabs.jsx';
 import { OPPORTUNITY_TABS } from '../brand/nav.js';
-import { CityCards, PlaceSum, RoleRow, RoleDetail, CompanyIndex, Coverage, Credits } from '../jobs/parts.jsx';
+import { CityCards, PlaceSum, RoleCard, RoleDetail, CompanyIndex, Coverage, Credits } from '../jobs/parts.jsx';
 import { fetchJobs } from '../../networkApi.js';
 import { useSavedKind } from '../../savedStore.js';
 import { usePageMeta } from '../../hooks/usePageMeta.js';
 import { lazyView, Lazy } from '../../lazyLoad.jsx';
-import { BookmarkIcon, SearchIcon, SlidersIcon, ChevronDown, CloseIcon } from '../explore/icons.jsx';
+import { BookmarkIcon, SearchIcon, ChevronDown, CloseIcon } from '../explore/icons.jsx';
 import {
   EMPTY, SORTS, PLACE_CARDS, OTHER_PLACES, OTHER_AU, REMOTE_AU, placeLabel, readFilters, writeFilters, isStart, activeSecondary, filterRoles, placeCounts, placeBreakdown, companyIndex, sortRoles, filterOptions,
   sectorLabel, TYPE_LABELS, LEVEL_LABELS, ARRANGEMENT_LABELS, feedStamp, loadSnapshot, loadLive, normaliseRole,
@@ -114,7 +114,22 @@ export default function JobsBoard({ chrome = {} }) {
 
   const stamp = board ? feedStamp(board, now, source === 'live' ? 'live' : 'snapshot') : null;
   const secondary = activeSecondary(filters);
+  const extrasCount = ['stage', 'type', 'level', 'arrangement'].filter((k) => filters[k]).length; // the filters behind "More filters"; place and sector sit in the bar
   const reset = () => { setFilters(EMPTY); setTyped(''); setPanel(false); };
+  const resetButton = isStart(filters) ? null : <button type="button" className="jd-tool" onClick={reset}>Reset all</button>;
+
+  // What is filtering the list, in the order it is read: where, what was typed, then the rest. A press on a chip takes that one off.
+  const chips = [
+    filters.place && ['place', `Place: ${placeLabel(filters.place)}`, () => set('place')('')],
+    filters.search && ['search', `Search: ${filters.search}`, () => { setTyped(''); setFilters((f) => ({ ...f, search: '' })); }],
+    filters.sector && ['sector', `Sector: ${sectorLabel(filters.sector)}`, () => set('sector')('')],
+    filters.stage && ['stage', `Stage: ${filters.stage}`, () => set('stage')('')],
+    filters.level && ['level', `Level: ${LEVEL_LABELS[filters.level]}`, () => set('level')('')],
+    filters.type && ['type', `Employment: ${TYPE_LABELS[filters.type]}`, () => set('type')('')],
+    filters.arrangement && ['arrangement', `Working: ${ARRANGEMENT_LABELS[filters.arrangement]}`, () => set('arrangement')('')],
+    filters.company && ['company', `Company: ${firms.find((c) => c.key === filters.company)?.name ?? roles.find((r) => (r.company.slug ?? r.company.name) === filters.company)?.company.name ?? 'one company'}`, () => set('company')('')],
+  ].filter(Boolean);
+  const chipsShown = chips.length > 0 && !filters.saved; // the reset sits beside the chips when there are some, else with the tools
   const apply = useCallback((role) => setOpenId(role.id), []);
 
   const emptyWords = (() => {
@@ -151,7 +166,7 @@ export default function JobsBoard({ chrome = {} }) {
         <div className="jd-work">
           <section className="jd-results" id="roles" aria-labelledby="jd-roles-h">
             <div className="jd-list-top">
-              <h2 id="jd-roles-h" className="jd-h2">{filters.saved ? 'Saved roles' : filters.place ? `Open roles in ${placeLabel(filters.place)}` : 'Open roles'} <span className="jd-n" aria-label={`${list.length} roles`}>{list.length}</span></h2>
+              <h2 id="jd-roles-h" className="jd-h2">{filters.saved ? 'Saved roles' : filters.place ? `Open roles in ${placeLabel(filters.place)}` : 'Open roles'}</h2>
               <button type="button" className={`jd-saved${filters.saved ? ' is-on' : ''}`} aria-pressed={filters.saved} onClick={() => setFilters((f) => ({ ...f, saved: !f.saved }))}>
                 <BookmarkIcon size={18} fill={filters.saved ? 'currentColor' : 'none'} /> Saved{savedIds.length ? <span className="jd-saved-n">{savedIds.length}</span> : null}
               </button>
@@ -160,7 +175,7 @@ export default function JobsBoard({ chrome = {} }) {
             <div className="jd-bar">
               <label className="jd-search">
                 <SearchIcon size={20} />
-                <input ref={search} type="search" aria-label="Search roles or companies" placeholder="Role, company or keyword" value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" />
+                <input ref={search} type="search" aria-label="Search roles or companies" placeholder="Search roles" value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" />
                 {typed ? <button type="button" className="field-clear" aria-label="Clear the search" onClick={() => { setTyped(''); search.current?.focus(); }}><CloseIcon size={16} /></button> : <kbd className="jd-kbd" aria-hidden="true">/</kbd>}
               </label>
               <label className="jd-select">
@@ -168,41 +183,51 @@ export default function JobsBoard({ chrome = {} }) {
                 <select value={filters.place} onChange={(e) => set('place')(e.target.value)}>{placeOptions.map(([v, l]) => <option key={v || 'all'} value={v}>{l}</option>)}</select>
                 <ChevronDown size={18} className="jd-select-chev" />
               </label>
-              <button type="button" className={`jd-filter${panel || secondary ? ' is-on' : ''}`} aria-expanded={panel} aria-controls="jd-extras" onClick={() => setPanel((v) => !v)}>
-                <SlidersIcon size={18} /> Filters{secondary ? <span className="jd-badge">{secondary}</span> : null}
-              </button>
+              <label className="jd-select">
+                <span className="sr-only">Sector</span>
+                <select value={filters.sector} onChange={(e) => set('sector')(e.target.value)}>
+                  <option value="">All sectors</option>
+                  {options.sectors.map((o) => <option key={o.value} value={o.value}>{sectorLabel(o.value)} ({o.count})</option>)}
+                  {filters.sector && !options.sectors.some((o) => o.value === filters.sector) && <option value={filters.sector}>{sectorLabel(filters.sector)} (0)</option>}
+                </select>
+                <ChevronDown size={18} className="jd-select-chev" />
+              </label>
+            </div>
+
+            <div className="jd-status" hidden={!board}>
+              <p className="jd-status-count" role="status">
+                {filters.saved
+                  ? <><b>{list.length}</b> saved {list.length === 1 ? 'role' : 'roles'}</>
+                  : <>Showing <b>{list.length.toLocaleString('en-AU')}</b> of {roles.length.toLocaleString('en-AU')} open {roles.length === 1 ? 'role' : 'roles'}</>}
+              </p>
+              {chipsShown && (
+                <div className="jd-status-filters">
+                  <span className="jd-status-label" id="jd-chips-l">Filtering by:</span>
+                  <ul className="jd-chips" aria-labelledby="jd-chips-l">
+                    {chips.map(([key, label, clear]) => <li key={key}><button type="button" onClick={clear}>{label} <CloseIcon size={14} /><span className="sr-only"> remove</span></button></li>)}
+                  </ul>
+                  {resetButton}
+                </div>
+              )}
+              <div className="jd-status-tools">
+                {!filters.saved && (
+                  <label className="jd-sort"><span className="sr-only">Sort roles</span>
+                    <select value={filters.sort} onChange={(e) => setFilters((f) => ({ ...f, sort: e.target.value }))}>{SORTS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
+                  </label>
+                )}
+                <button type="button" className="jd-tool" aria-expanded={panel} aria-controls="jd-extras" onClick={() => setPanel((v) => !v)}>More filters{extrasCount ? ` (${extrasCount})` : ''}</button>
+                {!chipsShown && resetButton}
+              </div>
             </div>
 
             {panel && (
               <div className="jd-extras" id="jd-extras">
-                <label>Sector<select value={filters.sector} onChange={(e) => set('sector')(e.target.value)}><option value="">All sectors</option>{options.sectors.map((o) => <option key={o.value} value={o.value}>{sectorLabel(o.value)} ({o.count})</option>)}{filters.sector && !options.sectors.some((o) => o.value === filters.sector) && <option value={filters.sector}>{sectorLabel(filters.sector)} (0)</option>}</select></label>
                 <label>Stage<select value={filters.stage} onChange={(e) => set('stage')(e.target.value)}><option value="">Any stage</option>{options.stages.map((o) => <option key={o.value} value={o.value}>{o.value} ({o.count})</option>)}</select></label>
                 <label>Experience level<select value={filters.level} onChange={(e) => set('level')(e.target.value)}><option value="">Any level</option>{options.levels.map((o) => <option key={o.value} value={o.value}>{LEVEL_LABELS[o.value]} ({o.count})</option>)}</select></label>
                 <label>Employment<select value={filters.type} onChange={(e) => set('type')(e.target.value)}><option value="">Any type</option>{options.types.map((o) => <option key={o.value} value={o.value}>{TYPE_LABELS[o.value]} ({o.count})</option>)}</select></label>
                 <label>Working arrangement<select value={filters.arrangement} onChange={(e) => set('arrangement')(e.target.value)}><option value="">Any</option>{options.arrangements.map((o) => <option key={o.value} value={o.value}>{ARRANGEMENT_LABELS[o.value]} ({o.count})</option>)}</select></label>
               </div>
             )}
-
-            {(filters.sector || filters.stage || filters.type || filters.level || filters.arrangement || filters.company || filters.search) && (
-              <ul className="jd-chips" aria-label="Active filters">
-                {filters.sector && <li><button type="button" onClick={() => set('sector')('')}>{sectorLabel(filters.sector)} <CloseIcon size={14} /><span className="sr-only"> remove</span></button></li>}
-                {filters.stage && <li><button type="button" onClick={() => set('stage')('')}>{filters.stage} <CloseIcon size={14} /><span className="sr-only"> remove</span></button></li>}
-                {filters.level && <li><button type="button" onClick={() => set('level')('')}>{LEVEL_LABELS[filters.level]} <CloseIcon size={14} /><span className="sr-only"> remove</span></button></li>}
-                {filters.type && <li><button type="button" onClick={() => set('type')('')}>{TYPE_LABELS[filters.type]} <CloseIcon size={14} /><span className="sr-only"> remove</span></button></li>}
-                {filters.arrangement && <li><button type="button" onClick={() => set('arrangement')('')}>{ARRANGEMENT_LABELS[filters.arrangement]} <CloseIcon size={14} /><span className="sr-only"> remove</span></button></li>}
-                {filters.company && <li><button type="button" onClick={() => set('company')('')}>{firms.find((c) => c.key === filters.company)?.name ?? roles.find((r) => (r.company.slug ?? r.company.name) === filters.company)?.company.name ?? 'One company'} <CloseIcon size={14} /><span className="sr-only"> remove</span></button></li>}
-                <li><button type="button" className="jd-clear" onClick={reset}>Clear all</button></li>
-              </ul>
-            )}
-
-            <div className="jd-cols">
-              <span>Role &amp; company</span>
-              {!filters.saved && (
-                <label className="jd-sort"><span className="sr-only">Sort roles</span>
-                  <select value={filters.sort} onChange={(e) => setFilters((f) => ({ ...f, sort: e.target.value }))}>{SORTS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
-                </label>
-              )}
-            </div>
 
             {source === 'loading' && <p className="jd-quiet" role="status">Reading the employer boards&hellip;</p>}
             {source === 'none' && !board && <div className="jd-note" role="alert"><p>The board could not be loaded. Check your connection and try again.</p></div>}
@@ -216,9 +241,9 @@ export default function JobsBoard({ chrome = {} }) {
               </div>
             ) : (
               <>
-                <ul className="jd-list">
+                <ul className="jd-grid">
                   {list.slice(0, filters.saved ? undefined : shown).map((role) => (
-                    <RoleRow key={role.id} role={role} now={now} saved={saved.has(role.id)} onToggle={saved.toggle} onOpen={apply} selected={openId === role.id} />
+                    <RoleCard key={role.id} role={role} now={now} saved={saved.has(role.id)} onToggle={saved.toggle} onOpen={apply} selected={openId === role.id} />
                   ))}
                 </ul>
                 {!filters.saved && list.length > shown && <div className="jd-more"><button type="button" className="jd-loadmore" onClick={() => setShown((n) => n + PAGE)}>Show more roles <span aria-hidden="true">↓</span></button></div>}
