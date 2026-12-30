@@ -19006,5 +19006,14 @@
     "publisher": "manh.com",
     "retrieved_at": "2026-12-30T02:12:14.098Z",
     "note": "The company's Workday job board, which its careers page links to, read through the board's public feed. Linked from https://www.manh.com/about-us/careers."
+  },
+  {
+    "id": "kwetta-rippling-jobs",
+    "kind": "aggregator",
+    "url": "https://ats.rippling.com/kwetta/jobs",
+    "title": "rippling job board (confirmed through the employer's feed)",
+    "publisher": "blackbird",
+    "retrieved_at": "2026-12-30T17:01:25.284Z",
+    "note": "Named by blackbird's job board; the employer's own rippling feed lists the same job (\"Procurement Officer\")."
   }
 ]

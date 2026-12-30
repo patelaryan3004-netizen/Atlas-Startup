@@ -375,11 +375,6 @@
     "sighted": [
       {
         "firm": "square-peg",
-        "url": "https://boards.greenhouse.io/bugcrowd/jobs/8444074",
-        "title": "Director, Business Systems"
-      },
-      {
-        "firm": "square-peg",
         "url": "https://boards.greenhouse.io/bugcrowd/jobs/8444175",
         "title": "Technical Delivery Manager"
       },
@@ -397,6 +392,11 @@
         "firm": "square-peg",
         "url": "https://boards.greenhouse.io/bugcrowd/jobs/8210245",
         "title": "Software Engineer III"
+      },
+      {
+        "firm": "square-peg",
+        "url": "https://boards.greenhouse.io/bugcrowd/jobs/8486307",
+        "title": "Sales Development Representative 2"
       }
     ],
     "checked_at": "2026-12-27T16:10:03.121Z"
@@ -1191,6 +1191,17 @@
     "basis": "The company's own careers page links to this board (sources.json \"kolmeo-bamboohr-jobs\", read 2026-11-19).",
     "note": "",
     "added_at": "2026-11-19T16:13:49.612Z"
+  },
+  {
+    "id": "kwetta-rippling-jobs",
+    "company_id": "kwetta",
+    "provider": "rippling",
+    "token": "kwetta",
+    "board_url": "https://ats.rippling.com/kwetta/jobs",
+    "status": "approved",
+    "basis": "Confirmed through the employer on 2026-12-30: blackbird's job board showed \"Procurement Officer\", the company's own rippling feed lists that same job, and the board's name \"kwetta\" is the company's name.",
+    "note": "",
+    "added_at": "2026-12-30T17:01:25.284Z"
   },
   {
     "id": "lawpath-bamboohr-jobs",

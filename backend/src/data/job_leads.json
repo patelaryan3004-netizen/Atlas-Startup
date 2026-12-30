@@ -2937,7 +2937,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-12-23T16:34:30.649Z",
+    "last_seen_at": "2026-12-30T17:01:23.361Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://secondquarter.vc",
@@ -2958,7 +2958,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/secondquarter-ventures-2",
-      "read_at": "2026-12-23T16:33:10.443Z"
+      "read_at": "2026-12-30T17:00:02.963Z"
     }
   },
   {
@@ -3411,7 +3411,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-12-23T16:34:30.649Z",
+    "last_seen_at": "2026-12-30T17:01:23.361Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://sidestage.vc",
@@ -3429,7 +3429,7 @@
       ],
       "active_jobs": 1,
       "source_url": "https://jobs.innovationbay.com/companies/side-stage-ventures-2",
-      "read_at": "2026-12-23T16:33:20.215Z"
+      "read_at": "2026-12-30T17:00:12.961Z"
     }
   },
   {
@@ -7067,12 +7067,6 @@
     "seen_on": [
       {
         "firm": "innovation-bay",
-        "url": "https://recruitment.macquarie.com/en_US/careers/JobDetail?jobId=25484",
-        "title": "Group Treasury Change Lead",
-        "at": "2026-12-16T19:29:21.401Z"
-      },
-      {
-        "firm": "innovation-bay",
         "url": "https://recruitment.macquarie.com/en_US/careers/JobDetail?jobId=24945",
         "title": "Java Engineer - Software builder experience",
         "at": "2026-12-24T16:30:27.603Z"
@@ -7094,10 +7088,16 @@
         "url": "https://recruitment.macquarie.com/en_US/careers/JobDetail?jobId=25644",
         "title": "Senior Change Manager",
         "at": "2026-12-24T16:30:27.603Z"
+      },
+      {
+        "firm": "innovation-bay",
+        "url": "https://recruitment.macquarie.com/en_US/careers/JobDetail?jobId=25563",
+        "title": "Analyst/Associate - Portfolio Solutions",
+        "at": "2026-12-30T17:01:23.361Z"
       }
     ],
     "first_seen_at": "2026-11-23T21:22:53.598Z",
-    "last_seen_at": "2026-12-25T05:42:09.502Z",
+    "last_seen_at": "2026-12-30T17:01:23.361Z",
     "note": "Named by Innovation Bay's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   },
   {
@@ -7268,7 +7268,7 @@
       }
     ],
     "first_seen_at": "2026-11-27T18:53:57.842Z",
-    "last_seen_at": "2026-12-29T17:10:32.288Z",
+    "last_seen_at": "2026-12-30T16:56:58.811Z",
     "note": "Named by a venture firm's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   },
   {
@@ -7279,37 +7279,37 @@
     "seen_on": [
       {
         "firm": "innovation-bay",
-        "url": "https://endeavourgroupcareers.com.au/job/chef-alex-heads-hotel-in-alexandra-headland-qld-4572-jid-15274",
-        "title": "Chef - Alex Heads Hotel",
-        "at": "2026-12-29T17:13:59.098Z"
+        "url": "https://endeavourgroupcareers.com.au/job/gaming-attendant-berwick-inn-hotel-in-berwick-vic-3806-jid-15297",
+        "title": "Gaming Attendant - Berwick Inn Hotel",
+        "at": "2026-12-30T17:01:23.361Z"
       },
       {
         "firm": "innovation-bay",
-        "url": "https://endeavourgroupcareers.com.au/job/gaming-attendant-cramers-hotel-in-preston-vic-3072-jid-15279",
-        "title": "Gaming Attendant - Cramers Hotel",
-        "at": "2026-12-29T17:13:59.098Z"
+        "url": "https://endeavourgroupcareers.com.au/job/gaming-attendant-smithfield-tavern-in-smithfield-qld-4878-jid-15298",
+        "title": "Gaming Attendant - Smithfield Tavern",
+        "at": "2026-12-30T17:01:23.361Z"
       },
       {
         "firm": "innovation-bay",
-        "url": "https://endeavourgroupcareers.com.au/job/gaming-attendant-vale-hotel-in-mulgrave-vic-3170-jid-15280",
-        "title": "Gaming Attendant - Vale Hotel",
-        "at": "2026-12-29T17:13:59.098Z"
+        "url": "https://endeavourgroupcareers.com.au/job/chef-coutts-commercial-hotel-in-ayr-qld-4807-jid-15300",
+        "title": "Chef - Coutts Commercial Hotel",
+        "at": "2026-12-30T17:01:23.361Z"
       },
       {
         "firm": "innovation-bay",
-        "url": "https://endeavourgroupcareers.com.au/job/gaming-attendant-royal-exchange-hotel-in-toowong-qld-4066-jid-15286",
-        "title": "Gaming Attendant - Royal Exchange Hotel",
-        "at": "2026-12-29T17:13:59.098Z"
+        "url": "https://endeavourgroupcareers.com.au/job/guest-services-attendant-housekeeping-queens-beach-hotel-in-bowen-qld-4805-jid-15299",
+        "title": "Guest Services Attendant (Housekeeping) - Queens Beach Hotel",
+        "at": "2026-12-30T17:01:23.361Z"
       },
       {
         "firm": "innovation-bay",
-        "url": "https://endeavourgroupcareers.com.au/job/gaming-attendant-lockies-hotel-in-leppington-nsw-2179-jid-15288",
-        "title": "Gaming Attendant - Lockies Hotel",
-        "at": "2026-12-29T17:13:59.098Z"
+        "url": "https://endeavourgroupcareers.com.au/job/kitchen-attendant-ramsgate-hotel-in-henley-beach-sa-5022-jid-15301",
+        "title": "Kitchen Attendant - Ramsgate Hotel",
+        "at": "2026-12-30T17:01:23.361Z"
       }
     ],
     "first_seen_at": "2026-11-28T17:35:20.751Z",
-    "last_seen_at": "2026-12-29T17:13:59.098Z",
+    "last_seen_at": "2026-12-30T17:01:23.361Z",
     "note": "Named by Innovation Bay's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   },
   {
