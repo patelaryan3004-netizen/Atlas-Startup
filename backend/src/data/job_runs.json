@@ -20968,5 +20968,205 @@
       }
     },
     "error": null
+  },
+  {
+    "id": "jr-20270101171712417-jobsync",
+    "tick_id": "tick-20270101171712082",
+    "job": "jobsync",
+    "trigger": "ci",
+    "by": "github-actions",
+    "mode": null,
+    "dry_run": false,
+    "started_at": "2027-01-01T17:17:12.417Z",
+    "finished_at": "2027-01-01T17:42:25.101Z",
+    "status": "partial",
+    "due": 966,
+    "processed": 704,
+    "changed": 1,
+    "failed": 5,
+    "deferred": 258,
+    "requests": 581,
+    "budget": {
+      "max_requests": 300,
+      "max_sites": 40,
+      "max_minutes": 25,
+      "stopped_for": null
+    },
+    "summary": "183 board(s) read whole, 4 could not be read (roles left as they were); 6 archived; 15 venture board(s) checked; 23 network company page(s) read; 9 portfolio page(s) read, 11 new companies looked at; 496 company website(s) looked at, 0 new job board(s) found, 258 still due",
+    "details": {
+      "totals": {
+        "added": 0,
+        "updated": 608,
+        "reopened": 0,
+        "adopted": 0,
+        "hidden": 0,
+        "archived": 6,
+        "duplicates": 0,
+        "out_of_scope": 1531,
+        "listed": 2139
+      },
+      "boards_read": 183,
+      "boards": [
+        {
+          "id": "bivacor-ashby-jobs",
+          "outcome": "failed",
+          "error": "gone",
+          "message": "The feed answered 404: the board is not there"
+        },
+        {
+          "id": "duck-creek-technologies-workday-jobs",
+          "outcome": "failed",
+          "error": "network",
+          "message": "robots.txt could not be read (robots.txt is unavailable (HTTP 429))"
+        },
+        {
+          "id": "manhattan-associates-workday-jobs",
+          "outcome": "failed",
+          "error": "network",
+          "message": "robots.txt could not be read (robots.txt is unavailable (HTTP 429))"
+        },
+        {
+          "id": "prospa-careerspage-jobs",
+          "outcome": "read",
+          "listed": 0,
+          "added": 0,
+          "updated": 0,
+          "reopened": 0,
+          "adopted": 0,
+          "hidden": 0,
+          "archived": 6,
+          "duplicates": 0,
+          "out_of_scope": 0,
+          "pages": 1
+        },
+        {
+          "id": "qualys-workday-jobs",
+          "outcome": "failed",
+          "error": "network",
+          "message": "robots.txt could not be read (robots.txt is unavailable (HTTP 429))"
+        }
+      ],
+      "unsupported": [],
+      "stopped_for": null,
+      "vc": {
+        "due": 15,
+        "checked": 15,
+        "readable": 6,
+        "sighted": 120,
+        "known": 51,
+        "review_boards": 0,
+        "leads": 1,
+        "own_boards": 1,
+        "roles_added": 0,
+        "errors": 0
+      },
+      "network": {
+        "due": 1,
+        "checked": 1,
+        "sighted": 20,
+        "known": 3,
+        "review_boards": 0,
+        "leads": 0,
+        "profiles_read": 23,
+        "in_directory": 6,
+        "hiring_hints": 0,
+        "already_queued": 9,
+        "new_leads": 0,
+        "investor_leads": 0,
+        "settled": 0,
+        "errors": 0,
+        "stopped": null
+      },
+      "portfolio": {
+        "due": 9,
+        "checked": 9,
+        "listed": 574,
+        "new": 12,
+        "read": 11,
+        "errors": 1,
+        "entries": 11,
+        "in_directory": 2,
+        "already_queued": 5,
+        "same_name": 3,
+        "rejected_by_check": 0,
+        "new_leads": 0,
+        "rechecked": 0,
+        "now_australian": 0,
+        "unread": [],
+        "layout_changed": [],
+        "stopped": null
+      },
+      "confirm": {
+        "due": 1,
+        "checked": 1,
+        "approved": [],
+        "kept": 1,
+        "errors": 0
+      },
+      "discovery": {
+        "eligible": 936,
+        "due": 754,
+        "read": 496,
+        "boards": 0,
+        "roles_added": 0,
+        "outcomes": {
+          "unreadable": 37,
+          "careers_page_only": 149,
+          "board_unreadable": 9,
+          "no_careers_found": 238,
+          "no_website": 24,
+          "no_openings": 27,
+          "unsupported_provider": 12
+        },
+        "errors": 0,
+        "stopped": true,
+        "reconciled": 0,
+        "deferred": 258
+      },
+      "dedupe": {
+        "removed": 0,
+        "released": 0,
+        "hidden": 0,
+        "groups": 0
+      },
+      "health": {
+        "id": "health-20270101174223806",
+        "at": "2027-01-01T17:42:23.806Z",
+        "trigger": "ci",
+        "slot": "2027-01-02 manual",
+        "companies_with_sources": 189,
+        "boards_approved": 190,
+        "boards_polled": 190,
+        "boards_unsupported": 0,
+        "boards_ok": 184,
+        "boards_failed": 4,
+        "boards_held_empty": 0,
+        "boards_needing_attention": [
+          "bivacor-ashby-jobs",
+          "duck-creek-technologies-workday-jobs",
+          "manhattan-associates-workday-jobs",
+          "qualys-workday-jobs",
+          "safety-champion-software-careerspage-jobs",
+          "suse-workday-jobs"
+        ],
+        "open_roles": 565,
+        "open_roles_companies": 112,
+        "new_roles": 0,
+        "closed_roles": 6,
+        "roles_listed_again": 0,
+        "duplicates_removed": 0,
+        "duplicates_hidden": 0,
+        "companies_eligible": 936,
+        "companies_looked_at": 936,
+        "companies_with_board": 188,
+        "companies_for_review": 672,
+        "vc_boards_checked": 15,
+        "vc_boards_readable": 7,
+        "leads_waiting": 145,
+        "stopped_for": "time",
+        "last_success_at": "2027-01-01T17:37:01.769Z"
+      }
+    },
+    "error": null
   }
 ]

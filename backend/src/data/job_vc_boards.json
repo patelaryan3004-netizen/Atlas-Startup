@@ -7,10 +7,10 @@
     "platform": "getro",
     "access": "public_sample",
     "evidence_url": "https://jobs.blackbird.vc/jobs",
-    "checked_at": "2026-12-31T17:07:15.511Z",
+    "checked_at": "2027-01-01T17:17:13.001Z",
     "own_vacancies": "No vacancy list was found on the firm's own pages (a page that lists roles only as text has no feed).",
-    "note": "A Getro board: its page serves the newest 20 of 1587 jobs, worldwide and not filtered by place. The rest need Getro's search API, which its robots.txt asks to arrange with Getro, so it is not read. Used to name companies, never as a source of roles.",
-    "next_check_at": "2027-01-01T04:07:19.816Z"
+    "note": "A Getro board: its page serves the newest 20 of 1585 jobs, worldwide and not filtered by place. The rest need Getro's search API, which its robots.txt asks to arrange with Getro, so it is not read. Used to name companies, never as a source of roles.",
+    "next_check_at": "2027-01-02T04:17:16.718Z"
   },
   {
     "id": "airtree",
@@ -20,10 +20,10 @@
     "platform": "getro",
     "access": "public_sample",
     "evidence_url": "https://jobs.airtree.vc/jobs",
-    "checked_at": "2026-12-31T17:07:20.308Z",
+    "checked_at": "2027-01-01T17:17:17.373Z",
     "own_vacancies": "No vacancy list was found on the firm's own pages (a page that lists roles only as text has no feed).",
-    "note": "A Getro board: its page serves the newest 20 of 1444 jobs, worldwide and not filtered by place. The rest need Getro's search API, which its robots.txt asks to arrange with Getro, so it is not read. Used to name companies, never as a source of roles.",
-    "next_check_at": "2027-01-01T04:07:26.110Z"
+    "note": "A Getro board: its page serves the newest 20 of 1439 jobs, worldwide and not filtered by place. The rest need Getro's search API, which its robots.txt asks to arrange with Getro, so it is not read. Used to name companies, never as a source of roles.",
+    "next_check_at": "2027-01-02T04:17:22.632Z"
   },
   {
     "id": "square-peg",
@@ -33,10 +33,10 @@
     "platform": "getro",
     "access": "public_sample",
     "evidence_url": "https://www.squarepeg.vc/our-story",
-    "checked_at": "2026-12-31T17:07:26.568Z",
+    "checked_at": "2027-01-01T17:17:23.246Z",
     "own_vacancies": "No vacancy list was found on the firm's own pages (a page that lists roles only as text has no feed).",
-    "note": "A Getro board: its page serves the newest 20 of 1172 jobs, worldwide and not filtered by place. The rest need Getro's search API, which its robots.txt asks to arrange with Getro, so it is not read. Used to name companies, never as a source of roles.",
-    "next_check_at": "2027-01-01T04:07:34.042Z"
+    "note": "A Getro board: its page serves the newest 20 of 1170 jobs, worldwide and not filtered by place. The rest need Getro's search API, which its robots.txt asks to arrange with Getro, so it is not read. Used to name companies, never as a source of roles.",
+    "next_check_at": "2027-01-02T04:17:29.937Z"
   },
   {
     "id": "main-sequence",
@@ -46,10 +46,10 @@
     "platform": "unknown",
     "access": "no_public_feed",
     "evidence_url": "https://jobs.mseq.vc/",
-    "checked_at": "2026-12-25T05:41:00.930Z",
+    "checked_at": "2027-01-01T17:17:30.606Z",
     "own_vacancies": "No vacancy list was found on the firm's own pages (a page that lists roles only as text has no feed).",
     "note": "The board is on jobs.mseq.vc; its page serves no job list in a form the sync can read.",
-    "next_check_at": "2027-01-01T05:41:00.930Z"
+    "next_check_at": "2027-01-08T17:17:30.606Z"
   },
   {
     "id": "investible",
@@ -59,10 +59,10 @@
     "platform": "none",
     "access": "no_board",
     "evidence_url": null,
-    "checked_at": "2026-12-25T05:41:05.628Z",
+    "checked_at": "2027-01-01T17:17:35.017Z",
     "own_vacancies": "Its own careers page links to its own Rippling board (investible) lists 0 roles: read as Investible's own vacancies.",
     "note": "No portfolio job board is linked from the firm's own site.",
-    "next_check_at": "2027-01-01T05:41:05.628Z"
+    "next_check_at": "2027-01-08T17:17:35.017Z"
   },
   {
     "id": "startmate",
@@ -72,10 +72,10 @@
     "platform": "unknown",
     "access": "unread",
     "evidence_url": "https://www.startmate.com/",
-    "checked_at": "2026-12-31T17:07:34.478Z",
+    "checked_at": "2027-01-01T17:17:40.599Z",
     "own_vacancies": "No vacancy list was found on the firm's own pages (a page that lists roles only as text has no feed).",
     "note": "The board (https://startmate.getro.com/jobs) was not read: http_error.",
-    "next_check_at": "2027-01-01T05:07:43.243Z"
+    "next_check_at": "2027-01-02T05:17:48.607Z"
   },
   {
     "id": "antler",
@@ -85,10 +85,10 @@
     "platform": "getro",
     "access": "public_sample",
     "evidence_url": "https://careers.antler.co/jobs",
-    "checked_at": "2026-12-31T17:07:43.718Z",
+    "checked_at": "2027-01-01T17:17:49.231Z",
     "own_vacancies": "Its own vacancies are on antler.applytojob.com, which the sync does not read.",
-    "note": "A Getro board: its page serves the newest 20 of 1405 jobs, worldwide and not filtered by place. The rest need Getro's search API, which its robots.txt asks to arrange with Getro, so it is not read. Used to name companies, never as a source of roles.",
-    "next_check_at": "2027-01-01T04:07:47.759Z"
+    "note": "A Getro board: its page serves the newest 20 of 1407 jobs, worldwide and not filtered by place. The rest need Getro's search API, which its robots.txt asks to arrange with Getro, so it is not read. Used to name companies, never as a source of roles.",
+    "next_check_at": "2027-01-02T04:17:52.629Z"
   },
   {
     "id": "oif",
@@ -98,10 +98,10 @@
     "platform": "getro",
     "access": "public_sample",
     "evidence_url": "https://oifvc.getro.com/jobs",
-    "checked_at": "2026-12-31T17:07:48.205Z",
+    "checked_at": "2027-01-01T17:17:53.230Z",
     "own_vacancies": "No vacancy list was found on the firm's own pages (a page that lists roles only as text has no feed).",
     "note": "A Getro board: its page serves the newest 20 of 120 jobs, worldwide and not filtered by place. The rest need Getro's search API, which its robots.txt asks to arrange with Getro, so it is not read. Used to name companies, never as a source of roles.",
-    "next_check_at": "2027-01-01T04:07:54.107Z"
+    "next_check_at": "2027-01-02T04:17:58.483Z"
   },
   {
     "id": "evp",
@@ -111,10 +111,10 @@
     "platform": "consider",
     "access": "no_public_feed",
     "evidence_url": "https://jobs.evp.com.au/jobs",
-    "checked_at": "2026-12-25T05:41:30.711Z",
+    "checked_at": "2027-01-01T17:17:59.048Z",
     "own_vacancies": "No vacancy list was found on the firm's own pages (a page that lists roles only as text has no feed).",
     "note": "A Consider board: its job list is drawn by script from the platform's API and the page serves no list we may use (at most a list of titles with no company, place or link). Not read.",
-    "next_check_at": "2027-01-01T05:41:30.711Z"
+    "next_check_at": "2027-01-08T17:17:59.048Z"
   },
   {
     "id": "y-combinator",
@@ -124,10 +124,10 @@
     "platform": "workatastartup",
     "access": "login_required",
     "evidence_url": "https://www.ycombinator.com/jobs/role/designer",
-    "checked_at": "2026-12-25T05:41:36.996Z",
+    "checked_at": "2027-01-01T17:18:05.128Z",
     "own_vacancies": "No vacancy list was found on the firm's own pages (a page that lists roles only as text has no feed).",
     "note": "Y Combinator's Work at a Startup: the page lists the newest 20 of thousands of jobs worldwide, and every apply link goes through a YC sign-in, which is not used. Not read.",
-    "next_check_at": "2027-01-01T05:41:36.996Z"
+    "next_check_at": "2027-01-08T17:18:05.128Z"
   },
   {
     "id": "a16z",
@@ -137,10 +137,10 @@
     "platform": "unknown",
     "access": "no_public_feed",
     "evidence_url": "https://jobs.a16z.com/jobs/a16z",
-    "checked_at": "2026-12-25T05:41:42.665Z",
+    "checked_at": "2027-01-01T17:18:11.049Z",
     "own_vacancies": "No vacancy list was found on the firm's own pages (a page that lists roles only as text has no feed).",
     "note": "The board is on jobs.a16z.com; its page serves no job list in a form the sync can read.",
-    "next_check_at": "2027-01-01T05:41:42.665Z"
+    "next_check_at": "2027-01-08T17:18:11.049Z"
   },
   {
     "id": "sequoia",
@@ -150,10 +150,10 @@
     "platform": "consider",
     "access": "no_public_feed",
     "evidence_url": "https://jobs.sequoiacap.com/jobs",
-    "checked_at": "2026-12-25T05:41:48.495Z",
+    "checked_at": "2027-01-01T17:18:17.105Z",
     "own_vacancies": "No vacancy list was found on the firm's own pages (a page that lists roles only as text has no feed).",
     "note": "A Consider board: its job list is drawn by script from the platform's API and the page serves no list we may use (at most a list of titles with no company, place or link). Not read.",
-    "next_check_at": "2027-01-01T05:41:48.495Z"
+    "next_check_at": "2027-01-08T17:18:17.105Z"
   },
   {
     "id": "accel",
@@ -162,11 +162,11 @@
     "board_url": "https://jobs.accel.com/",
     "platform": "getro",
     "access": "public_sample",
-    "evidence_url": "https://jobs.accel.com/companies/digbi-health/jobs/104436490-vice-president-regional-sales",
-    "checked_at": "2026-12-31T17:07:54.588Z",
+    "evidence_url": "https://jobs.accel.com/companies/pismo/jobs/104483218-senior-manager-strategic-consulting-client-account-management-and-delivery",
+    "checked_at": "2027-01-01T17:18:19.746Z",
     "own_vacancies": "No vacancy list was found on the firm's own pages (a page that lists roles only as text has no feed).",
-    "note": "A Getro board: its page serves the newest 20 of 41938 jobs, worldwide and not filtered by place. The rest need Getro's search API, which its robots.txt asks to arrange with Getro, so it is not read. Used to name companies, never as a source of roles.",
-    "next_check_at": "2027-01-01T04:08:01.569Z"
+    "note": "A Getro board: its page serves the newest 20 of 41428 jobs, worldwide and not filtered by place. The rest need Getro's search API, which its robots.txt asks to arrange with Getro, so it is not read. Used to name companies, never as a source of roles.",
+    "next_check_at": "2027-01-02T04:18:26.161Z"
   },
   {
     "id": "lightspeed",
@@ -176,10 +176,10 @@
     "platform": "none",
     "access": "no_board",
     "evidence_url": null,
-    "checked_at": "2026-12-25T05:41:58.370Z",
+    "checked_at": "2027-01-01T17:18:26.836Z",
     "own_vacancies": "No vacancy list was found on the firm's own pages (a page that lists roles only as text has no feed).",
     "note": "No portfolio job board is linked from the firm's own site.",
-    "next_check_at": "2027-01-01T05:41:58.370Z"
+    "next_check_at": "2027-01-08T17:18:26.836Z"
   },
   {
     "id": "bessemer",
@@ -189,10 +189,10 @@
     "platform": "consider",
     "access": "no_public_feed",
     "evidence_url": "https://jobs.bvp.com/jobs",
-    "checked_at": "2026-12-25T05:42:05.947Z",
+    "checked_at": "2027-01-01T17:18:34.209Z",
     "own_vacancies": "No vacancy list was found on the firm's own pages (a page that lists roles only as text has no feed).",
     "note": "A Consider board: its job list is drawn by script from the platform's API and the page serves no list we may use (at most a list of titles with no company, place or link). Not read.",
-    "next_check_at": "2027-01-01T05:42:05.947Z"
+    "next_check_at": "2027-01-08T17:18:34.209Z"
   },
   {
     "id": "innovation-bay",
@@ -202,11 +202,11 @@
     "platform": "getro",
     "access": "public_sample",
     "evidence_url": "https://jobs.innovationbay.com/jobs",
-    "checked_at": "2026-12-31T17:08:02.108Z",
+    "checked_at": "2027-01-01T17:18:37.179Z",
     "own_vacancies": "",
-    "note": "A Getro network: its page serves the newest 20 of 5567 jobs, worldwide and not filtered by place, so it is a sample and never a source of roles. The rest are in Getro's API, which needs a key that Getro issues to the board's owner, and whose robots.txt refuses every other client: no feed is used. Its company list names 411 companies; 32 company pages read in this refresh, each company once a week.",
-    "next_check_at": "2027-01-01T04:08:02.108Z",
-    "profiles_block": 41637
+    "note": "A Getro network: its page serves the newest 20 of 5460 jobs, worldwide and not filtered by place, so it is a sample and never a source of roles. The rest are in Getro's API, which needs a key that Getro issues to the board's owner, and whose robots.txt refuses every other client: no feed is used. Its company list names 411 companies; 23 company pages read in this refresh, each company once a week.",
+    "next_check_at": "2027-01-02T04:18:37.179Z",
+    "profiles_block": 41639
   },
   {
     "id": "portfolio-blackbird-portfolio",
@@ -216,10 +216,10 @@
     "platform": "portfolio_page",
     "access": "public_list",
     "evidence_url": "https://www.blackbird.vc/portfolio",
-    "checked_at": "2026-12-25T05:42:14.828Z",
+    "checked_at": "2027-01-01T17:22:44.890Z",
     "own_vacancies": "",
     "note": "Blackbird's official portfolio page names 100 companies; 3 not seen before, 3 looked at in this read, 0 new leads. Read once a week; it names companies only, never roles.",
-    "next_check_at": "2027-01-01T05:42:14.896Z"
+    "next_check_at": "2027-01-08T17:22:45.033Z"
   },
   {
     "id": "portfolio-airtree-portfolio",
@@ -229,10 +229,10 @@
     "platform": "portfolio_page",
     "access": "public_list",
     "evidence_url": "https://www.airtree.vc/companies",
-    "checked_at": "2026-12-25T05:42:18.820Z",
+    "checked_at": "2027-01-01T17:22:49.403Z",
     "own_vacancies": "",
     "note": "AirTree's official portfolio page names 60 companies; 2 not seen before, 2 looked at in this read, 0 new leads. Read once a week; it names companies only, never roles.",
-    "next_check_at": "2027-01-01T05:42:18.885Z"
+    "next_check_at": "2027-01-08T17:22:49.550Z"
   },
   {
     "id": "portfolio-squarepeg-portfolio",
@@ -242,10 +242,10 @@
     "platform": "portfolio_page",
     "access": "public_list",
     "evidence_url": "https://www.squarepeg.vc/portfolio",
-    "checked_at": "2026-12-25T05:42:20.962Z",
+    "checked_at": "2027-01-01T17:22:51.946Z",
     "own_vacancies": "",
     "note": "Square Peg's official portfolio page names 86 companies; 1 not seen before, 1 looked at in this read, 0 new leads. Read once a week; it names companies only, never roles.",
-    "next_check_at": "2027-01-01T05:42:20.996Z"
+    "next_check_at": "2027-01-08T17:22:52.006Z"
   },
   {
     "id": "portfolio-oneventures-portfolio",
@@ -255,10 +255,10 @@
     "platform": "portfolio_page",
     "access": "public_list",
     "evidence_url": "https://one-ventures.com.au/portfolio/",
-    "checked_at": "2026-12-25T05:42:42.054Z",
+    "checked_at": "2027-01-01T17:23:13.261Z",
     "own_vacancies": "",
     "note": "OneVentures's official portfolio page names 20 companies; 2 not seen before, 2 looked at in this read, 0 new leads. Read once a week; it names companies only, never roles.",
-    "next_check_at": "2027-01-01T05:42:42.109Z"
+    "next_check_at": "2027-01-08T17:23:13.360Z"
   },
   {
     "id": "portfolio-investible-portfolio",
@@ -268,10 +268,10 @@
     "platform": "portfolio_page",
     "access": "public_list",
     "evidence_url": "https://www.investible.com/portfolio",
-    "checked_at": "2026-12-25T05:42:44.171Z",
+    "checked_at": "2027-01-01T17:23:15.781Z",
     "own_vacancies": "",
     "note": "Investible's official portfolio page names 101 companies; 2 not seen before, 1 looked at in this read, 0 new leads. Read once a week; it names companies only, never roles.",
-    "next_check_at": "2027-01-01T05:42:44.201Z"
+    "next_check_at": "2027-01-08T17:23:15.836Z"
   },
   {
     "id": "portfolio-startmate-portfolio",
@@ -281,10 +281,10 @@
     "platform": "portfolio_page",
     "access": "public_list",
     "evidence_url": "https://www.startmate.com/portfolio",
-    "checked_at": "2026-12-25T05:42:44.648Z",
+    "checked_at": "2027-01-01T17:23:16.631Z",
     "own_vacancies": "",
     "note": "Startmate's official portfolio page names 102 companies; 0 not seen before, 0 looked at in this read, 0 new leads. Read once a week; it names companies only, never roles.",
-    "next_check_at": "2027-01-01T05:42:44.690Z"
+    "next_check_at": "2027-01-08T17:23:16.631Z"
   },
   {
     "id": "portfolio-folklore-portfolio",
@@ -294,10 +294,10 @@
     "platform": "portfolio_page",
     "access": "public_list",
     "evidence_url": "https://www.folklore.vc/companies",
-    "checked_at": "2026-12-25T05:42:45.796Z",
+    "checked_at": "2027-01-01T17:23:17.769Z",
     "own_vacancies": "",
     "note": "Folklore Ventures's official portfolio page names 30 companies; 1 not seen before, 1 looked at in this read, 0 new leads. Read once a week; it names companies only, never roles.",
-    "next_check_at": "2027-01-01T05:42:45.826Z"
+    "next_check_at": "2027-01-08T17:23:17.858Z"
   },
   {
     "id": "portfolio-giantleap-portfolio",
@@ -307,10 +307,10 @@
     "platform": "portfolio_page",
     "access": "public_list",
     "evidence_url": "https://www.giantleap.com.au/portfolio",
-    "checked_at": "2026-12-25T05:42:46.631Z",
+    "checked_at": "2027-01-01T17:23:18.806Z",
     "own_vacancies": "",
     "note": "Giant Leap's official portfolio page names 35 companies; 0 not seen before, 0 looked at in this read, 0 new leads. Read once a week; it names companies only, never roles.",
-    "next_check_at": "2027-01-01T05:42:46.631Z"
+    "next_check_at": "2027-01-08T17:23:18.806Z"
   },
   {
     "id": "portfolio-cicada-residents",
@@ -320,9 +320,9 @@
     "platform": "portfolio_page",
     "access": "public_list",
     "evidence_url": "https://www.cicadainnovations.com/incubator/residents",
-    "checked_at": "2026-12-25T05:42:48.235Z",
+    "checked_at": "2027-01-01T17:23:20.721Z",
     "own_vacancies": "",
     "note": "Cicada Innovations's official portfolio page names 40 companies; 1 not seen before, 1 looked at in this read, 0 new leads. Read once a week; it names companies only, never roles.",
-    "next_check_at": "2027-01-01T05:42:48.273Z"
+    "next_check_at": "2027-01-08T17:23:20.790Z"
   }
 ]

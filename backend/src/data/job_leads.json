@@ -235,37 +235,37 @@
     "seen_on": [
       {
         "firm": "innovation-bay",
-        "url": "https://careers.nab.com.au/jobs/customer-advisor-2-quirindi-nsw-nsw-north-inland-region-nsw-australia",
-        "title": "Customer Advisor 2 - Quirindi, NSW",
-        "at": "2026-12-05T02:58:26.306Z"
-      },
-      {
-        "firm": "innovation-bay",
-        "url": "https://careers.nab.com.au/jobs/business-banking-executive-regional-agribusiness-north-western-nsw-nsw-north-inland-region-nsw-australia-australia-wide",
-        "title": "Business Banking Executive - Regional & Agribusiness North Western NSW",
-        "at": "2026-12-05T02:58:26.306Z"
-      },
-      {
-        "firm": "innovation-bay",
-        "url": "https://careers.nab.com.au/jobs/associate-credit-structuring-execution-qld-brisbane-inner-qld-australia",
-        "title": "Associate (Credit, Structuring & Execution)",
-        "at": "2026-12-05T02:58:26.306Z"
-      },
-      {
-        "firm": "innovation-bay",
-        "url": "https://careers.nab.com.au/jobs/senior-analyst-credit-strategy-vic-melbourne-cbd-vic-australia-nsw-sydney-cbd-nsw",
-        "title": "Senior Analyst Credit Strategy",
-        "at": "2026-12-05T02:58:26.306Z"
-      },
-      {
-        "firm": "innovation-bay",
         "url": "https://careers.nab.com.au/jobs/product-owner-ai-c-ib-vic-melbourne-cbd-vic-australia",
         "title": "Product Owner, AI (C&IB)",
         "at": "2026-12-05T18:00:09.128Z"
+      },
+      {
+        "firm": "innovation-bay",
+        "url": "https://careers.nab.com.au/jobs/analyst-global-loan-originations-syndication-nsw-sydney-cbd-nsw-australia",
+        "title": "Analyst (Global Loan Originations & Syndication)",
+        "at": "2027-01-01T17:22:38.379Z"
+      },
+      {
+        "firm": "innovation-bay",
+        "url": "https://careers.nab.com.au/jobs/director-nsw-loan-markets-c-ib-nsw-sydney-cbd-nsw-australia",
+        "title": "Director, NSW Loan Markets (C&IB)",
+        "at": "2027-01-01T17:22:38.379Z"
+      },
+      {
+        "firm": "innovation-bay",
+        "url": "https://careers.nab.com.au/jobs/analyst-capital-markets-origination-nsw-sydney-cbd-nsw-australia",
+        "title": "Analyst (Capital Markets Origination)",
+        "at": "2027-01-01T17:22:38.379Z"
+      },
+      {
+        "firm": "innovation-bay",
+        "url": "https://careers.nab.com.au/jobs/consultant-process-controls-uplift-vic-melbourne-cbd-vic-australia",
+        "title": "Consultant, Process Controls & Uplift",
+        "at": "2027-01-01T17:22:38.379Z"
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-12-06T17:56:17.794Z",
+    "last_seen_at": "2027-01-01T17:22:38.379Z",
     "note": "Named by Innovation Bay's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   },
   {
@@ -2604,7 +2604,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-12-18T15:47:40.973Z",
+    "last_seen_at": "2027-01-01T17:22:38.379Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://intervalley.vc",
@@ -2626,7 +2626,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/intervalley-ventures",
-      "read_at": "2026-12-18T15:45:00.507Z"
+      "read_at": "2027-01-01T17:19:57.605Z"
     }
   },
   {
@@ -5219,7 +5219,7 @@
       }
     ],
     "first_seen_at": "2026-11-20T16:30:02.331Z",
-    "last_seen_at": "2026-12-18T15:47:40.973Z",
+    "last_seen_at": "2027-01-01T17:22:38.379Z",
     "note": "Named by Innovation Bay's job board: a venture firm with an Australian place that the investor directory does not hold. Approve it through the investor directory, or reject it.",
     "profile": {
       "website": "http://blacknova.vc",
@@ -5237,7 +5237,7 @@
       ],
       "active_jobs": 0,
       "source_url": "https://jobs.innovationbay.com/companies/black-nova-venture-capital-2",
-      "read_at": "2026-12-18T15:46:50.668Z"
+      "read_at": "2027-01-01T17:21:47.881Z"
     }
   },
   {
@@ -7279,12 +7279,6 @@
     "seen_on": [
       {
         "firm": "innovation-bay",
-        "url": "https://endeavourgroupcareers.com.au/job/venue-support-officer-burnie-hotel-in-burnie-tas-7320-jid-15309",
-        "title": "Venue Support Officer - Burnie Hotel",
-        "at": "2026-12-31T17:13:33.153Z"
-      },
-      {
-        "firm": "innovation-bay",
         "url": "https://endeavourgroupcareers.com.au/job/food-and-beverage-attendant-tower-hotel-in-magill-sa-5072-jid-15311",
         "title": "Food and Beverage Attendant - Tower Hotel",
         "at": "2026-12-31T17:13:33.153Z"
@@ -7306,10 +7300,16 @@
         "url": "https://endeavourgroupcareers.com.au/job/liquor-team-member-bws-kalgoorlie-in-kalgoorlie-wa-6430-jid-15314",
         "title": "Liquor Team Member - BWS Kalgoorlie",
         "at": "2026-12-31T17:13:33.153Z"
+      },
+      {
+        "firm": "innovation-bay",
+        "url": "https://endeavourgroupcareers.com.au/job/liquor-team-member-bws-sarina-drive-thru-in-sarina-qld-4737-jid-15315",
+        "title": "Liquor Team Member - BWS Sarina Drive Thru",
+        "at": "2027-01-01T17:22:38.379Z"
       }
     ],
     "first_seen_at": "2026-11-28T17:35:20.751Z",
-    "last_seen_at": "2026-12-31T17:13:33.153Z",
+    "last_seen_at": "2027-01-01T17:22:38.379Z",
     "note": "Named by Innovation Bay's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   },
   {
@@ -7878,6 +7878,23 @@
     ],
     "first_seen_at": "2026-12-29T17:11:07.601Z",
     "last_seen_at": "2026-12-29T17:11:07.601Z",
+    "note": "Named by a venture firm's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
+  },
+  {
+    "id": "lead-pismo",
+    "kind": "unknown_company",
+    "name": "Pismo",
+    "status": "needs_review",
+    "seen_on": [
+      {
+        "firm": "accel",
+        "url": "https://visa.wd5.myworkdayjobs.com/Visa/job/AU---Melbourne-Australia/Senior-Manager--Strategic-Consulting-Client-Account-Management-and-Delivery_REF091034W",
+        "title": "Senior Manager, Strategic Consulting Client Account Management and Delivery",
+        "at": "2027-01-01T17:18:26.495Z"
+      }
+    ],
+    "first_seen_at": "2027-01-01T17:18:26.495Z",
+    "last_seen_at": "2027-01-01T17:18:26.495Z",
     "note": "Named by a venture firm's job board with an Australian place; the directory does not hold it. Approve it to add it, or reject it."
   }
 ]
