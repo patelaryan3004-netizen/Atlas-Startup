@@ -21168,5 +21168,289 @@
       }
     },
     "error": null
+  },
+  {
+    "id": "jr-20270102015700391-jobsync",
+    "tick_id": "tick-20270102015700116",
+    "job": "jobsync",
+    "trigger": "ci",
+    "by": "github-actions",
+    "mode": null,
+    "dry_run": false,
+    "started_at": "2027-01-02T01:57:00.391Z",
+    "finished_at": "2027-01-02T02:16:04.244Z",
+    "status": "partial",
+    "due": 940,
+    "processed": 922,
+    "changed": 1,
+    "failed": 18,
+    "deferred": 0,
+    "requests": 563,
+    "budget": {
+      "max_requests": 300,
+      "max_sites": 40,
+      "max_minutes": 25,
+      "stopped_for": null
+    },
+    "summary": "168 board(s) read whole, 18 could not be read (roles left as they were); 1 role(s) new; 754 company website(s) looked at, 0 new job board(s) found",
+    "details": {
+      "totals": {
+        "added": 1,
+        "updated": 559,
+        "reopened": 0,
+        "adopted": 0,
+        "hidden": 0,
+        "archived": 0,
+        "duplicates": 0,
+        "out_of_scope": 1457,
+        "listed": 2017
+      },
+      "boards_read": 168,
+      "boards": [
+        {
+          "id": "andromeda-robotics-workable-jobs",
+          "outcome": "failed",
+          "error": "rate_limited",
+          "message": "The feed asked us to slow down"
+        },
+        {
+          "id": "archistar-workable-jobs",
+          "outcome": "failed",
+          "error": "rate_limited",
+          "message": "The feed asked us to slow down"
+        },
+        {
+          "id": "asseti-workable-jobs",
+          "outcome": "failed",
+          "error": "rate_limited",
+          "message": "The feed asked us to slow down"
+        },
+        {
+          "id": "civica-workable-jobs",
+          "outcome": "failed",
+          "error": "rate_limited",
+          "message": "The feed asked us to slow down"
+        },
+        {
+          "id": "coinjar-workable-jobs",
+          "outcome": "failed",
+          "error": "rate_limited",
+          "message": "The feed asked us to slow down"
+        },
+        {
+          "id": "compass-education-workable-jobs",
+          "outcome": "failed",
+          "error": "rate_limited",
+          "message": "The feed asked us to slow down"
+        },
+        {
+          "id": "glamcorner-workable-jobs",
+          "outcome": "failed",
+          "error": "rate_limited",
+          "message": "The feed asked us to slow down"
+        },
+        {
+          "id": "learnosity-workable-jobs",
+          "outcome": "failed",
+          "error": "rate_limited",
+          "message": "The feed asked us to slow down"
+        },
+        {
+          "id": "mathspace-workable-jobs",
+          "outcome": "failed",
+          "error": "rate_limited",
+          "message": "The feed asked us to slow down"
+        },
+        {
+          "id": "merchantspring-workable-jobs",
+          "outcome": "failed",
+          "error": "rate_limited",
+          "message": "The feed asked us to slow down"
+        },
+        {
+          "id": "nomad-atomics-workable-jobs",
+          "outcome": "failed",
+          "error": "rate_limited",
+          "message": "The feed asked us to slow down"
+        },
+        {
+          "id": "powertec-careerspage-jobs",
+          "outcome": "failed",
+          "error": "network",
+          "message": "robots.txt could not be read (fetch failed)"
+        },
+        {
+          "id": "psyke-workable-jobs",
+          "outcome": "failed",
+          "error": "rate_limited",
+          "message": "The feed asked us to slow down"
+        },
+        {
+          "id": "recordpoint-lever-jobs",
+          "outcome": "read",
+          "listed": 5,
+          "added": 1,
+          "updated": 2,
+          "reopened": 0,
+          "adopted": 0,
+          "hidden": 0,
+          "archived": 0,
+          "duplicates": 0,
+          "out_of_scope": 2,
+          "pages": 1
+        },
+        {
+          "id": "relectrify-workable-jobs",
+          "outcome": "failed",
+          "error": "rate_limited",
+          "message": "The feed asked us to slow down"
+        },
+        {
+          "id": "rokt-workable-jobs",
+          "outcome": "failed",
+          "error": "rate_limited",
+          "message": "The feed asked us to slow down"
+        },
+        {
+          "id": "safety-champion-software-careerspage-jobs",
+          "outcome": "failed",
+          "error": "refused",
+          "message": "HTTP 403: access-controlled, so not retried or worked around"
+        },
+        {
+          "id": "shiftcare-workable-jobs",
+          "outcome": "failed",
+          "error": "rate_limited",
+          "message": "The feed asked us to slow down"
+        },
+        {
+          "id": "suse-workday-jobs",
+          "outcome": "failed",
+          "error": "network",
+          "message": "robots.txt could not be read (robots.txt is unavailable (HTTP 429))"
+        }
+      ],
+      "unsupported": [],
+      "stopped_for": null,
+      "vc": {
+        "due": 0,
+        "checked": 0,
+        "readable": 0,
+        "sighted": 0,
+        "known": 0,
+        "review_boards": 0,
+        "leads": 0,
+        "own_boards": 0,
+        "roles_added": 0,
+        "errors": 0
+      },
+      "network": {
+        "due": 0,
+        "checked": 0,
+        "sighted": 0,
+        "known": 0,
+        "review_boards": 0,
+        "leads": 0,
+        "profiles_read": 0,
+        "in_directory": 0,
+        "hiring_hints": 0,
+        "already_queued": 0,
+        "new_leads": 0,
+        "investor_leads": 0,
+        "settled": 0,
+        "errors": 0,
+        "stopped": null
+      },
+      "portfolio": {
+        "due": 0,
+        "checked": 0,
+        "listed": 0,
+        "new": 0,
+        "read": 0,
+        "errors": 0,
+        "entries": 0,
+        "in_directory": 0,
+        "already_queued": 0,
+        "same_name": 0,
+        "rejected_by_check": 0,
+        "new_leads": 0,
+        "rechecked": 0,
+        "now_australian": 0,
+        "unread": [],
+        "layout_changed": [],
+        "stopped": null
+      },
+      "confirm": {
+        "due": 0,
+        "checked": 0,
+        "approved": [],
+        "kept": 0,
+        "errors": 0
+      },
+      "discovery": {
+        "eligible": 936,
+        "due": 754,
+        "read": 754,
+        "boards": 0,
+        "roles_added": 0,
+        "outcomes": {
+          "unreadable": 85,
+          "careers_page_only": 228,
+          "no_careers_found": 336,
+          "no_website": 36,
+          "no_openings": 41,
+          "unsupported_provider": 15,
+          "board_unreadable": 13
+        },
+        "errors": 0,
+        "stopped": false,
+        "reconciled": 0,
+        "deferred": 0
+      },
+      "dedupe": {
+        "removed": 0,
+        "released": 0,
+        "hidden": 0,
+        "groups": 0
+      },
+      "health": {
+        "id": "health-20270102021603357",
+        "at": "2027-01-02T02:16:03.357Z",
+        "trigger": "ci",
+        "slot": "2027-01-02 manual",
+        "companies_with_sources": 189,
+        "boards_approved": 190,
+        "boards_polled": 190,
+        "boards_unsupported": 0,
+        "boards_ok": 168,
+        "boards_failed": 18,
+        "boards_held_empty": 0,
+        "boards_needing_attention": [
+          "bivacor-ashby-jobs",
+          "duck-creek-technologies-workday-jobs",
+          "manhattan-associates-workday-jobs",
+          "qualys-workday-jobs",
+          "safety-champion-software-careerspage-jobs",
+          "suse-workday-jobs"
+        ],
+        "open_roles": 566,
+        "open_roles_companies": 112,
+        "new_roles": 1,
+        "closed_roles": 0,
+        "roles_listed_again": 0,
+        "duplicates_removed": 0,
+        "duplicates_hidden": 0,
+        "companies_eligible": 936,
+        "companies_looked_at": 936,
+        "companies_with_board": 188,
+        "companies_for_review": 671,
+        "vc_boards_checked": 0,
+        "vc_boards_readable": 7,
+        "leads_waiting": 145,
+        "stopped_for": null,
+        "last_success_at": "2027-01-02T02:10:09.092Z"
+      }
+    },
+    "error": null
   }
 ]
